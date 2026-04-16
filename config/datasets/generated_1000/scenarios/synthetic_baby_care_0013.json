@@ -1,0 +1,108 @@
+{
+  "scenario_id": "GS0013",
+  "scenario_name": "Synthetic baby_care 0013",
+  "description": "Auto-generated scenario #13 based on template baby_care.",
+  "template_id": "baby_care",
+  "metadata": {
+    "template_id": "baby_care",
+    "source": "synthetic_generator_v1",
+    "generation_seed": 1244996
+  },
+  "devices": [
+    {
+      "name": "temperature",
+      "range_min": 18,
+      "range_max": 30,
+      "unit": "°C",
+      "priority": 1.0
+    },
+    {
+      "name": "light",
+      "range_min": 0,
+      "range_max": 100,
+      "unit": "%",
+      "priority": 0.9
+    },
+    {
+      "name": "volume",
+      "range_min": 0,
+      "range_max": 100,
+      "unit": "%",
+      "priority": 0.8
+    },
+    {
+      "name": "humidity",
+      "range_min": 30,
+      "range_max": 75,
+      "unit": "%",
+      "priority": 0.85
+    }
+  ],
+  "users": [
+    {
+      "id": "u_0013_1",
+      "role": "infant",
+      "preferences": {
+        "temperature": 23.702463434919554,
+        "light": 13.258446069948564,
+        "volume": 9.998037374524937,
+        "humidity": 43.602124925169115
+      },
+      "sensitivity": 1.028886819041266,
+      "weight": 0.7223575225396783,
+      "active": false
+    },
+    {
+      "id": "u_0013_2",
+      "role": "adult",
+      "preferences": {
+        "temperature": 26.284135610966846,
+        "light": 34.51259350715543,
+        "volume": 11.718213857762837,
+        "humidity": 57.72517006867994
+      },
+      "sensitivity": 3.2816986501140843,
+      "weight": 0.8058361436596431,
+      "active": false
+    },
+    {
+      "id": "u_0013_3",
+      "role": "adult",
+      "preferences": {
+        "temperature": 22.993791362736676,
+        "light": 17.037759363533006,
+        "volume": 28.23235773061036,
+        "humidity": 49.51159530073207
+      },
+      "sensitivity": 3.0149793802467237,
+      "weight": 0.8818347974368571,
+      "active": true
+    },
+    {
+      "id": "u_0013_4",
+      "role": "teen",
+      "preferences": {
+        "temperature": 23.738106746050782,
+        "light": 22.914161802308964,
+        "volume": 14.813169289424646,
+        "humidity": 58.32952539890397
+      },
+      "sensitivity": 2.625732588259756,
+      "weight": 0.8277401404679661,
+      "active": true
+    },
+    {
+      "id": "u_0013_5",
+      "role": "child",
+      "preferences": {
+        "temperature": 27.2467785693188,
+        "light": 10.981213165127418,
+        "volume": 13.057631571336314,
+        "humidity": 42.2683922009402
+      },
+      "sensitivity": 2.1664302377936813,
+      "weight": 0.7072284023319124,
+      "active": true
+    }
+  ]
+}

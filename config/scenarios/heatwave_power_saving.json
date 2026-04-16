@@ -1,0 +1,49 @@
+{
+  "scenario_id": "S15",
+  "scenario_name": "极端高温节能场景",
+  "description": "夏季高温与电价高峰叠加，住户与远程管理者在舒适和节能间强冲突。",
+  "devices": [
+    {"name": "temperature", "range_min": 18, "range_max": 32, "unit": "°C", "priority": 1.0},
+    {"name": "light", "range_min": 0, "range_max": 100, "unit": "%", "priority": 0.5},
+    {"name": "volume", "range_min": 0, "range_max": 100, "unit": "%", "priority": 0.3},
+    {"name": "humidity", "range_min": 30, "range_max": 75, "unit": "%", "priority": 0.9}
+  ],
+  "users": [
+    {
+      "id": "remote_admin",
+      "role": "manager",
+      "preferences": {"temperature": 29, "light": 25, "volume": 0, "humidity": 45},
+      "sensitivity": 1.4,
+      "weight": 1.4
+    },
+    {
+      "id": "home_worker",
+      "role": "adult",
+      "preferences": {"temperature": 24, "light": 68, "volume": 18, "humidity": 48},
+      "sensitivity": 2.0,
+      "weight": 1.1
+    },
+    {
+      "id": "senior",
+      "role": "elder",
+      "preferences": {"temperature": 27, "light": 52, "volume": 15, "humidity": 52},
+      "sensitivity": 2.8,
+      "weight": 1.2
+    },
+    {
+      "id": "student",
+      "role": "teen",
+      "preferences": {"temperature": 23, "light": 75, "volume": 25, "humidity": 46},
+      "sensitivity": 2.4,
+      "weight": 0.9
+    },
+    {
+      "id": "guest",
+      "role": "adult",
+      "preferences": {"temperature": 25, "light": 60, "volume": 30, "humidity": 50},
+      "sensitivity": 1.7,
+      "weight": 0.8,
+      "active": false
+    }
+  ]
+}

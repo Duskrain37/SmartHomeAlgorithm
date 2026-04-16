@@ -1,0 +1,95 @@
+{
+  "scenario_id": "GS0728",
+  "scenario_name": "Synthetic away_mode 0728",
+  "description": "Auto-generated scenario #728 based on template away_mode.",
+  "template_id": "away_mode",
+  "metadata": {
+    "template_id": "away_mode",
+    "source": "synthetic_generator_v1",
+    "generation_seed": 6517822
+  },
+  "devices": [
+    {
+      "name": "temperature",
+      "range_min": 18,
+      "range_max": 30,
+      "unit": "°C",
+      "priority": 1.0
+    },
+    {
+      "name": "light",
+      "range_min": 0,
+      "range_max": 100,
+      "unit": "%",
+      "priority": 0.9
+    },
+    {
+      "name": "humidity",
+      "range_min": 30,
+      "range_max": 75,
+      "unit": "%",
+      "priority": 0.85
+    },
+    {
+      "name": "air_quality",
+      "range_min": 0,
+      "range_max": 100,
+      "unit": "%",
+      "priority": 0.7
+    }
+  ],
+  "users": [
+    {
+      "id": "u_0728_1",
+      "role": "adult",
+      "preferences": {
+        "temperature": 29.233294070252626,
+        "light": 29.84405550412946,
+        "humidity": 49.237451104917426,
+        "air_quality": 43.417533600029856
+      },
+      "sensitivity": 1.2096203956068867,
+      "weight": 1.0880797304598266,
+      "active": true
+    },
+    {
+      "id": "u_0728_2",
+      "role": "adult",
+      "preferences": {
+        "temperature": 25.70378515256312,
+        "light": 11.969023729871884,
+        "humidity": 30.0,
+        "air_quality": 63.125524012534896
+      },
+      "sensitivity": 1.1334407195762606,
+      "weight": 0.9579499277183104,
+      "active": true
+    },
+    {
+      "id": "u_0728_3",
+      "role": "pet",
+      "preferences": {
+        "temperature": 28.635509647119793,
+        "light": 10.747907107517324,
+        "humidity": 39.539198273846644,
+        "air_quality": 59.79341940500218
+      },
+      "sensitivity": 2.5747302210589247,
+      "weight": 1.224464733246279,
+      "active": true
+    },
+    {
+      "id": "u_0728_4",
+      "role": "teen",
+      "preferences": {
+        "temperature": 22.35362262367253,
+        "light": 29.480140340716005,
+        "humidity": 30.0,
+        "air_quality": 55.68623296993369
+      },
+      "sensitivity": 0.962837130228227,
+      "weight": 0.7366848844167623,
+      "active": true
+    }
+  ]
+}

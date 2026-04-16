@@ -1,0 +1,82 @@
+{
+  "scenario_id": "GS0312",
+  "scenario_name": "Synthetic elderly_support 0312",
+  "description": "Auto-generated scenario #312 based on template elderly_support.",
+  "template_id": "elderly_support",
+  "metadata": {
+    "template_id": "elderly_support",
+    "source": "synthetic_generator_v1",
+    "generation_seed": 2046439
+  },
+  "devices": [
+    {
+      "name": "temperature",
+      "range_min": 18,
+      "range_max": 30,
+      "unit": "°C",
+      "priority": 1.0
+    },
+    {
+      "name": "light",
+      "range_min": 0,
+      "range_max": 100,
+      "unit": "%",
+      "priority": 0.9
+    },
+    {
+      "name": "volume",
+      "range_min": 0,
+      "range_max": 100,
+      "unit": "%",
+      "priority": 0.8
+    },
+    {
+      "name": "humidity",
+      "range_min": 30,
+      "range_max": 75,
+      "unit": "%",
+      "priority": 0.85
+    }
+  ],
+  "users": [
+    {
+      "id": "u_0312_1",
+      "role": "elder",
+      "preferences": {
+        "temperature": 28.920445469229474,
+        "light": 46.75485628079155,
+        "volume": 31.368947286349993,
+        "humidity": 54.36460600890032
+      },
+      "sensitivity": 2.144660115590551,
+      "weight": 1.2617292662966324,
+      "active": true
+    },
+    {
+      "id": "u_0312_2",
+      "role": "adult",
+      "preferences": {
+        "temperature": 27.74721857825232,
+        "light": 54.90897926191833,
+        "volume": 22.766241544767478,
+        "humidity": 46.18931795323207
+      },
+      "sensitivity": 2.147298123638024,
+      "weight": 1.014607308786509,
+      "active": false
+    },
+    {
+      "id": "u_0312_3",
+      "role": "adult",
+      "preferences": {
+        "temperature": 25.336466465549503,
+        "light": 54.05629045482618,
+        "volume": 29.37971796852767,
+        "humidity": 50.05944363906589
+      },
+      "sensitivity": 2.7771691862646897,
+      "weight": 1.2718647846263482,
+      "active": true
+    }
+  ]
+}

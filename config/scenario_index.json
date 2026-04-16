@@ -1,0 +1,115 @@
+{
+  "version": 1,
+  "description": "Scenario index for dataset split management. Ready for future expansion to 1000+ generated scenarios.",
+  "seed": 2026,
+  "scenarios": [
+    {
+      "sample_id": "scene-0001",
+      "scenario_name": "family_living",
+      "split": "train",
+      "template_id": "family_daily"
+    },
+    {
+      "sample_id": "scene-0002",
+      "scenario_name": "home_office",
+      "split": "train",
+      "template_id": "work_study"
+    },
+    {
+      "sample_id": "scene-0003",
+      "scenario_name": "party_mode",
+      "split": "train",
+      "template_id": "social_event"
+    },
+    {
+      "sample_id": "scene-0004",
+      "scenario_name": "weekend_cleaning",
+      "split": "train",
+      "template_id": "housekeeping"
+    },
+    {
+      "sample_id": "scene-0005",
+      "scenario_name": "baby_sleep",
+      "split": "train",
+      "template_id": "baby_care"
+    },
+    {
+      "sample_id": "scene-0006",
+      "scenario_name": "elderly_care",
+      "split": "train",
+      "template_id": "elderly_support"
+    },
+    {
+      "sample_id": "scene-0007",
+      "scenario_name": "morning_rush",
+      "split": "train",
+      "template_id": "family_daily"
+    },
+    {
+      "sample_id": "scene-0008",
+      "scenario_name": "night_scene",
+      "split": "train",
+      "template_id": "family_daily"
+    },
+    {
+      "sample_id": "scene-0009",
+      "scenario_name": "study_focus",
+      "split": "train",
+      "template_id": "work_study"
+    },
+    {
+      "sample_id": "scene-0010",
+      "scenario_name": "movie_night",
+      "split": "train",
+      "template_id": "entertainment"
+    },
+    {
+      "sample_id": "scene-0011",
+      "scenario_name": "gym_workout",
+      "split": "train",
+      "template_id": "fitness"
+    },
+    {
+      "sample_id": "scene-0012",
+      "scenario_name": "rainy_day",
+      "split": "train",
+      "template_id": "weather_variant"
+    },
+    {
+      "sample_id": "scene-0013",
+      "scenario_name": "allergy_sensitive_rain_night",
+      "split": "val",
+      "template_id": "weather_health"
+    },
+    {
+      "sample_id": "scene-0014",
+      "scenario_name": "hybrid_work_study_day",
+      "split": "val",
+      "template_id": "work_study"
+    },
+    {
+      "sample_id": "scene-0015",
+      "scenario_name": "multigenerational_dinner",
+      "split": "val",
+      "template_id": "family_event"
+    },
+    {
+      "sample_id": "scene-0016",
+      "scenario_name": "vacation_away",
+      "split": "test",
+      "template_id": "away_mode"
+    },
+    {
+      "sample_id": "scene-0017",
+      "scenario_name": "heatwave_power_saving",
+      "split": "test",
+      "template_id": "weather_energy"
+    },
+    {
+      "sample_id": "scene-0018",
+      "scenario_name": "festival_guest_peak",
+      "split": "test",
+      "template_id": "social_event"
+    }
+  ]
+}

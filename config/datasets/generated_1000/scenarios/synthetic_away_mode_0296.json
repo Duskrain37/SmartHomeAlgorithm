@@ -1,0 +1,82 @@
+{
+  "scenario_id": "GS0296",
+  "scenario_name": "Synthetic away_mode 0296",
+  "description": "Auto-generated scenario #296 based on template away_mode.",
+  "template_id": "away_mode",
+  "metadata": {
+    "template_id": "away_mode",
+    "source": "synthetic_generator_v1",
+    "generation_seed": 3809653
+  },
+  "devices": [
+    {
+      "name": "temperature",
+      "range_min": 18,
+      "range_max": 30,
+      "unit": "°C",
+      "priority": 1.0
+    },
+    {
+      "name": "light",
+      "range_min": 0,
+      "range_max": 100,
+      "unit": "%",
+      "priority": 0.9
+    },
+    {
+      "name": "humidity",
+      "range_min": 30,
+      "range_max": 75,
+      "unit": "%",
+      "priority": 0.85
+    },
+    {
+      "name": "air_quality",
+      "range_min": 0,
+      "range_max": 100,
+      "unit": "%",
+      "priority": 0.7
+    }
+  ],
+  "users": [
+    {
+      "id": "u_0296_1",
+      "role": "adult",
+      "preferences": {
+        "temperature": 20.078540178809096,
+        "light": 12.094473052380312,
+        "humidity": 32.96364366922609,
+        "air_quality": 59.36298483714097
+      },
+      "sensitivity": 2.5219321236573196,
+      "weight": 0.9310113383993761,
+      "active": true
+    },
+    {
+      "id": "u_0296_2",
+      "role": "adult",
+      "preferences": {
+        "temperature": 26.655560055686866,
+        "light": 28.97831954300937,
+        "humidity": 48.08861311113892,
+        "air_quality": 63.98940753291396
+      },
+      "sensitivity": 1.485593325147252,
+      "weight": 0.6790374368276535,
+      "active": true
+    },
+    {
+      "id": "u_0296_3",
+      "role": "teen",
+      "preferences": {
+        "temperature": 26.999887872248255,
+        "light": 5.642786427900619,
+        "humidity": 33.11595789626627,
+        "air_quality": 78.51974526483355
+      },
+      "sensitivity": 1.7257933687293288,
+      "weight": 1.0556168005686064,
+      "active": true
+    }
+  ]
+}

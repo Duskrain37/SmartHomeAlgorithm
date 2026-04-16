@@ -1,0 +1,96 @@
+{
+  "scenario_id": "GS0313",
+  "scenario_name": "Synthetic family_daily 0313",
+  "description": "Auto-generated scenario #313 based on template family_daily.",
+  "template_id": "family_daily",
+  "metadata": {
+    "template_id": "family_daily",
+    "source": "synthetic_generator_v1",
+    "generation_seed": 792464
+  },
+  "devices": [
+    {
+      "name": "temperature",
+      "range_min": 18,
+      "range_max": 30,
+      "unit": "°C",
+      "priority": 1.0
+    },
+    {
+      "name": "light",
+      "range_min": 0,
+      "range_max": 100,
+      "unit": "%",
+      "priority": 0.9
+    },
+    {
+      "name": "volume",
+      "range_min": 0,
+      "range_max": 100,
+      "unit": "%",
+      "priority": 0.8
+    }
+  ],
+  "users": [
+    {
+      "id": "u_0313_1",
+      "role": "adult",
+      "preferences": {
+        "temperature": 18.0,
+        "light": 75.83816510445996,
+        "volume": 32.83022577879115
+      },
+      "sensitivity": 2.1793946635239845,
+      "weight": 1.1248855096205022,
+      "active": true
+    },
+    {
+      "id": "u_0313_2",
+      "role": "adult",
+      "preferences": {
+        "temperature": 23.993222660100262,
+        "light": 50.80870185623625,
+        "volume": 26.52727519019486
+      },
+      "sensitivity": 0.6,
+      "weight": 0.6,
+      "active": true
+    },
+    {
+      "id": "u_0313_3",
+      "role": "teen",
+      "preferences": {
+        "temperature": 26.20989006714471,
+        "light": 50.77498916095146,
+        "volume": 23.822025594284778
+      },
+      "sensitivity": 2.208831058454903,
+      "weight": 1.2579099926720083,
+      "active": true
+    },
+    {
+      "id": "u_0313_4",
+      "role": "child",
+      "preferences": {
+        "temperature": 25.569326273391574,
+        "light": 61.72730194061881,
+        "volume": 24.5397024515786
+      },
+      "sensitivity": 2.5634397580405675,
+      "weight": 1.6,
+      "active": true
+    },
+    {
+      "id": "u_0313_5",
+      "role": "pet",
+      "preferences": {
+        "temperature": 26.086096318787522,
+        "light": 65.60744703952507,
+        "volume": 6.309864599513368
+      },
+      "sensitivity": 1.7756980335266508,
+      "weight": 0.7169814969718376,
+      "active": true
+    }
+  ]
+}

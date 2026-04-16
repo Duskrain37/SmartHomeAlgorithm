@@ -1,0 +1,95 @@
+{
+  "scenario_id": "GS0310",
+  "scenario_name": "Synthetic elderly_support 0310",
+  "description": "Auto-generated scenario #310 based on template elderly_support.",
+  "template_id": "elderly_support",
+  "metadata": {
+    "template_id": "elderly_support",
+    "source": "synthetic_generator_v1",
+    "generation_seed": 491473
+  },
+  "devices": [
+    {
+      "name": "temperature",
+      "range_min": 18,
+      "range_max": 30,
+      "unit": "°C",
+      "priority": 1.0
+    },
+    {
+      "name": "light",
+      "range_min": 0,
+      "range_max": 100,
+      "unit": "%",
+      "priority": 0.9
+    },
+    {
+      "name": "volume",
+      "range_min": 0,
+      "range_max": 100,
+      "unit": "%",
+      "priority": 0.8
+    },
+    {
+      "name": "humidity",
+      "range_min": 30,
+      "range_max": 75,
+      "unit": "%",
+      "priority": 0.85
+    }
+  ],
+  "users": [
+    {
+      "id": "u_0310_1",
+      "role": "elder",
+      "preferences": {
+        "temperature": 28.529732840803433,
+        "light": 64.44815900955155,
+        "volume": 11.84130327219502,
+        "humidity": 57.981787831417385
+      },
+      "sensitivity": 2.7360005008633577,
+      "weight": 1.0845249703838622,
+      "active": true
+    },
+    {
+      "id": "u_0310_2",
+      "role": "adult",
+      "preferences": {
+        "temperature": 27.905841588885593,
+        "light": 44.722257900785884,
+        "volume": 34.15298917915129,
+        "humidity": 49.11620538351982
+      },
+      "sensitivity": 2.3057897877812223,
+      "weight": 0.8024054724469769,
+      "active": true
+    },
+    {
+      "id": "u_0310_3",
+      "role": "adult",
+      "preferences": {
+        "temperature": 25.268514113829685,
+        "light": 50.88195867071554,
+        "volume": 2.8072341847959272,
+        "humidity": 57.75217350273091
+      },
+      "sensitivity": 1.3736353966007933,
+      "weight": 0.935007657535072,
+      "active": true
+    },
+    {
+      "id": "u_0310_4",
+      "role": "child",
+      "preferences": {
+        "temperature": 23.71043803519011,
+        "light": 44.084438688848934,
+        "volume": 27.181900507047352,
+        "humidity": 35.866997492389764
+      },
+      "sensitivity": 2.136516600913814,
+      "weight": 0.9477941474745829,
+      "active": true
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+    "scenario_id": "S05",
+    "scenario_name": "家庭办公室场景",
+    "description": "多人居家办公环境",
+    "devices": [
+      {"name": "temperature", "range_min": 18, "range_max": 30, "unit": "°C", "priority": 1.0},
+      {"name": "light", "range_min": 0, "range_max": 100, "unit": "%", "priority": 1.0},
+      {"name": "volume", "range_min": 0, "range_max": 100, "unit": "%", "priority": 0.6},
+      {"name": "humidity", "range_min": 30, "range_max": 70, "unit": "%", "priority": 0.7}
+    ],
+    "users": [
+      {
+        "id": "worker1",
+        "role": "programmer",
+        "preferences": {
+          "temperature": 23,
+          "light": 70,
+          "volume": 20,
+          "humidity": 45
+        },
+        "sensitivity": 2.0,
+        "weight": 1.0
+      },
+      {
+        "id": "worker2",
+        "role": "designer",
+        "preferences": {
+          "temperature": 24,
+          "light": 90,
+          "volume": 15,
+          "humidity": 50
+        },
+        "sensitivity": 1.8,
+        "weight": 1.0
+      },
+      {
+        "id": "worker3",
+        "role": "manager",
+        "preferences": {
+          "temperature": 22,
+          "light": 60,
+          "volume": 25,
+          "humidity": 40
+        },
+        "sensitivity": 2.2,
+        "weight": 1.0
+      },
+      {
+        "id": "worker4",
+        "role": "intern",
+        "preferences": {
+          "temperature": 25,
+          "light": 80,
+          "volume": 30,
+          "humidity": 55
+        },
+        "sensitivity": 2.5,
+        "weight": 0.9
+      }
+    ]
+  }

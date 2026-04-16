@@ -1,0 +1,33 @@
+{
+  "scenario_id": "S07",
+  "scenario_name": "家庭观影场景",
+  "description": "夜间观影，低亮度、较低噪音、温度略低。",
+  "devices": [
+    {"name": "temperature", "range_min": 18, "range_max": 30, "unit": "°C", "priority": 0.8},
+    {"name": "light", "range_min": 0, "range_max": 100, "unit": "%", "priority": 1.0},
+    {"name": "volume", "range_min": 0, "range_max": 100, "unit": "%", "priority": 0.9}
+  ],
+  "users": [
+    {
+      "id": "viewer1",
+      "role": "adult",
+      "preferences": {"temperature": 22, "light": 15, "volume": 28},
+      "sensitivity": 2.1,
+      "weight": 1.0
+    },
+    {
+      "id": "viewer2",
+      "role": "adult",
+      "preferences": {"temperature": 23, "light": 10, "volume": 35},
+      "sensitivity": 1.9,
+      "weight": 1.0
+    },
+    {
+      "id": "child",
+      "role": "child",
+      "preferences": {"temperature": 24, "light": 20, "volume": 18},
+      "sensitivity": 2.6,
+      "weight": 0.9
+    }
+  ]
+}

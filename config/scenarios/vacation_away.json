@@ -1,0 +1,37 @@
+{
+  "scenario_id": "S12",
+  "scenario_name": "外出度假场景",
+  "description": "全家外出，只有远程监控用户活跃，偏向节能与设备保护。",
+  "devices": [
+    {"name": "temperature", "range_min": 16, "range_max": 30, "unit": "°C", "priority": 1.0},
+    {"name": "light", "range_min": 0, "range_max": 100, "unit": "%", "priority": 0.4},
+    {"name": "volume", "range_min": 0, "range_max": 100, "unit": "%", "priority": 0.2},
+    {"name": "humidity", "range_min": 30, "range_max": 75, "unit": "%", "priority": 0.9}
+  ],
+  "users": [
+    {
+      "id": "owner_remote",
+      "role": "adult",
+      "preferences": {"temperature": 20, "light": 5, "volume": 0, "humidity": 45},
+      "sensitivity": 1.5,
+      "weight": 1.2,
+      "active": true
+    },
+    {
+      "id": "family_member_1",
+      "role": "adult",
+      "preferences": {"temperature": 23, "light": 30, "volume": 20, "humidity": 50},
+      "sensitivity": 2.0,
+      "weight": 1.0,
+      "active": false
+    },
+    {
+      "id": "family_member_2",
+      "role": "teen",
+      "preferences": {"temperature": 22, "light": 40, "volume": 35, "humidity": 52},
+      "sensitivity": 2.2,
+      "weight": 0.9,
+      "active": false
+    }
+  ]
+}

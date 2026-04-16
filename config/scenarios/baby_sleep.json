@@ -1,0 +1,34 @@
+{
+  "scenario_id": "S01",
+  "scenario_name": "婴儿睡眠场景",
+  "description": "婴儿入睡时段，低亮低噪，优先稳定舒适。",
+  "devices": [
+    {"name": "temperature", "range_min": 18, "range_max": 30, "unit": "°C", "priority": 1.0},
+    {"name": "light", "range_min": 0, "range_max": 100, "unit": "%", "priority": 0.9},
+    {"name": "volume", "range_min": 0, "range_max": 100, "unit": "%", "priority": 0.9},
+    {"name": "humidity", "range_min": 30, "range_max": 70, "unit": "%", "priority": 0.8}
+  ],
+  "users": [
+    {
+      "id": "baby",
+      "role": "infant",
+      "preferences": {"temperature": 25, "light": 8, "volume": 5, "humidity": 55},
+      "sensitivity": 3.0,
+      "weight": 1.4
+    },
+    {
+      "id": "mother",
+      "role": "adult",
+      "preferences": {"temperature": 24, "light": 18, "volume": 10, "humidity": 50},
+      "sensitivity": 2.3,
+      "weight": 1.1
+    },
+    {
+      "id": "father",
+      "role": "adult",
+      "preferences": {"temperature": 23, "light": 15, "volume": 12, "humidity": 48},
+      "sensitivity": 1.9,
+      "weight": 1.0
+    }
+  ]
+}

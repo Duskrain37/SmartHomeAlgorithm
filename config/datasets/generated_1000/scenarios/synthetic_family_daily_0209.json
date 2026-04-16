@@ -1,0 +1,84 @@
+{
+  "scenario_id": "GS0209",
+  "scenario_name": "Synthetic family_daily 0209",
+  "description": "Auto-generated scenario #209 based on template family_daily.",
+  "template_id": "family_daily",
+  "metadata": {
+    "template_id": "family_daily",
+    "source": "synthetic_generator_v1",
+    "generation_seed": 4177133
+  },
+  "devices": [
+    {
+      "name": "temperature",
+      "range_min": 18,
+      "range_max": 30,
+      "unit": "°C",
+      "priority": 1.0
+    },
+    {
+      "name": "light",
+      "range_min": 0,
+      "range_max": 100,
+      "unit": "%",
+      "priority": 0.9
+    },
+    {
+      "name": "volume",
+      "range_min": 0,
+      "range_max": 100,
+      "unit": "%",
+      "priority": 0.8
+    }
+  ],
+  "users": [
+    {
+      "id": "u_0209_1",
+      "role": "adult",
+      "preferences": {
+        "temperature": 24.290918463781058,
+        "light": 52.49343089727415,
+        "volume": 9.836288301103831
+      },
+      "sensitivity": 2.276312591913653,
+      "weight": 0.6129071651468783,
+      "active": true
+    },
+    {
+      "id": "u_0209_2",
+      "role": "adult",
+      "preferences": {
+        "temperature": 28.10529143773088,
+        "light": 65.18998804202566,
+        "volume": 44.53919858104654
+      },
+      "sensitivity": 2.021611182026795,
+      "weight": 1.201859353211455,
+      "active": false
+    },
+    {
+      "id": "u_0209_3",
+      "role": "teen",
+      "preferences": {
+        "temperature": 22.821923058683765,
+        "light": 67.64739505300682,
+        "volume": 31.34405133649167
+      },
+      "sensitivity": 1.0051627302731343,
+      "weight": 0.8013765318683056,
+      "active": true
+    },
+    {
+      "id": "u_0209_4",
+      "role": "child",
+      "preferences": {
+        "temperature": 21.255425778631235,
+        "light": 54.13191122220172,
+        "volume": 42.02398418146624
+      },
+      "sensitivity": 1.6235773076924336,
+      "weight": 1.12164650248781,
+      "active": true
+    }
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "scenario_id": "GS0177",
+  "scenario_name": "Synthetic family_daily 0177",
+  "description": "Auto-generated scenario #177 based on template family_daily.",
+  "template_id": "family_daily",
+  "metadata": {
+    "template_id": "family_daily",
+    "source": "synthetic_generator_v1",
+    "generation_seed": 4295990
+  },
+  "devices": [
+    {
+      "name": "temperature",
+      "range_min": 18,
+      "range_max": 30,
+      "unit": "°C",
+      "priority": 1.0
+    },
+    {
+      "name": "light",
+      "range_min": 0,
+      "range_max": 100,
+      "unit": "%",
+      "priority": 0.9
+    },
+    {
+      "name": "volume",
+      "range_min": 0,
+      "range_max": 100,
+      "unit": "%",
+      "priority": 0.8
+    }
+  ],
+  "users": [
+    {
+      "id": "u_0177_1",
+      "role": "adult",
+      "preferences": {
+        "temperature": 22.417719780674638,
+        "light": 49.9184580207509,
+        "volume": 4.806553369578829
+      },
+      "sensitivity": 1.6947693837098223,
+      "weight": 0.9155137468511325,
+      "active": true
+    },
+    {
+      "id": "u_0177_2",
+      "role": "adult",
+      "preferences": {
+        "temperature": 26.618708395016654,
+        "light": 61.42986599043169,
+        "volume": 30.722345366741596
+      },
+      "sensitivity": 1.655761283948463,
+      "weight": 0.9592551001446894,
+      "active": true
+    },
+    {
+      "id": "u_0177_3",
+      "role": "teen",
+      "preferences": {
+        "temperature": 21.368109749631035,
+        "light": 61.35561901554366,
+        "volume": 30.56006334791485
+      },
+      "sensitivity": 1.4349578504252354,
+      "weight": 0.7204983251426484,
+      "active": true
+    },
+    {
+      "id": "u_0177_4",
+      "role": "child",
+      "preferences": {
+        "temperature": 18.0,
+        "light": 75.56923249615315,
+        "volume": 37.95474626206386
+      },
+      "sensitivity": 1.855701330684818,
+      "weight": 0.9885889501586855,
+      "active": true
+    },
+    {
+      "id": "u_0177_5",
+      "role": "child",
+      "preferences": {
+        "temperature": 21.18406753974792,
+        "light": 61.621957425777545,
+        "volume": 38.41287111398675
+      },
+      "sensitivity": 1.5211328327178655,
+      "weight": 1.0551211350353271,
+      "active": true
+    }
+  ]
+}

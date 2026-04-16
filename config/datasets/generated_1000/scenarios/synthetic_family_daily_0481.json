@@ -1,0 +1,96 @@
+{
+  "scenario_id": "GS0481",
+  "scenario_name": "Synthetic family_daily 0481",
+  "description": "Auto-generated scenario #481 based on template family_daily.",
+  "template_id": "family_daily",
+  "metadata": {
+    "template_id": "family_daily",
+    "source": "synthetic_generator_v1",
+    "generation_seed": 7181930
+  },
+  "devices": [
+    {
+      "name": "temperature",
+      "range_min": 18,
+      "range_max": 30,
+      "unit": "°C",
+      "priority": 1.0
+    },
+    {
+      "name": "light",
+      "range_min": 0,
+      "range_max": 100,
+      "unit": "%",
+      "priority": 0.9
+    },
+    {
+      "name": "volume",
+      "range_min": 0,
+      "range_max": 100,
+      "unit": "%",
+      "priority": 0.8
+    }
+  ],
+  "users": [
+    {
+      "id": "u_0481_1",
+      "role": "adult",
+      "preferences": {
+        "temperature": 20.36470495122125,
+        "light": 49.98202618416671,
+        "volume": 38.823379500895726
+      },
+      "sensitivity": 2.1949825463728994,
+      "weight": 0.7701997055451831,
+      "active": true
+    },
+    {
+      "id": "u_0481_2",
+      "role": "adult",
+      "preferences": {
+        "temperature": 21.20379737881375,
+        "light": 66.29165750286501,
+        "volume": 36.32105724146629
+      },
+      "sensitivity": 3.049452394233874,
+      "weight": 0.8428834697834597,
+      "active": true
+    },
+    {
+      "id": "u_0481_3",
+      "role": "teen",
+      "preferences": {
+        "temperature": 24.515804248944054,
+        "light": 47.80457431839304,
+        "volume": 28.725700717996776
+      },
+      "sensitivity": 1.9847050472904533,
+      "weight": 1.3017979999894251,
+      "active": true
+    },
+    {
+      "id": "u_0481_4",
+      "role": "child",
+      "preferences": {
+        "temperature": 23.24905673611784,
+        "light": 58.40345949365311,
+        "volume": 28.223669463297227
+      },
+      "sensitivity": 1.1884496261205026,
+      "weight": 0.8668154326335509,
+      "active": true
+    },
+    {
+      "id": "u_0481_5",
+      "role": "adult",
+      "preferences": {
+        "temperature": 25.363559784084156,
+        "light": 68.26004550559456,
+        "volume": 20.880919662240686
+      },
+      "sensitivity": 2.492857007072826,
+      "weight": 1.0048412397306028,
+      "active": true
+    }
+  ]
+}

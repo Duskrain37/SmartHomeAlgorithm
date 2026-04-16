@@ -1,0 +1,82 @@
+{
+  "scenario_id": "GS0266",
+  "scenario_name": "Synthetic work_study 0266",
+  "description": "Auto-generated scenario #266 based on template work_study.",
+  "template_id": "work_study",
+  "metadata": {
+    "template_id": "work_study",
+    "source": "synthetic_generator_v1",
+    "generation_seed": 4184507
+  },
+  "devices": [
+    {
+      "name": "temperature",
+      "range_min": 18,
+      "range_max": 30,
+      "unit": "°C",
+      "priority": 1.0
+    },
+    {
+      "name": "light",
+      "range_min": 0,
+      "range_max": 100,
+      "unit": "%",
+      "priority": 0.9
+    },
+    {
+      "name": "volume",
+      "range_min": 0,
+      "range_max": 100,
+      "unit": "%",
+      "priority": 0.8
+    },
+    {
+      "name": "humidity",
+      "range_min": 30,
+      "range_max": 75,
+      "unit": "%",
+      "priority": 0.85
+    }
+  ],
+  "users": [
+    {
+      "id": "u_0266_1",
+      "role": "adult",
+      "preferences": {
+        "temperature": 20.86577104062785,
+        "light": 61.33491275939757,
+        "volume": 13.832351617756876,
+        "humidity": 30.0
+      },
+      "sensitivity": 2.534328687546812,
+      "weight": 1.011155764794425,
+      "active": true
+    },
+    {
+      "id": "u_0266_2",
+      "role": "adult",
+      "preferences": {
+        "temperature": 18.869847566426117,
+        "light": 67.77149024312254,
+        "volume": 25.17287282557721,
+        "humidity": 53.31942989589098
+      },
+      "sensitivity": 2.199705218540242,
+      "weight": 1.086570110865762,
+      "active": true
+    },
+    {
+      "id": "u_0266_3",
+      "role": "teen",
+      "preferences": {
+        "temperature": 24.938040129779246,
+        "light": 62.57627460625426,
+        "volume": 16.43509356160027,
+        "humidity": 43.582119472761924
+      },
+      "sensitivity": 2.399459922527251,
+      "weight": 0.8691930771316652,
+      "active": true
+    }
+  ]
+}

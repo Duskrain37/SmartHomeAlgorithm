@@ -1,0 +1,84 @@
+{
+  "scenario_id": "GS0126",
+  "scenario_name": "Synthetic family_daily 0126",
+  "description": "Auto-generated scenario #126 based on template family_daily.",
+  "template_id": "family_daily",
+  "metadata": {
+    "template_id": "family_daily",
+    "source": "synthetic_generator_v1",
+    "generation_seed": 97779
+  },
+  "devices": [
+    {
+      "name": "temperature",
+      "range_min": 18,
+      "range_max": 30,
+      "unit": "°C",
+      "priority": 1.0
+    },
+    {
+      "name": "light",
+      "range_min": 0,
+      "range_max": 100,
+      "unit": "%",
+      "priority": 0.9
+    },
+    {
+      "name": "volume",
+      "range_min": 0,
+      "range_max": 100,
+      "unit": "%",
+      "priority": 0.8
+    }
+  ],
+  "users": [
+    {
+      "id": "u_0126_1",
+      "role": "adult",
+      "preferences": {
+        "temperature": 27.80883383618417,
+        "light": 62.16089690052555,
+        "volume": 31.395691254773666
+      },
+      "sensitivity": 2.9043057846851337,
+      "weight": 1.5126399812468971,
+      "active": false
+    },
+    {
+      "id": "u_0126_2",
+      "role": "adult",
+      "preferences": {
+        "temperature": 20.94885001923681,
+        "light": 61.68421929223401,
+        "volume": 33.489974206097585
+      },
+      "sensitivity": 2.0164562759839626,
+      "weight": 1.178040926043214,
+      "active": true
+    },
+    {
+      "id": "u_0126_3",
+      "role": "teen",
+      "preferences": {
+        "temperature": 29.380081669586573,
+        "light": 67.49568049075634,
+        "volume": 13.76870775861698
+      },
+      "sensitivity": 2.1344493518010124,
+      "weight": 1.195085865543425,
+      "active": true
+    },
+    {
+      "id": "u_0126_4",
+      "role": "child",
+      "preferences": {
+        "temperature": 28.58036286896991,
+        "light": 51.794294126170406,
+        "volume": 14.37669051458328
+      },
+      "sensitivity": 2.739522592775055,
+      "weight": 0.8983265311925217,
+      "active": true
+    }
+  ]
+}

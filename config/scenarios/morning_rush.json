@@ -1,0 +1,33 @@
+{
+  "scenario_id": "S06",
+  "scenario_name": "晨间赶时间场景",
+  "description": "早高峰洗漱与出门准备，强调明亮与适中温度。",
+  "devices": [
+    {"name": "temperature", "range_min": 18, "range_max": 30, "unit": "°C", "priority": 0.9},
+    {"name": "light", "range_min": 0, "range_max": 100, "unit": "%", "priority": 1.0},
+    {"name": "volume", "range_min": 0, "range_max": 100, "unit": "%", "priority": 0.5}
+  ],
+  "users": [
+    {
+      "id": "dad",
+      "role": "adult",
+      "preferences": {"temperature": 23, "light": 85, "volume": 35},
+      "sensitivity": 1.8,
+      "weight": 1.1
+    },
+    {
+      "id": "mom",
+      "role": "adult",
+      "preferences": {"temperature": 24, "light": 80, "volume": 25},
+      "sensitivity": 1.6,
+      "weight": 1.1
+    },
+    {
+      "id": "student",
+      "role": "teen",
+      "preferences": {"temperature": 22, "light": 90, "volume": 50},
+      "sensitivity": 2.2,
+      "weight": 1.0
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "scenario_id": "GS0381",
+  "scenario_name": "Synthetic baby_care 0381",
+  "description": "Auto-generated scenario #381 based on template baby_care.",
+  "template_id": "baby_care",
+  "metadata": {
+    "template_id": "baby_care",
+    "source": "synthetic_generator_v1",
+    "generation_seed": 9209610
+  },
+  "devices": [
+    {
+      "name": "temperature",
+      "range_min": 18,
+      "range_max": 30,
+      "unit": "°C",
+      "priority": 1.0
+    },
+    {
+      "name": "light",
+      "range_min": 0,
+      "range_max": 100,
+      "unit": "%",
+      "priority": 0.9
+    },
+    {
+      "name": "volume",
+      "range_min": 0,
+      "range_max": 100,
+      "unit": "%",
+      "priority": 0.8
+    },
+    {
+      "name": "humidity",
+      "range_min": 30,
+      "range_max": 75,
+      "unit": "%",
+      "priority": 0.85
+    }
+  ],
+  "users": [
+    {
+      "id": "u_0381_1",
+      "role": "infant",
+      "preferences": {
+        "temperature": 26.684274152877286,
+        "light": 19.257756301513698,
+        "volume": 0.0,
+        "humidity": 40.29373692170974
+      },
+      "sensitivity": 3.5,
+      "weight": 0.9198592005314318,
+      "active": true
+    },
+    {
+      "id": "u_0381_2",
+      "role": "adult",
+      "preferences": {
+        "temperature": 27.529504236692517,
+        "light": 20.028338952454327,
+        "volume": 14.34919285696651,
+        "humidity": 39.69283809286899
+      },
+      "sensitivity": 2.394320457837741,
+      "weight": 1.3075845804558235,
+      "active": true
+    },
+    {
+      "id": "u_0381_3",
+      "role": "adult",
+      "preferences": {
+        "temperature": 20.125476298703784,
+        "light": 27.251109160064807,
+        "volume": 9.2793923988397,
+        "humidity": 59.01605963505372
+      },
+      "sensitivity": 2.3385091565581986,
+      "weight": 1.1368201677134449,
+      "active": true
+    }
+  ]
+}

@@ -1,0 +1,108 @@
+{
+  "scenario_id": "GS0074",
+  "scenario_name": "Synthetic work_study 0074",
+  "description": "Auto-generated scenario #74 based on template work_study.",
+  "template_id": "work_study",
+  "metadata": {
+    "template_id": "work_study",
+    "source": "synthetic_generator_v1",
+    "generation_seed": 1301762
+  },
+  "devices": [
+    {
+      "name": "temperature",
+      "range_min": 18,
+      "range_max": 30,
+      "unit": "°C",
+      "priority": 1.0
+    },
+    {
+      "name": "light",
+      "range_min": 0,
+      "range_max": 100,
+      "unit": "%",
+      "priority": 0.9
+    },
+    {
+      "name": "volume",
+      "range_min": 0,
+      "range_max": 100,
+      "unit": "%",
+      "priority": 0.8
+    },
+    {
+      "name": "humidity",
+      "range_min": 30,
+      "range_max": 75,
+      "unit": "%",
+      "priority": 0.85
+    }
+  ],
+  "users": [
+    {
+      "id": "u_0074_1",
+      "role": "adult",
+      "preferences": {
+        "temperature": 28.108502481376103,
+        "light": 79.38166310497476,
+        "volume": 23.721752140616438,
+        "humidity": 42.15584340549244
+      },
+      "sensitivity": 1.8104149667838036,
+      "weight": 1.2027176649785745,
+      "active": true
+    },
+    {
+      "id": "u_0074_2",
+      "role": "adult",
+      "preferences": {
+        "temperature": 23.912349906450626,
+        "light": 75.02013047216906,
+        "volume": 14.669253666311143,
+        "humidity": 44.33444405045651
+      },
+      "sensitivity": 1.1562155309881867,
+      "weight": 1.317704331065789,
+      "active": true
+    },
+    {
+      "id": "u_0074_3",
+      "role": "teen",
+      "preferences": {
+        "temperature": 19.55635182992933,
+        "light": 76.47169074306758,
+        "volume": 8.103091571619448,
+        "humidity": 58.27695582240038
+      },
+      "sensitivity": 2.5249928015530534,
+      "weight": 0.8449268463185786,
+      "active": true
+    },
+    {
+      "id": "u_0074_4",
+      "role": "adult",
+      "preferences": {
+        "temperature": 24.708056579516605,
+        "light": 68.70649322670326,
+        "volume": 0.9662826588744053,
+        "humidity": 30.0
+      },
+      "sensitivity": 2.571172859164024,
+      "weight": 0.601356461479996,
+      "active": true
+    },
+    {
+      "id": "u_0074_5",
+      "role": "pet",
+      "preferences": {
+        "temperature": 24.83414789487009,
+        "light": 83.69335540706615,
+        "volume": 2.947566676333903,
+        "humidity": 39.532872787512964
+      },
+      "sensitivity": 2.7568988692976966,
+      "weight": 1.0435212796342082,
+      "active": true
+    }
+  ]
+}

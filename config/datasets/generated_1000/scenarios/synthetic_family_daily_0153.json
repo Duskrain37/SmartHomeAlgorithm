@@ -1,0 +1,84 @@
+{
+  "scenario_id": "GS0153",
+  "scenario_name": "Synthetic family_daily 0153",
+  "description": "Auto-generated scenario #153 based on template family_daily.",
+  "template_id": "family_daily",
+  "metadata": {
+    "template_id": "family_daily",
+    "source": "synthetic_generator_v1",
+    "generation_seed": 7546866
+  },
+  "devices": [
+    {
+      "name": "temperature",
+      "range_min": 18,
+      "range_max": 30,
+      "unit": "°C",
+      "priority": 1.0
+    },
+    {
+      "name": "light",
+      "range_min": 0,
+      "range_max": 100,
+      "unit": "%",
+      "priority": 0.9
+    },
+    {
+      "name": "volume",
+      "range_min": 0,
+      "range_max": 100,
+      "unit": "%",
+      "priority": 0.8
+    }
+  ],
+  "users": [
+    {
+      "id": "u_0153_1",
+      "role": "adult",
+      "preferences": {
+        "temperature": 18.0,
+        "light": 72.02488940448862,
+        "volume": 34.73548996954284
+      },
+      "sensitivity": 0.6,
+      "weight": 1.4209474779529776,
+      "active": true
+    },
+    {
+      "id": "u_0153_2",
+      "role": "adult",
+      "preferences": {
+        "temperature": 24.438736739908073,
+        "light": 68.96964623713347,
+        "volume": 26.49524905275191
+      },
+      "sensitivity": 1.7916904681137318,
+      "weight": 1.3020855974514087,
+      "active": true
+    },
+    {
+      "id": "u_0153_3",
+      "role": "teen",
+      "preferences": {
+        "temperature": 22.812186729340908,
+        "light": 67.05269675319236,
+        "volume": 16.17208987149182
+      },
+      "sensitivity": 1.8098329751541264,
+      "weight": 1.206901153507859,
+      "active": true
+    },
+    {
+      "id": "u_0153_4",
+      "role": "child",
+      "preferences": {
+        "temperature": 23.62958022095061,
+        "light": 57.80903800295684,
+        "volume": 22.20324419152562
+      },
+      "sensitivity": 1.224094444952637,
+      "weight": 0.7609944891500512,
+      "active": true
+    }
+  ]
+}

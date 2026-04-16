@@ -1,0 +1,108 @@
+{
+  "scenario_id": "GS0412",
+  "scenario_name": "Synthetic weather_energy 0412",
+  "description": "Auto-generated scenario #412 based on template weather_energy.",
+  "template_id": "weather_energy",
+  "metadata": {
+    "template_id": "weather_energy",
+    "source": "synthetic_generator_v1",
+    "generation_seed": 8543243
+  },
+  "devices": [
+    {
+      "name": "temperature",
+      "range_min": 18,
+      "range_max": 30,
+      "unit": "°C",
+      "priority": 1.0
+    },
+    {
+      "name": "light",
+      "range_min": 0,
+      "range_max": 100,
+      "unit": "%",
+      "priority": 0.9
+    },
+    {
+      "name": "humidity",
+      "range_min": 30,
+      "range_max": 75,
+      "unit": "%",
+      "priority": 0.85
+    },
+    {
+      "name": "air_quality",
+      "range_min": 0,
+      "range_max": 100,
+      "unit": "%",
+      "priority": 0.7
+    }
+  ],
+  "users": [
+    {
+      "id": "u_0412_1",
+      "role": "adult",
+      "preferences": {
+        "temperature": 23.34867262039849,
+        "light": 59.99337172964945,
+        "humidity": 57.95897276807281,
+        "air_quality": 65.07619185391168
+      },
+      "sensitivity": 1.2676176483650847,
+      "weight": 1.5562553122769223,
+      "active": true
+    },
+    {
+      "id": "u_0412_2",
+      "role": "adult",
+      "preferences": {
+        "temperature": 24.592094395349744,
+        "light": 54.242614998985935,
+        "humidity": 56.20269206151398,
+        "air_quality": 60.127739344917615
+      },
+      "sensitivity": 1.876364857874525,
+      "weight": 0.8898025489736623,
+      "active": true
+    },
+    {
+      "id": "u_0412_3",
+      "role": "elder",
+      "preferences": {
+        "temperature": 21.585130970690912,
+        "light": 52.007476780705524,
+        "humidity": 52.41488257827439,
+        "air_quality": 63.11053774454002
+      },
+      "sensitivity": 2.1407126009374893,
+      "weight": 1.126676588716081,
+      "active": true
+    },
+    {
+      "id": "u_0412_4",
+      "role": "elder",
+      "preferences": {
+        "temperature": 26.384965844154777,
+        "light": 62.532634854728144,
+        "humidity": 52.20182624482339,
+        "air_quality": 70.37828094185961
+      },
+      "sensitivity": 1.9095648331623556,
+      "weight": 0.6847645523156038,
+      "active": true
+    },
+    {
+      "id": "u_0412_5",
+      "role": "elder",
+      "preferences": {
+        "temperature": 23.415186778962077,
+        "light": 44.39252641146239,
+        "humidity": 50.55419298339944,
+        "air_quality": 69.63406459394955
+      },
+      "sensitivity": 3.4517825364731327,
+      "weight": 0.9443504376513714,
+      "active": true
+    }
+  ]
+}

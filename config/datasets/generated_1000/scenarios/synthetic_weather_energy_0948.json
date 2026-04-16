@@ -1,0 +1,82 @@
+{
+  "scenario_id": "GS0948",
+  "scenario_name": "Synthetic weather_energy 0948",
+  "description": "Auto-generated scenario #948 based on template weather_energy.",
+  "template_id": "weather_energy",
+  "metadata": {
+    "template_id": "weather_energy",
+    "source": "synthetic_generator_v1",
+    "generation_seed": 855755
+  },
+  "devices": [
+    {
+      "name": "temperature",
+      "range_min": 18,
+      "range_max": 30,
+      "unit": "°C",
+      "priority": 1.0
+    },
+    {
+      "name": "light",
+      "range_min": 0,
+      "range_max": 100,
+      "unit": "%",
+      "priority": 0.9
+    },
+    {
+      "name": "humidity",
+      "range_min": 30,
+      "range_max": 75,
+      "unit": "%",
+      "priority": 0.85
+    },
+    {
+      "name": "air_quality",
+      "range_min": 0,
+      "range_max": 100,
+      "unit": "%",
+      "priority": 0.7
+    }
+  ],
+  "users": [
+    {
+      "id": "u_0948_1",
+      "role": "adult",
+      "preferences": {
+        "temperature": 23.892213302605374,
+        "light": 52.57360380558362,
+        "humidity": 41.757520053340286,
+        "air_quality": 78.93877335480032
+      },
+      "sensitivity": 2.1890977522362625,
+      "weight": 0.9257147114653094,
+      "active": true
+    },
+    {
+      "id": "u_0948_2",
+      "role": "adult",
+      "preferences": {
+        "temperature": 25.64295686110819,
+        "light": 50.496564443019864,
+        "humidity": 43.27664147808408,
+        "air_quality": 67.84313739489424
+      },
+      "sensitivity": 2.3016104909861053,
+      "weight": 1.0234228860218084,
+      "active": true
+    },
+    {
+      "id": "u_0948_3",
+      "role": "elder",
+      "preferences": {
+        "temperature": 21.593434993799658,
+        "light": 35.01191226676204,
+        "humidity": 75.0,
+        "air_quality": 74.945061767528
+      },
+      "sensitivity": 1.5543938054436617,
+      "weight": 1.3656493485147283,
+      "active": true
+    }
+  ]
+}

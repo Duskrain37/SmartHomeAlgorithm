@@ -1,0 +1,108 @@
+{
+  "scenario_id": "GS0085",
+  "scenario_name": "Synthetic baby_care 0085",
+  "description": "Auto-generated scenario #85 based on template baby_care.",
+  "template_id": "baby_care",
+  "metadata": {
+    "template_id": "baby_care",
+    "source": "synthetic_generator_v1",
+    "generation_seed": 5958
+  },
+  "devices": [
+    {
+      "name": "temperature",
+      "range_min": 18,
+      "range_max": 30,
+      "unit": "°C",
+      "priority": 1.0
+    },
+    {
+      "name": "light",
+      "range_min": 0,
+      "range_max": 100,
+      "unit": "%",
+      "priority": 0.9
+    },
+    {
+      "name": "volume",
+      "range_min": 0,
+      "range_max": 100,
+      "unit": "%",
+      "priority": 0.8
+    },
+    {
+      "name": "humidity",
+      "range_min": 30,
+      "range_max": 75,
+      "unit": "%",
+      "priority": 0.85
+    }
+  ],
+  "users": [
+    {
+      "id": "u_0085_1",
+      "role": "infant",
+      "preferences": {
+        "temperature": 28.44978235417186,
+        "light": 24.164923590393677,
+        "volume": 16.93469415384989,
+        "humidity": 50.48382754754281
+      },
+      "sensitivity": 2.056930936160021,
+      "weight": 1.0812669604410943,
+      "active": true
+    },
+    {
+      "id": "u_0085_2",
+      "role": "adult",
+      "preferences": {
+        "temperature": 23.88962727253684,
+        "light": 10.380729141800629,
+        "volume": 0.1771407551135855,
+        "humidity": 72.92232238112106
+      },
+      "sensitivity": 2.335400212251424,
+      "weight": 0.8255000115046935,
+      "active": true
+    },
+    {
+      "id": "u_0085_3",
+      "role": "adult",
+      "preferences": {
+        "temperature": 21.176492745730133,
+        "light": 21.18432082225098,
+        "volume": 0.0,
+        "humidity": 42.043041366646065
+      },
+      "sensitivity": 1.944128364153682,
+      "weight": 1.0865921738717665,
+      "active": true
+    },
+    {
+      "id": "u_0085_4",
+      "role": "child",
+      "preferences": {
+        "temperature": 22.16124187639724,
+        "light": 10.87652968732371,
+        "volume": 11.54218635144803,
+        "humidity": 47.99009130075979
+      },
+      "sensitivity": 2.6755997511054264,
+      "weight": 0.8790908589817896,
+      "active": true
+    },
+    {
+      "id": "u_0085_5",
+      "role": "pet",
+      "preferences": {
+        "temperature": 22.456915779609403,
+        "light": 2.28083662847634,
+        "volume": 2.5097803120310456,
+        "humidity": 57.625847987155744
+      },
+      "sensitivity": 2.1232417832372867,
+      "weight": 0.9659839950684543,
+      "active": true
+    }
+  ]
+}
