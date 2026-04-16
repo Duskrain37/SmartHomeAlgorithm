@@ -1,41 +1,118 @@
 {
   "scenario_id": "GS0839",
   "scenario_name": "Synthetic fitness 0839",
-  "description": "Auto-generated scenario #839 based on template fitness.",
+  "description": "Auto-generated scenario #839 based on template fitness.（已升级为多设备空间感知场景）",
   "template_id": "fitness",
   "metadata": {
     "template_id": "fitness",
     "source": "synthetic_generator_v1",
-    "generation_seed": 4044549
+    "generation_seed": 4044549,
+    "room_size": {
+      "x": 6.8,
+      "y": 5.4,
+      "z": 3.0
+    },
+    "spatial_model": "distance_weighted_multi_device_v3",
+    "rare_sample": false
   },
   "devices": [
     {
-      "name": "temperature",
-      "range_min": 18,
-      "range_max": 30,
+      "name": "light_a",
+      "device_type": "light",
+      "range_min": 0.0,
+      "range_max": 100.0,
+      "unit": "%",
+      "priority": 1.0,
+      "position": [
+        1.904,
+        1.188,
+        2.9
+      ],
+      "effect_strength": 1.0
+    },
+    {
+      "name": "light_b",
+      "device_type": "light",
+      "range_min": 0.0,
+      "range_max": 78.0,
+      "unit": "%",
+      "priority": 0.9,
+      "position": [
+        4.896,
+        1.296,
+        2.88
+      ],
+      "effect_strength": 0.88
+    },
+    {
+      "name": "light_c",
+      "device_type": "light",
+      "range_min": 0.0,
+      "range_max": 70.0,
+      "unit": "%",
+      "priority": 0.9,
+      "position": [
+        3.4,
+        3.24,
+        2.85
+      ],
+      "effect_strength": 0.76
+    },
+    {
+      "name": "speaker_a",
+      "device_type": "sound",
+      "range_min": 0.0,
+      "range_max": 100.0,
+      "unit": "%",
+      "priority": 0.8,
+      "position": [
+        0.7,
+        4.7,
+        1.35
+      ],
+      "effect_strength": 1.0
+    },
+    {
+      "name": "speaker_b",
+      "device_type": "sound",
+      "range_min": 0.0,
+      "range_max": 85.0,
+      "unit": "%",
+      "priority": 0.7,
+      "position": [
+        6.1,
+        4.7,
+        1.35
+      ],
+      "effect_strength": 0.86
+    },
+    {
+      "name": "ac_1",
+      "device_type": "temperature",
+      "range_min": 18.0,
+      "range_max": 30.0,
       "unit": "°C",
-      "priority": 1.0
+      "priority": 0.95,
+      "position": [
+        0.55,
+        2.7,
+        2.2
+      ],
+      "effect_strength": 1.0
     },
     {
-      "name": "light",
-      "range_min": 0,
-      "range_max": 100,
+      "name": "humidifier_1",
+      "device_type": "humidity",
+      "range_min": 30.0,
+      "range_max": 70.0,
       "unit": "%",
-      "priority": 0.9
-    },
-    {
-      "name": "volume",
-      "range_min": 0,
-      "range_max": 100,
-      "unit": "%",
-      "priority": 0.8
-    },
-    {
-      "name": "air_quality",
-      "range_min": 0,
-      "range_max": 100,
-      "unit": "%",
-      "priority": 0.7
+      "priority": 0.6,
+      "position": [
+        3.536,
+        3.132,
+        0.55
+      ],
+      "effect_strength": 0.9
     }
   ],
   "users": [
@@ -45,12 +122,18 @@
       "preferences": {
         "temperature": 21.65925679113597,
         "light": 89.29004225947052,
-        "volume": 54.023334985470434,
-        "air_quality": 72.91959440856203
+        "sound": 54.023334985470434,
+        "humidity": 50.0,
+        "volume": 54.023334985470434
       },
       "sensitivity": 1.59034595605634,
       "weight": 1.6,
-      "active": true
+      "active": true,
+      "position": [
+        2.758,
+        2.984,
+        0.0
+      ]
     },
     {
       "id": "u_0839_2",
@@ -58,12 +141,18 @@
       "preferences": {
         "temperature": 24.99623832499708,
         "light": 59.63117391096878,
-        "volume": 62.38355741094344,
-        "air_quality": 95.12039046369047
+        "sound": 62.38355741094344,
+        "humidity": 50.0,
+        "volume": 62.38355741094344
       },
       "sensitivity": 2.713305660788952,
       "weight": 1.2228851433412427,
-      "active": true
+      "active": true,
+      "position": [
+        0.919,
+        1.443,
+        0.0
+      ]
     },
     {
       "id": "u_0839_3",
@@ -71,38 +160,52 @@
       "preferences": {
         "temperature": 18.182985062949253,
         "light": 61.83426288803676,
-        "volume": 77.58070716999093,
-        "air_quality": 85.0112406669978
+        "sound": 77.58070716999093,
+        "humidity": 50.0,
+        "volume": 77.58070716999093
       },
       "sensitivity": 1.7638300372882747,
       "weight": 1.6,
-      "active": true
-    },
-    {
-      "id": "u_0839_4",
-      "role": "elder",
-      "preferences": {
-        "temperature": 20.763724166792112,
-        "light": 91.08925323178079,
-        "volume": 44.71094381399887,
-        "air_quality": 85.27346314433814
-      },
-      "sensitivity": 1.846940668532648,
-      "weight": 0.9359100191776897,
-      "active": true
-    },
-    {
-      "id": "u_0839_5",
-      "role": "adult",
-      "preferences": {
-        "temperature": 22.012468138736736,
-        "light": 83.31478028507188,
-        "volume": 66.53076889194858,
-        "air_quality": 77.72066099325232
-      },
-      "sensitivity": 2.078187919995161,
-      "weight": 1.3174291685890205,
-      "active": true
+      "active": true,
+      "position": [
+        2.433,
+        4.179,
+        0.0
+      ]
     }
-  ]
+  ],
+  "ambient_state": {
+    "light": 56.0,
+    "temperature": 23.7,
+    "humidity": 50.0,
+    "sound": 30.0
+  },
+  "perception_settings": {
+    "light": {
+      "sigma": 2.6,
+      "p": 2.0,
+      "distance_sensitive": true
+    },
+    "sound": {
+      "sigma": 2.1,
+      "p": 2.0,
+      "distance_sensitive": true
+    },
+    "temperature": {
+      "sigma": 3.2,
+      "p": 1.5,
+      "distance_sensitive": false,
+      "eta_min": 0.16,
+      "eta_max": 0.78,
+      "lambda": 3.8
+    },
+    "humidity": {
+      "sigma": 3.1,
+      "p": 1.5,
+      "distance_sensitive": false,
+      "eta_min": 0.1,
+      "eta_max": 0.62,
+      "lambda": 4.2
+    }
+  }
 }

@@ -18,8 +18,8 @@ class SimpleAverageSolver(BaseSolver):
             # 计算所有活跃用户对该设备偏好的平均值
             preferences = []
             for user_id in active_users:
-                user = scenario.get_user(user_id)
-                pref = user.get_preference(device_name)
+                # 中文注释：优先按设备名读取，取不到时按设备类型指标（light/sound/temperature/humidity）读取
+                pref = scenario.get_preference_for_device(user_id, device_name)
                 if pref is not None:
                     preferences.append(pref)
             

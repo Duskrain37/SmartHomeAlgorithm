@@ -48,7 +48,7 @@ DEFAULT_RUN_SETTINGS: Dict[str, Any] = {
     "global_seed": 2026,
     "record_run": True,
     "record_dir": "outputs/runs",
-    "dataset_mode": "existing18",
+    "dataset_mode": "18",
     "dataset_catalog_path": "config/datasets/catalog.json",
     "dataset_auto_generate_if_missing": True,
     "generated_dataset_target_count": 100,
@@ -69,17 +69,44 @@ class ScenarioRunner:
         self.user_settings = self._load_user_settings()
         self.solver_settings = self._load_solver_settings(self.user_settings)
         self.run_settings = self._load_run_settings(self.user_settings)
+        self.dataset_sample_count = 18
         self.config_loader = config_loader or self._build_config_loader()
         self.solvers = self._build_solvers()
 
-    def _build_config_loader(self) -> ConfigLoader:
-        mode = str(self.run_settings.get("dataset_mode", "existing18")).lower()
-        dataset_map = {
-            "existing18": "existing_18",
-            "generated100": "generated_100",
-            "generated1000": "generated_1000",
+    def _parse_dataset_mode(self) -> Tuple[int, str, str]:
+        """解析 dataset_mode。
+
+        新规则：
+        - 1~18: 使用 existing_18，并随机抽取指定数量
+        - 19~1000: 使用 generated_1000，并随机抽取指定数量
+        """
+        raw = self.run_settings.get("dataset_mode", "18")
+        mode = str(raw).strip().lower()
+
+        legacy = {
+            "existing18": 18,
+            "generated100": 100,
+            "generated1000": 1000,
         }
-        dataset_id = dataset_map.get(mode, "existing_18")
+        if mode in legacy:
+            count = legacy[mode]
+        else:
+            try:
+                count = int(mode)
+            except ValueError:
+                raise ValueError(
+                    f"dataset_mode 非法: {raw}. 现仅支持 1~1000 的整数（字符串或数字均可）。"
+                )
+
+        if count < 1 or count > 1000:
+            raise ValueError(f"dataset_mode 超出范围: {count}. 仅支持 1~1000。")
+
+        dataset_id = "existing_18" if count <= 18 else "generated_1000"
+        return count, dataset_id, mode
+
+    def _build_config_loader(self) -> ConfigLoader:
+        count, dataset_id, mode = self._parse_dataset_mode()
+        self.dataset_sample_count = int(count)
 
         loader = ConfigLoader(
             catalog_path=str(self.run_settings.get("dataset_catalog_path", "config/datasets/catalog.json")),
@@ -94,7 +121,7 @@ class ScenarioRunner:
         info = loader.get_active_dataset_info()
         print(
             "数据集模式: "
-            f"{mode} (dataset_id={info.get('dataset_id')}, "
+            f"{mode} -> 抽样数量={count} (dataset_id={info.get('dataset_id')}, "
             f"scenarios={info.get('config_dir')})"
         )
         return loader
@@ -230,11 +257,23 @@ class ScenarioRunner:
                 result["scenario"] = scenario.scenario_name
                 result["solver_key"] = solver_name
                 result["solve_time_sec"] = float(elapsed)
+                # 中文注释：新增输出——每个设备的最终控制值，便于真实部署解释
+                result["device_outputs"] = scenario.solution_to_device_values(
+                    np.asarray(result.get("solution", []), dtype=float)
+                )
+                # 中文注释：新增输出——每位用户对各指标的感知值（距离加权后的结果）
+                user_perceived: Dict[str, Dict[str, float]] = {}
+                for uid in scenario.get_active_users():
+                    user_perceived[uid] = scenario.compute_user_perceived_metrics(
+                        uid, result["device_outputs"]
+                    )
+                result["user_perceived_metrics"] = user_perceived
                 results.append(result)
 
                 print(f"{result['method']}:")
                 print(f"  设备设置: {self._format_solution(result['solution'], scenario)}")
                 print(f"  用户满意度: {self._format_satisfactions(result['satisfactions'])}")
+                print(f"  设备输出: {result['device_outputs']}")
                 print(f"  平均满意度: {result['avg_satisfaction']:.3f}")
                 print(f"  最差用户: {result['min_satisfaction']:.3f}")
                 print(f"  求解耗时: {elapsed:.4f}s")
@@ -326,6 +365,12 @@ class ScenarioRunner:
             return names, {name: split for name in names}
 
         names = self.config_loader.list_scenarios()
+        target = int(getattr(self, "dataset_sample_count", len(names)))
+        if target < len(names):
+            seed = int(self.run_settings.get("global_seed", 2026))
+            rng = np.random.default_rng(seed)
+            names = sorted(rng.choice(names, size=target, replace=False).tolist())
+            print(f"场景抽样: 从 {len(self.config_loader.list_scenarios())} 个候选中抽取 {len(names)} 个")
         return names, {name: "all" for name in names}
 
     def _record_run(

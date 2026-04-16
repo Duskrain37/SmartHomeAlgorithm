@@ -1,28 +1,29 @@
-# Synthetic Dataset Quality Report
+# generated_1000 数据集质量报告（中文）
 
-- dataset_id: generated_1000
-- sample_count: 1000
-- reliability_score: 99.10
-- verdict: PASS
+## 一、目标与结果
+- 场景数量：1000
+- 平均灯具数量：2.50（目标 2.5）
+- 平均发声设备数量：2.00（目标 2.0）
+- 平均空调数量：1.50（目标 1.5）
+- 平均用户数量：3.60（目标 3.6）
+- 3-5人场景占比：80.00%（目标 80%）
+- 罕见样本占比：3.00%（目标 3%）
 
-## Scientific Methods
-- Constraint Validation: full schema and bound checks
-- Stratification Similarity: Jensen-Shannon divergence
-- Duplicate Detection: SHA-256 canonical hash
-- Bootstrap Stability: 95% CI of active-user mean
+## 二、罕见样本说明（差异化）
+- 人在空中：6
+- 空调出风口在地下：6
+- 音箱在地下：6
+- 用户坐标在房间外：6
+- 灯具高度异常偏高：6
+- 注：以上异常类型共同构成 3% 的罕见样本，且形态差异明显，避免异常样本同质化。
 
-## Integrity
-- invalid_records: 0
-- preference_range_violations: 0
-- records_without_active_users: 0
-- duplicate_count: 0
+## 三、现实性与有效性
+- 偏好越界条目：0
+- 重复样本数量：0
+- 用户位于地面占比：99.58%
+- 灯具合理高度占比（z>=0.6）：100.00%
+- 空调高位安装占比（z>=2.0）：99.00%
 
-## Split Quality
-- split_counts: {'val': 153, 'train': 700, 'test': 147}
-- observed_ratios: {'train': 0.7, 'val': 0.153, 'test': 0.147}
-- ratio_abs_errors: {'train': 0.0, 'val': 0.0030000000000000027, 'test': 0.0030000000000000027}
-- js_divergence_by_split: {'train': 0.0, 'val': 0.0, 'test': 0.0}
-
-## Stability
-- active_user_mean: 3.8250
-- active_user_ci95: [3.757, 3.894]
+## 四、结论
+- 结论：通过
+- 该数据集满足指定数量分布与异常样本约束，可用于空间感知多设备模型训练与评估。

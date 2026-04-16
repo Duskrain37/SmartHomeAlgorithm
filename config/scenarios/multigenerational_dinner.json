@@ -1,55 +1,269 @@
 {
   "scenario_id": "S14",
   "scenario_name": "三代同堂晚餐场景",
-  "description": "晚餐时段多人同处客餐厅，老人、父母、青少年和儿童偏好冲突明显。",
+  "description": "晚餐时段多人同处客餐厅，老人、父母、青少年和儿童偏好冲突明显。（已升级为多设备空间感知场景）",
   "devices": [
-    {"name": "temperature", "range_min": 18, "range_max": 30, "unit": "°C", "priority": 1.0},
-    {"name": "light", "range_min": 0, "range_max": 100, "unit": "%", "priority": 0.9},
-    {"name": "volume", "range_min": 0, "range_max": 100, "unit": "%", "priority": 0.8},
-    {"name": "humidity", "range_min": 30, "range_max": 70, "unit": "%", "priority": 0.7}
+    {
+      "name": "light_a",
+      "device_type": "light",
+      "range_min": 0.0,
+      "range_max": 100.0,
+      "unit": "%",
+      "priority": 1.0,
+      "position": [
+        1.0,
+        1.0,
+        2.6
+      ],
+      "effect_strength": 1.0
+    },
+    {
+      "name": "light_b",
+      "device_type": "light",
+      "range_min": 0.0,
+      "range_max": 70.0,
+      "unit": "%",
+      "priority": 0.9,
+      "position": [
+        5.2,
+        1.2,
+        2.6
+      ],
+      "effect_strength": 0.8
+    },
+    {
+      "name": "speaker_a",
+      "device_type": "sound",
+      "range_min": 0.0,
+      "range_max": 100.0,
+      "unit": "%",
+      "priority": 0.8,
+      "position": [
+        1.2,
+        4.5,
+        1.2
+      ],
+      "effect_strength": 1.0
+    },
+    {
+      "name": "speaker_b",
+      "device_type": "sound",
+      "range_min": 0.0,
+      "range_max": 80.0,
+      "unit": "%",
+      "priority": 0.7,
+      "position": [
+        5.0,
+        4.3,
+        1.2
+      ],
+      "effect_strength": 0.85
+    },
+    {
+      "name": "ac_1",
+      "device_type": "temperature",
+      "range_min": 18.0,
+      "range_max": 30.0,
+      "unit": "°C",
+      "priority": 0.95,
+      "position": [
+        0.8,
+        2.8,
+        2.3
+      ],
+      "effect_strength": 1.0
+    },
+    {
+      "name": "ac_2",
+      "device_type": "temperature",
+      "range_min": 18.0,
+      "range_max": 30.0,
+      "unit": "°C",
+      "priority": 0.95,
+      "position": [
+        5.6,
+        2.8,
+        2.3
+      ],
+      "effect_strength": 0.92
+    },
+    {
+      "name": "ac_3",
+      "device_type": "temperature",
+      "range_min": 18.0,
+      "range_max": 30.0,
+      "unit": "°C",
+      "priority": 0.95,
+      "position": [
+        3.2,
+        5.0,
+        2.3
+      ],
+      "effect_strength": 0.84
+    },
+    {
+      "name": "humidifier_1",
+      "device_type": "humidity",
+      "range_min": 30.0,
+      "range_max": 70.0,
+      "unit": "%",
+      "priority": 0.6,
+      "position": [
+        3.1,
+        3.3,
+        1.0
+      ],
+      "effect_strength": 0.9
+    }
   ],
   "users": [
     {
       "id": "grandpa",
       "role": "elder",
-      "preferences": {"temperature": 27, "light": 58, "volume": 18, "humidity": 52},
+      "preferences": {
+        "temperature": 27.0,
+        "light": 58.0,
+        "sound": 18.0,
+        "humidity": 52.0,
+        "volume": 18.0
+      },
       "sensitivity": 2.9,
-      "weight": 1.3
+      "weight": 1.3,
+      "active": true,
+      "position": [
+        1.2,
+        1.5,
+        1.1
+      ]
     },
     {
       "id": "grandma",
       "role": "elder",
-      "preferences": {"temperature": 26, "light": 55, "volume": 16, "humidity": 54},
+      "preferences": {
+        "temperature": 26.0,
+        "light": 55.0,
+        "sound": 16.0,
+        "humidity": 54.0,
+        "volume": 16.0
+      },
       "sensitivity": 2.7,
-      "weight": 1.2
+      "weight": 1.2,
+      "active": true,
+      "position": [
+        2.8,
+        1.8,
+        1.1
+      ]
     },
     {
       "id": "father",
       "role": "adult",
-      "preferences": {"temperature": 24, "light": 72, "volume": 35, "humidity": 46},
+      "preferences": {
+        "temperature": 24.0,
+        "light": 72.0,
+        "sound": 35.0,
+        "humidity": 46.0,
+        "volume": 35.0
+      },
       "sensitivity": 1.8,
-      "weight": 1.1
+      "weight": 1.1,
+      "active": true,
+      "position": [
+        4.2,
+        2.2,
+        1.1
+      ]
     },
     {
       "id": "mother",
       "role": "adult",
-      "preferences": {"temperature": 25, "light": 75, "volume": 28, "humidity": 48},
+      "preferences": {
+        "temperature": 25.0,
+        "light": 75.0,
+        "sound": 28.0,
+        "humidity": 48.0,
+        "volume": 28.0
+      },
       "sensitivity": 1.9,
-      "weight": 1.1
+      "weight": 1.1,
+      "active": true,
+      "position": [
+        5.5,
+        1.4,
+        1.1
+      ]
     },
     {
       "id": "teenager",
       "role": "teen",
-      "preferences": {"temperature": 22, "light": 82, "volume": 60, "humidity": 43},
+      "preferences": {
+        "temperature": 22.0,
+        "light": 82.0,
+        "sound": 60.0,
+        "humidity": 43.0,
+        "volume": 60.0
+      },
       "sensitivity": 2.3,
-      "weight": 1.0
+      "weight": 1.0,
+      "active": true,
+      "position": [
+        2.0,
+        4.0,
+        1.1
+      ]
     },
     {
       "id": "child",
       "role": "child",
-      "preferences": {"temperature": 24, "light": 78, "volume": 45, "humidity": 50},
+      "preferences": {
+        "temperature": 24.0,
+        "light": 78.0,
+        "sound": 45.0,
+        "humidity": 50.0,
+        "volume": 45.0
+      },
       "sensitivity": 2.6,
-      "weight": 0.9
+      "weight": 0.9,
+      "active": true,
+      "position": [
+        4.8,
+        4.2,
+        1.1
+      ]
     }
-  ]
+  ],
+  "ambient_state": {
+    "light": 30.0,
+    "temperature": 24.0,
+    "humidity": 50.0,
+    "sound": 12.5
+  },
+  "perception_settings": {
+    "light": {
+      "sigma": 2.5,
+      "p": 2.0,
+      "distance_sensitive": true
+    },
+    "sound": {
+      "sigma": 2.0,
+      "p": 2.0,
+      "distance_sensitive": true
+    },
+    "temperature": {
+      "sigma": 3.0,
+      "p": 1.5,
+      "distance_sensitive": false,
+      "eta_min": 0.15,
+      "eta_max": 0.75,
+      "lambda": 3.5
+    },
+    "humidity": {
+      "sigma": 3.0,
+      "p": 1.5,
+      "distance_sensitive": false,
+      "eta_min": 0.1,
+      "eta_max": 0.6,
+      "lambda": 4.0
+    }
+  }
 }

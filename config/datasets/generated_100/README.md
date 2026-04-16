@@ -11,7 +11,7 @@
 - `scenarios/`：原始生成的场景 JSON 文件
 
 ## 用法
-- 在 `config/solver_settings.json` 中选择 `dataset_mode=generated100`。
+- 在 `config/solver_settings.json` 中选择 `dataset_mode=100`。
 - 运行 `python main.py`。
 
 ---
@@ -29,5 +29,5 @@ Synthetic dataset with 100 scenarios for moderate-scale benchmarking.
 - `scenarios/`: raw generated scenario JSON files
 
 ## Usage
-- Select `dataset_mode=generated100` in `config/solver_settings.json`.
+- Select `dataset_mode=100` in `config/solver_settings.json`.
 - Run `python main.py`.

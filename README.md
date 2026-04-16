@@ -1,82 +1,85 @@
 # 智能家居多用户优化项目
 
 ## 项目概述
-本项目用于评估多个多用户智能家居控制的决策算法。
-给定一个场景（设备 + 用户偏好），每个求解器输出设备设置和用户满意度评分。
-
-仓库名：SmartHomeAlgorithm
-用途：2026毕业设计
+本项目用于多用户智能家居场景下的冲突优化，当前已升级为“空间感知多设备模型”：
+- 一个场景中可包含多个同类型设备（多灯光、多发声设备、1-3 台空调等）
+- 每个设备和每个用户均可配置三维坐标
+- 用户对光照/声音的感知由同类型设备按距离加权得到
+- 温湿度采用“环境基线 + 局部设备影响”融合模型
 
 ## 运行入口
-- 运行所有配置步骤：`python main.py`
-- 核心实现入口：`src/app.py`（根目录的 `main.py` 为兼容性 shim）
+- 运行全部流程：`python main.py`
+- 核心入口实现：`src/app.py`（根目录 `main.py` 为兼容 shim）
 
-## 核心工作流
-1. 从 `config/` 加载数据集和场景索引。
-2. 从 `config/solver_settings.json` 构建启用的求解器。
-3. 将每个场景交由每个求解器求解。
-4. 将运行记录保存到 `outputs/runs/`。
-5. 生成可视化比较图表。
+## 核心建模（实现位于 `core/scenario.py`）
+- 距离：`r = sqrt((x_u-x_d)^2 + (y_u-y_d)^2 + (z_u-z_d)^2)`
+- 距离权重：`w~ = q * exp(-(r/sigma)^p)`
+- 同类多设备感知值：`s_local = sum(w~ * v) / sum(w~)`
+- 温湿度融合：`s = (1-eta)*ambient + eta*s_local`
+
+## 输出结果
+每个 solver 在每个场景会输出：
+- 每用户综合满意度（原有）
+- 平均满意度 / 最差满意度等统计（原有）
+- 每设备最终输出值（新增，`device_outputs`）
+- 每用户感知指标值（新增，`user_perceived_metrics`）
+
+## 可视化图表（`visual/visual.py`）
+- 场景对比柱状图
+- 场景×方法热力图
+- 用户满意度分布图
+- 设备级输出分布图（新增）
+- 用户感知值分布图（新增）
 
 ## 文件夹说明
-- `config/`：运行时设置与数据集元信息
-- `core/`：领域模型（场景、用户、设备）
-- `solvers/`：优化与基线算法
-- `src/`：主要源码树（app + pipeline）
-- `src/pipeline/runner.py`：编排与运行记录
-- `main.py`, `runner.py`：为旧的导入/命令保留的兼容 shim
-- `visual/`：绘图与排名逻辑
-- `experiments/`：数据生成与调参工具
-- `tests/`：冒烟/回归/模型测试
-- `utils/`：数据集/配置访问辅助函数
-- `outputs/`：生成的产物
+- `config/`：场景与运行配置
+- `core/`：领域模型与评估逻辑
+- `solvers/`：优化和基线算法（NSGA-II v3 为默认主力）
+- `src/`：应用与流程编排
+- `visual/`：图表与排名
+- `outputs/`：运行记录与实验产物（可清理后再生成）
 
 ## 快速开始
-1. 在 `config/solver_settings.json` 中选择数据集模式（`existing18`、`generated100`、`generated1000`）。
-2. 在 `config/solver_settings.json` 中启用所需的求解器。
+1. 在 `config/solver_settings.json` 设置 `run_control.dataset_mode`（`18` / `100` / `1000`）。
+2. 配置启用的求解器。
 3. 运行 `python main.py`。
-
-## 说明
-- 默认主力优化求解器为 NSGA-II v3。
-- 排名中包含用于大规模数据集选择的速度-质量综合分。
 
 ---
 
 # Smart Home Multi-User Optimization Project
 
-## Project Overview
-This project evaluates multiple decision algorithms for multi-user smart-home control.
-Given a scenario (devices + user preferences), each solver outputs device settings and user satisfaction scores.
+## Overview
+This project solves multi-user smart-home control conflicts and now uses a spatial multi-device model:
+- multiple devices per metric type in one scenario (e.g., multiple lights/speakers and 1-3 ACs)
+- 3D coordinates for both devices and users
+- distance-weighted perceived values for light/sound
+- ambient-local blending for temperature/humidity
 
-## Main Entry
-- Run all configured steps: `python main.py`
-- Core implementation entry: `src/app.py` (root `main.py` is a compatibility shim)
+## Entry
+- Run full pipeline: `python main.py`
+- Core implementation: `src/app.py` (root `main.py` is a compatibility shim)
 
-## Core Workflow
-1. Load dataset and scenario index from `config/`.
-2. Build enabled solvers from `config/solver_settings.json`.
-3. Run each scenario through each solver.
-4. Save run records to `outputs/runs/`.
-5. Generate visual comparison charts.
+## Core Modeling (`core/scenario.py`)
+- distance: `r = sqrt((x_u-x_d)^2 + (y_u-y_d)^2 + (z_u-z_d)^2)`
+- distance weight: `w~ = q * exp(-(r/sigma)^p)`
+- local perceived value: `s_local = sum(w~ * v) / sum(w~)`
+- ambient blend for temp/humidity: `s = (1-eta)*ambient + eta*s_local`
 
-## Folder Guide
-- `config/`: runtime settings and dataset metadata
-- `core/`: domain models (scenario, user, device)
-- `solvers/`: optimization and baseline algorithms
-- `src/`: primary source tree (app + pipeline)
-- `src/pipeline/runner.py`: orchestration and run recording
-- `main.py`, `runner.py`: compatibility shims for legacy imports/commands
-- `visual/`: plotting and ranking logic
-- `experiments/`: data generation and tuning tools
-- `tests/`: smoke/regression/model tests
-- `utils/`: dataset/config access helpers
-- `outputs/`: generated artifacts
+## Outputs
+For each method and scenario:
+- per-user final satisfaction (existing)
+- aggregate stats such as mean/min satisfaction (existing)
+- per-device control outputs (new, `device_outputs`)
+- per-user perceived metric values (new, `user_perceived_metrics`)
+
+## Visualizations (`visual/visual.py`)
+- scenario comparison bar chart
+- scenario-method heatmap
+- user satisfaction distribution
+- device-output distribution (new)
+- user-perceived-value distribution (new)
 
 ## Quick Start
-1. Select dataset mode in `config/solver_settings.json` (`existing18`, `generated100`, `generated1000`).
-2. Enable desired solvers in `config/solver_settings.json`.
+1. Set dataset mode in `config/solver_settings.json`.
+2. Enable desired solvers.
 3. Run `python main.py`.
-
-## Notes
-- NSGA-II v3 is configured as default main optimization solver.
-- Ranking includes speed-quality composite score for large-scale dataset selection.

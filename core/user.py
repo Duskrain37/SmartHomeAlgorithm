@@ -1,4 +1,4 @@
-from typing import Dict, Any
+from typing import Dict, Any, Optional, Tuple
 
 import numpy as np
 
@@ -16,6 +16,7 @@ class User:
         weight: float = 1.0,
         role: str = "default",
         active: bool = True,
+        position: Optional[Tuple[float, float, float]] = None,
     ):
         self.user_id = user_id
         self.preferences = preferences.copy()
@@ -23,10 +24,34 @@ class User:
         self.weight = weight
         self.role = role
         self.active = active
+        # 用户三维坐标，用于计算和设备的距离
+        self.position = tuple(position) if position is not None else (0.0, 0.0, 0.0)
+
+    def _preference_aliases(self, device_name: str):
+        lowered = str(device_name).lower()
+        aliases = [device_name, lowered]
+        if lowered == "volume":
+            aliases.extend(["sound", "speaker"])
+        if lowered == "sound":
+            aliases.extend(["volume", "speaker"])
+        if lowered == "speaker":
+            aliases.extend(["sound", "volume"])
+        if lowered.startswith("light"):
+            aliases.append("light")
+        if lowered.startswith("speaker"):
+            aliases.extend(["sound", "volume"])
+        if lowered.startswith("ac"):
+            aliases.extend(["temperature", "temp"])
+        if lowered.startswith("humid"):
+            aliases.append("humidity")
+        return aliases
 
     def get_preference(self, device_name: str) -> float:
         """获取用户对指定设备的偏好值"""
-        return self.preferences.get(device_name, None)
+        for key in self._preference_aliases(device_name):
+            if key in self.preferences:
+                return self.preferences[key]
+        return None
 
     def set_preference(self, device_name: str, value: float):
         """设置用户对指定设备的偏好"""
@@ -44,7 +69,7 @@ class User:
 
         if device.name == "temperature":
             return device.range_max if ideal <= 24 else device.range_min
-        if device.name in ["light", "volume"]:
+        if device.name in ["light", "volume", "sound"]:
             return device.range_max if ideal <= 50 else device.range_min
 
         dist_to_min = abs(ideal - device.range_min)
@@ -115,6 +140,7 @@ class User:
             "sensitivity": self.sensitivity,
             "weight": self.weight,
             "active": self.active,
+            "position": list(self.position),
         }
 
     @classmethod
@@ -124,6 +150,10 @@ class User:
         if not user_id:
             raise KeyError("缺少用户标识字段: 需要 'id' 或 'user_id'")
 
+        pos = data.get("position", [0.0, 0.0, 0.0])
+        if not isinstance(pos, (list, tuple)) or len(pos) != 3:
+            pos = [0.0, 0.0, 0.0]
+
         return cls(
             user_id=user_id,
             preferences=data["preferences"],
@@ -131,6 +161,7 @@ class User:
             weight=data.get("weight", 1.0),
             role=data.get("role", "default"),
             active=data.get("active", True),
+            position=(float(pos[0]), float(pos[1]), float(pos[2])),
         )
 
     def __repr__(self):

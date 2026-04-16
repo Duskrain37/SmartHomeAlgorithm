@@ -7,14 +7,6 @@
       "scenario_dir": "config/scenarios",
       "index_path": "config/scenario_index.json"
     },
-    "generated_100": {
-      "description": "Synthetic dataset with 100 generated scenarios",
-      "scenario_dir": "config/datasets/generated_100/scenarios",
-      "index_path": "config/datasets/generated_100/scenario_index.json",
-      "bundle_path": "config/datasets/generated_100/dataset_bundle.json",
-      "quality_report_json": "config/datasets/generated_100/quality_report.json",
-      "quality_report_md": "config/datasets/generated_100/quality_report.md"
-    },
     "generated_1000": {
       "description": "Synthetic dataset with 1000 generated scenarios",
       "scenario_dir": "config/datasets/generated_1000/scenarios",

@@ -3,7 +3,7 @@
     "global_seed": 2026,
     "record_run": true,
     "record_dir": "outputs/runs",
-    "dataset_mode": "generated100",
+    "dataset_mode": "200",
     "dataset_catalog_path": "config/datasets/catalog.json",
     "dataset_auto_generate_if_missing": true,
     "generated_dataset_target_count": 100,

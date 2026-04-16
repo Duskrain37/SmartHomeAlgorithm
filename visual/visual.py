@@ -29,6 +29,61 @@ def _build_dataframe(all_results: List[Dict[str, Any]]) -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
+def _build_device_output_dataframe(all_results: List[Dict[str, Any]]) -> pd.DataFrame:
+    rows = []
+    for result in all_results:
+        scenario = result.get("scenario", "未知场景")
+        method = result.get("method", "未知方法")
+        outputs = result.get("device_outputs", {})
+        if not isinstance(outputs, dict):
+            continue
+        for device_name, value in outputs.items():
+            lowered = str(device_name).lower()
+            metric = "other"
+            if "light" in lowered:
+                metric = "light"
+            elif "speaker" in lowered or "sound" in lowered or "volume" in lowered:
+                metric = "sound"
+            elif "ac" in lowered or "temp" in lowered:
+                metric = "temperature"
+            elif "humid" in lowered:
+                metric = "humidity"
+            rows.append(
+                {
+                    "场景": scenario,
+                    "方法": method,
+                    "设备": str(device_name),
+                    "指标": metric,
+                    "输出值": float(value),
+                }
+            )
+    return pd.DataFrame(rows)
+
+
+def _build_user_perceived_dataframe(all_results: List[Dict[str, Any]]) -> pd.DataFrame:
+    rows = []
+    for result in all_results:
+        scenario = result.get("scenario", "未知场景")
+        method = result.get("method", "未知方法")
+        user_perceived = result.get("user_perceived_metrics", {})
+        if not isinstance(user_perceived, dict):
+            continue
+        for user_id, metric_values in user_perceived.items():
+            if not isinstance(metric_values, dict):
+                continue
+            for metric, value in metric_values.items():
+                rows.append(
+                    {
+                        "场景": scenario,
+                        "方法": method,
+                        "用户": str(user_id),
+                        "指标": str(metric),
+                        "感知值": float(value),
+                    }
+                )
+    return pd.DataFrame(rows)
+
+
 def _method_palette(methods: List[str]) -> Dict[str, str]:
     colors = ["#2563eb", "#f59e0b", "#10b981", "#ef4444", "#8b5cf6", "#0ea5e9"]
     return {method: colors[i % len(colors)] for i, method in enumerate(methods)}
@@ -200,47 +255,51 @@ def plot_user_distribution(
     return fig
 
 
-def plot_efficiency_fairness(
-    df: pd.DataFrame,
+def plot_device_output_distribution(
+    device_df: pd.DataFrame,
     methods: List[str],
     palette: Dict[str, str],
     save_path: str = None,
     show: bool = True
 ):
-    """图4：效率-公平性散点图（均值 vs 最差用户）"""
-    fig, ax = plt.subplots(figsize=(10, 8), facecolor="#f8fafc")
-    
-    method_stat = df.groupby("方法").agg(
-        avg=("满意度", "mean"),
-        worst=("满意度", "min"),
-        std=("满意度", "std")
-    )
-    method_stat["std"] = method_stat["std"].fillna(0)
-    
-    for method in methods:
-        row = method_stat.loc[method]
-        ax.scatter(
-            row["avg"],
-            row["worst"],
-            s=220 + row["std"] * 1800,
-            color=palette[method],
-            alpha=0.8,
-            edgecolor="#0f172a",
-            linewidth=0.8,
-            label=method
+    """图4：设备级输出分布图（按指标分面）"""
+    if device_df.empty:
+        return None
+
+    metrics = [m for m in ["light", "sound", "temperature", "humidity", "other"] if m in device_df["指标"].unique()]
+    n = len(metrics)
+    cols = 2
+    rows = int(np.ceil(n / cols))
+    fig, axes = plt.subplots(rows, cols, figsize=(12, max(6, rows * 4)), facecolor="#f8fafc")
+    axes = np.array(axes).reshape(-1)
+
+    for idx, metric in enumerate(metrics):
+        ax = axes[idx]
+        sub = device_df[device_df["指标"] == metric]
+        box_data = [sub[sub["方法"] == method]["输出值"].values for method in methods]
+        box = ax.boxplot(
+            box_data,
+            labels=methods,
+            patch_artist=True,
+            showmeans=True,
+            meanprops={"marker": "D", "markerfacecolor": "#ffffff", "markeredgecolor": "#111827"},
         )
-        ax.text(row["avg"] + 0.005, row["worst"] + 0.005, method, fontsize=9)
-    
-    ax.set_title("效率-公平性对比（均值 vs 最差用户）", fontsize=14, fontweight="bold")
-    ax.set_xlabel("整体平均满意度", fontsize=12)
-    ax.set_ylabel("最差用户满意度", fontsize=12)
-    ax.set_xlim(0, 1.0)
-    ax.set_ylim(0, 1.0)
-    ax.grid(linestyle="--", alpha=0.25)
-    ax.legend(loc="lower right", fontsize=10)
+        for patch, method in zip(box["boxes"], methods):
+            patch.set_facecolor(palette[method])
+            patch.set_alpha(0.55)
+        ax.set_title(f"设备输出分布 - {metric}", fontsize=12, fontweight="bold")
+        ax.set_ylabel("设备输出值", fontsize=10)
+        ax.grid(axis="y", linestyle="--", alpha=0.25)
+        ax.tick_params(axis="x", rotation=15)
+
+    for idx in range(n, len(axes)):
+        axes[idx].axis("off")
     
     plt.tight_layout()
     
+    plt.suptitle("设备级输出分布图", fontsize=14, fontweight="bold", y=0.995)
+    plt.tight_layout()
+
     if save_path:
         plt.savefig(save_path, dpi=300, bbox_inches="tight")
     if show:
@@ -248,6 +307,63 @@ def plot_efficiency_fairness(
     else:
         plt.close()
     
+    return fig
+
+
+def plot_user_perceived_distribution(
+    perceived_df: pd.DataFrame,
+    methods: List[str],
+    palette: Dict[str, str],
+    save_path: str = None,
+    show: bool = True,
+):
+    """图5：用户感知值分布图（按指标分面）"""
+    if perceived_df.empty:
+        return None
+
+    metric_order = ["light", "sound", "temperature", "humidity"]
+    metrics = [m for m in metric_order if m in perceived_df["指标"].unique()]
+    if not metrics:
+        metrics = sorted(perceived_df["指标"].unique().tolist())
+
+    n = len(metrics)
+    cols = 2
+    rows = int(np.ceil(n / cols))
+    fig, axes = plt.subplots(rows, cols, figsize=(12, max(6, rows * 4)), facecolor="#f8fafc")
+    axes = np.array(axes).reshape(-1)
+
+    for idx, metric in enumerate(metrics):
+        ax = axes[idx]
+        sub = perceived_df[perceived_df["指标"] == metric]
+        box_data = [sub[sub["方法"] == method]["感知值"].values for method in methods]
+        box = ax.boxplot(
+            box_data,
+            labels=methods,
+            patch_artist=True,
+            showmeans=True,
+            meanprops={"marker": "D", "markerfacecolor": "#ffffff", "markeredgecolor": "#111827"},
+        )
+        for patch, method in zip(box["boxes"], methods):
+            patch.set_facecolor(palette[method])
+            patch.set_alpha(0.55)
+        ax.set_title(f"用户感知值分布 - {metric}", fontsize=12, fontweight="bold")
+        ax.set_ylabel("用户感知值", fontsize=10)
+        ax.grid(axis="y", linestyle="--", alpha=0.25)
+        ax.tick_params(axis="x", rotation=15)
+
+    for idx in range(n, len(axes)):
+        axes[idx].axis("off")
+
+    plt.suptitle("用户感知值分布图", fontsize=14, fontweight="bold", y=0.995)
+    plt.tight_layout()
+
+    if save_path:
+        plt.savefig(save_path, dpi=300, bbox_inches="tight")
+    if show:
+        plt.show()
+    else:
+        plt.close()
+
     return fig
 
 
@@ -402,12 +518,23 @@ def visualize_comprehensive_results(
         show=show_plots
     )
     
-    # 图4：效率-公平性散点图
-    print("  - 生成效率-公平性对比图...")
-    plot_efficiency_fairness(
-        df, methods, palette,
-        save_path=f"{save_dir}/efficiency_fairness.png" if save_dir else None,
-        show=show_plots
+    device_df = _build_device_output_dataframe(all_results)
+    perceived_df = _build_user_perceived_dataframe(all_results)
+
+    # 图4：设备级输出分布图
+    print("  - 生成设备级输出分布图...")
+    plot_device_output_distribution(
+        device_df, methods, palette,
+        save_path=f"{save_dir}/device_output_distribution.png" if save_dir else None,
+        show=show_plots,
+    )
+
+    # 图5：用户感知值分布图
+    print("  - 生成用户感知值分布图...")
+    plot_user_perceived_distribution(
+        perceived_df, methods, palette,
+        save_path=f"{save_dir}/user_perceived_distribution.png" if save_dir else None,
+        show=show_plots,
     )
     
     print("\n图表生成完成！")

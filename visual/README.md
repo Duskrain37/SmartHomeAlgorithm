@@ -10,7 +10,7 @@
 由 `main.py` 在场景运行后调用。
 当前行为：
 - 对比场景 + 热力图使用抽样场景（默认 10）
-- 用户分布 + 效率-公平 使用完整数据集
+- 用户满意度分布 + 设备级输出分布 + 用户感知值分布使用完整数据集
 
 ---
 
@@ -26,4 +26,4 @@ Visualization and ranking output for solver comparison.
 Called by `main.py` after scenario runs.
 Current behavior:
 - scenario comparison + heatmap use sampled scenarios (default 10)
-- user distribution + efficiency-fairness use full dataset
+- user satisfaction distribution + device-output distribution + user-perceived distribution use full dataset

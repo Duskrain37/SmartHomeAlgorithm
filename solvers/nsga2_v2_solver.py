@@ -25,10 +25,10 @@ class NSGA2V2Solver(NSGA2Solver):
         self, scenario: DynamicScenario, user_id: str
     ) -> np.ndarray:
         values: List[float] = []
-        user = scenario.get_user(user_id)
         for device_name in scenario.get_devices():
             device = scenario.get_device(device_name)
-            pref = user.get_preference(device_name)
+            # 中文注释：构造“用户偏好热启动解”时，支持按设备类型映射偏好
+            pref = scenario.get_preference_for_device(user_id, device_name)
             if pref is None:
                 pref = (device.range_min + device.range_max) / 2
             values.append(device.clip_value(pref))

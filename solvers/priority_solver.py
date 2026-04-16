@@ -24,8 +24,8 @@ class PrioritySolver(BaseSolver):
         
         solution = []
         for device_name in devices:
-            user = scenario.get_user(top_user)
-            pref = user.get_preference(device_name)
+            # 中文注释：优先用户对设备类型的偏好会自动映射到同类多设备
+            pref = scenario.get_preference_for_device(top_user, device_name)
             if pref is not None:
                 device = scenario.get_device(device_name)
                 pref = device.clip_value(pref)

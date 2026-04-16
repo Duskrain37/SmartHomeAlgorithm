@@ -1,52 +1,31 @@
 {
   "dataset_id": "generated_100",
   "count": 100,
-  "methods": {
-    "constraint_validation": "Schema and value-range checks on all records",
-    "stratification_similarity": "Jensen-Shannon divergence between split/template distribution and global distribution",
-    "duplicate_detection": "SHA-256 canonical payload hash uniqueness",
-    "bootstrap_stability": "95% bootstrap CI for mean active users per scenario"
+  "model_version": "spatial_multi_device_v3_targeted",
+  "targets": {
+    "avg_lights": 2.5,
+    "avg_speakers": 2.0,
+    "avg_acs": 1.5,
+    "avg_users": 3.6,
+    "ratio_users_3_5": 0.8,
+    "rare_ratio": 0.03
   },
-  "integrity": {
-    "invalid_records": 0,
+  "observed": {
+    "avg_lights": 2.5,
+    "avg_speakers": 2,
+    "avg_acs": 1.5,
+    "avg_users": 3.6,
+    "ratio_users_3_5": 0.8,
+    "rare_ratio": 0.03,
+    "rare_airborne_user_count": 2,
+    "rare_ac_underground_count": 1
+  },
+  "validity": {
     "preference_range_violations": 0,
-    "records_without_active_users": 0,
-    "duplicate_count": 0
+    "duplicate_count": 0,
+    "users_on_ground_ratio": 0.9944,
+    "light_reasonable_height_ratio": 1.0,
+    "ac_high_install_ratio": 0.9933
   },
-  "split_quality": {
-    "split_counts": {
-      "train": 69,
-      "test": 14,
-      "val": 17
-    },
-    "target_ratios": {
-      "train": 0.7,
-      "val": 0.15,
-      "test": 0.15
-    },
-    "observed_ratios": {
-      "train": 0.69,
-      "val": 0.17,
-      "test": 0.14
-    },
-    "ratio_abs_errors": {
-      "train": 0.010000000000000009,
-      "val": 0.020000000000000018,
-      "test": 0.009999999999999981
-    },
-    "js_divergence_by_split": {
-      "train": 0.0,
-      "val": 0.0,
-      "test": 0.0
-    }
-  },
-  "stability": {
-    "active_user_mean": 3.93,
-    "active_user_ci95": [
-      3.71,
-      4.140249999999998
-    ]
-  },
-  "reliability_score": 94.0,
-  "verdict": "PASS"
+  "verdict": "通过"
 }
