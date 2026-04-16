@@ -1,0 +1,85 @@
+{
+  "timestamp": "2026-04-08T15:11:06",
+  "seed": 2026,
+  "split": null,
+  "dataset": {
+    "dataset_id": "generated_100",
+    "config_dir": "config\\datasets\\generated_100\\scenarios",
+    "dataset_index_path": "config\\datasets\\generated_100\\scenario_index.json",
+    "catalog_path": "config\\datasets\\catalog.json"
+  },
+  "scenario_names": [
+    "synthetic_away_mode_0016"
+  ],
+  "scenario_split_map": {
+    "synthetic_away_mode_0016": "custom"
+  },
+  "solver_names": [
+    "简单取平均"
+  ],
+  "solver_settings": {
+    "simple_average": {
+      "enabled": true
+    },
+    "priority": {
+      "enabled": true
+    },
+    "nsga2": {
+      "enabled": true,
+      "pop_size": 20,
+      "max_gen": 50
+    },
+    "nsga2_restarted": {
+      "enabled": true,
+      "pop_size": 20,
+      "max_gen": 50,
+      "restarts": 4,
+      "base_seed": 2026
+    },
+    "nsga2_v2": {
+      "enabled": true,
+      "pop_size": 24,
+      "max_gen": 60,
+      "seed_baselines": true
+    }
+  },
+  "run_settings": {
+    "global_seed": 2026,
+    "record_run": true,
+    "record_dir": "outputs/runs",
+    "dataset_mode": "existing18",
+    "dataset_catalog_path": "config/datasets/catalog.json",
+    "dataset_auto_generate_if_missing": true,
+    "generated_dataset_target_count": 100,
+    "generated_dataset_seed": 2026,
+    "dataset_split": "",
+    "scenario_limit": 0
+  },
+  "result_count": 1,
+  "result_summary": [
+    {
+      "scenario": "Synthetic away_mode 0016",
+      "method": "简单取平均",
+      "avg_satisfaction": 0.8362643034232744,
+      "min_satisfaction": 0.5968523662960254,
+      "user_count": 4,
+      "solve_time_sec": 0.000309199996991083,
+      "cache_stats": null,
+      "split": "custom"
+    }
+  ],
+  "cache_overview_by_method": {},
+  "split_metrics": {
+    "custom": {
+      "简单取平均": {
+        "runs": 1,
+        "avg_satisfaction_sum": 0.8362643034232744,
+        "min_satisfaction_sum": 0.5968523662960254,
+        "solve_time_sec_sum": 0.000309199996991083,
+        "avg_satisfaction_mean": 0.8362643034232744,
+        "min_satisfaction_mean": 0.5968523662960254,
+        "solve_time_sec_mean": 0.000309199996991083
+      }
+    }
+  }
+}

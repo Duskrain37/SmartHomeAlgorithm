@@ -1,0 +1,4116 @@
+{
+  "timestamp": "2026-04-10T10:14:43",
+  "seed": 2026,
+  "split": null,
+  "dataset": {
+    "dataset_id": "generated_100",
+    "config_dir": "config\\datasets\\generated_100\\scenarios",
+    "dataset_index_path": "config\\datasets\\generated_100\\scenario_index.json",
+    "bundle_path": "config\\datasets\\generated_100\\dataset_bundle.json",
+    "catalog_path": "config\\datasets\\catalog.json"
+  },
+  "scenario_names": [
+    "synthetic_away_mode_0016",
+    "synthetic_away_mode_0017",
+    "synthetic_away_mode_0023",
+    "synthetic_away_mode_0024",
+    "synthetic_away_mode_0029",
+    "synthetic_away_mode_0032",
+    "synthetic_away_mode_0040",
+    "synthetic_away_mode_0048",
+    "synthetic_away_mode_0056",
+    "synthetic_away_mode_0061",
+    "synthetic_away_mode_0064",
+    "synthetic_away_mode_0072",
+    "synthetic_away_mode_0088",
+    "synthetic_away_mode_0096",
+    "synthetic_baby_care_0004",
+    "synthetic_baby_care_0005",
+    "synthetic_baby_care_0013",
+    "synthetic_baby_care_0021",
+    "synthetic_baby_care_0045",
+    "synthetic_baby_care_0052",
+    "synthetic_baby_care_0053",
+    "synthetic_baby_care_0069",
+    "synthetic_baby_care_0070",
+    "synthetic_baby_care_0077",
+    "synthetic_baby_care_0080",
+    "synthetic_baby_care_0085",
+    "synthetic_baby_care_0093",
+    "synthetic_elderly_support_0006",
+    "synthetic_elderly_support_0014",
+    "synthetic_elderly_support_0022",
+    "synthetic_elderly_support_0027",
+    "synthetic_elderly_support_0030",
+    "synthetic_elderly_support_0037",
+    "synthetic_elderly_support_0038",
+    "synthetic_elderly_support_0054",
+    "synthetic_elderly_support_0086",
+    "synthetic_elderly_support_0091",
+    "synthetic_elderly_support_0094",
+    "synthetic_elderly_support_0099",
+    "synthetic_family_daily_0001",
+    "synthetic_family_daily_0008",
+    "synthetic_family_daily_0009",
+    "synthetic_family_daily_0025",
+    "synthetic_family_daily_0028",
+    "synthetic_family_daily_0033",
+    "synthetic_family_daily_0034",
+    "synthetic_family_daily_0041",
+    "synthetic_family_daily_0049",
+    "synthetic_family_daily_0055",
+    "synthetic_family_daily_0057",
+    "synthetic_family_daily_0065",
+    "synthetic_family_daily_0073",
+    "synthetic_family_daily_0081",
+    "synthetic_family_daily_0089",
+    "synthetic_family_daily_0097",
+    "synthetic_family_daily_0100",
+    "synthetic_fitness_0007",
+    "synthetic_fitness_0015",
+    "synthetic_fitness_0018",
+    "synthetic_fitness_0031",
+    "synthetic_fitness_0039",
+    "synthetic_fitness_0047",
+    "synthetic_fitness_0063",
+    "synthetic_fitness_0067",
+    "synthetic_fitness_0071",
+    "synthetic_fitness_0079",
+    "synthetic_fitness_0087",
+    "synthetic_fitness_0095",
+    "synthetic_social_event_0003",
+    "synthetic_social_event_0011",
+    "synthetic_social_event_0019",
+    "synthetic_social_event_0035",
+    "synthetic_social_event_0043",
+    "synthetic_social_event_0046",
+    "synthetic_social_event_0059",
+    "synthetic_social_event_0062",
+    "synthetic_social_event_0075",
+    "synthetic_social_event_0083",
+    "synthetic_weather_energy_0012",
+    "synthetic_weather_energy_0036",
+    "synthetic_weather_energy_0044",
+    "synthetic_weather_energy_0051",
+    "synthetic_weather_energy_0060",
+    "synthetic_weather_energy_0068",
+    "synthetic_weather_energy_0076",
+    "synthetic_weather_energy_0084",
+    "synthetic_weather_energy_0090",
+    "synthetic_weather_energy_0092",
+    "synthetic_work_study_0002",
+    "synthetic_work_study_0010",
+    "synthetic_work_study_0020",
+    "synthetic_work_study_0026",
+    "synthetic_work_study_0042",
+    "synthetic_work_study_0050",
+    "synthetic_work_study_0058",
+    "synthetic_work_study_0066",
+    "synthetic_work_study_0074",
+    "synthetic_work_study_0078",
+    "synthetic_work_study_0082",
+    "synthetic_work_study_0098"
+  ],
+  "scenario_split_map": {
+    "synthetic_away_mode_0016": "all",
+    "synthetic_away_mode_0017": "all",
+    "synthetic_away_mode_0023": "all",
+    "synthetic_away_mode_0024": "all",
+    "synthetic_away_mode_0029": "all",
+    "synthetic_away_mode_0032": "all",
+    "synthetic_away_mode_0040": "all",
+    "synthetic_away_mode_0048": "all",
+    "synthetic_away_mode_0056": "all",
+    "synthetic_away_mode_0061": "all",
+    "synthetic_away_mode_0064": "all",
+    "synthetic_away_mode_0072": "all",
+    "synthetic_away_mode_0088": "all",
+    "synthetic_away_mode_0096": "all",
+    "synthetic_baby_care_0004": "all",
+    "synthetic_baby_care_0005": "all",
+    "synthetic_baby_care_0013": "all",
+    "synthetic_baby_care_0021": "all",
+    "synthetic_baby_care_0045": "all",
+    "synthetic_baby_care_0052": "all",
+    "synthetic_baby_care_0053": "all",
+    "synthetic_baby_care_0069": "all",
+    "synthetic_baby_care_0070": "all",
+    "synthetic_baby_care_0077": "all",
+    "synthetic_baby_care_0080": "all",
+    "synthetic_baby_care_0085": "all",
+    "synthetic_baby_care_0093": "all",
+    "synthetic_elderly_support_0006": "all",
+    "synthetic_elderly_support_0014": "all",
+    "synthetic_elderly_support_0022": "all",
+    "synthetic_elderly_support_0027": "all",
+    "synthetic_elderly_support_0030": "all",
+    "synthetic_elderly_support_0037": "all",
+    "synthetic_elderly_support_0038": "all",
+    "synthetic_elderly_support_0054": "all",
+    "synthetic_elderly_support_0086": "all",
+    "synthetic_elderly_support_0091": "all",
+    "synthetic_elderly_support_0094": "all",
+    "synthetic_elderly_support_0099": "all",
+    "synthetic_family_daily_0001": "all",
+    "synthetic_family_daily_0008": "all",
+    "synthetic_family_daily_0009": "all",
+    "synthetic_family_daily_0025": "all",
+    "synthetic_family_daily_0028": "all",
+    "synthetic_family_daily_0033": "all",
+    "synthetic_family_daily_0034": "all",
+    "synthetic_family_daily_0041": "all",
+    "synthetic_family_daily_0049": "all",
+    "synthetic_family_daily_0055": "all",
+    "synthetic_family_daily_0057": "all",
+    "synthetic_family_daily_0065": "all",
+    "synthetic_family_daily_0073": "all",
+    "synthetic_family_daily_0081": "all",
+    "synthetic_family_daily_0089": "all",
+    "synthetic_family_daily_0097": "all",
+    "synthetic_family_daily_0100": "all",
+    "synthetic_fitness_0007": "all",
+    "synthetic_fitness_0015": "all",
+    "synthetic_fitness_0018": "all",
+    "synthetic_fitness_0031": "all",
+    "synthetic_fitness_0039": "all",
+    "synthetic_fitness_0047": "all",
+    "synthetic_fitness_0063": "all",
+    "synthetic_fitness_0067": "all",
+    "synthetic_fitness_0071": "all",
+    "synthetic_fitness_0079": "all",
+    "synthetic_fitness_0087": "all",
+    "synthetic_fitness_0095": "all",
+    "synthetic_social_event_0003": "all",
+    "synthetic_social_event_0011": "all",
+    "synthetic_social_event_0019": "all",
+    "synthetic_social_event_0035": "all",
+    "synthetic_social_event_0043": "all",
+    "synthetic_social_event_0046": "all",
+    "synthetic_social_event_0059": "all",
+    "synthetic_social_event_0062": "all",
+    "synthetic_social_event_0075": "all",
+    "synthetic_social_event_0083": "all",
+    "synthetic_weather_energy_0012": "all",
+    "synthetic_weather_energy_0036": "all",
+    "synthetic_weather_energy_0044": "all",
+    "synthetic_weather_energy_0051": "all",
+    "synthetic_weather_energy_0060": "all",
+    "synthetic_weather_energy_0068": "all",
+    "synthetic_weather_energy_0076": "all",
+    "synthetic_weather_energy_0084": "all",
+    "synthetic_weather_energy_0090": "all",
+    "synthetic_weather_energy_0092": "all",
+    "synthetic_work_study_0002": "all",
+    "synthetic_work_study_0010": "all",
+    "synthetic_work_study_0020": "all",
+    "synthetic_work_study_0026": "all",
+    "synthetic_work_study_0042": "all",
+    "synthetic_work_study_0050": "all",
+    "synthetic_work_study_0058": "all",
+    "synthetic_work_study_0066": "all",
+    "synthetic_work_study_0074": "all",
+    "synthetic_work_study_0078": "all",
+    "synthetic_work_study_0082": "all",
+    "synthetic_work_study_0098": "all"
+  },
+  "solver_names": [
+    "简单取平均",
+    "优先级法",
+    "NSGA-II v3"
+  ],
+  "solver_settings": {
+    "simple_average": {
+      "enabled": true
+    },
+    "priority": {
+      "enabled": true
+    },
+    "nsga2": {
+      "enabled": false,
+      "pop_size": 20,
+      "max_gen": 50
+    },
+    "nsga2_restarted": {
+      "enabled": false,
+      "pop_size": 20,
+      "max_gen": 50,
+      "restarts": 4,
+      "base_seed": 2026
+    },
+    "nsga2_v2": {
+      "enabled": false,
+      "pop_size": 24,
+      "max_gen": 60,
+      "seed_baselines": true
+    },
+    "nsga2_v3": {
+      "enabled": true,
+      "pop_size": 24,
+      "max_gen": 60,
+      "seed_baselines": true,
+      "early_stop_patience": 8,
+      "early_stop_delta": 0.0001,
+      "adaptive_budget": true
+    }
+  },
+  "run_settings": {
+    "global_seed": 2026,
+    "record_run": true,
+    "record_dir": "outputs/runs",
+    "dataset_mode": "generated100",
+    "dataset_catalog_path": "config/datasets/catalog.json",
+    "dataset_auto_generate_if_missing": true,
+    "generated_dataset_target_count": 100,
+    "generated_dataset_seed": 2026,
+    "visualization_sample_scenarios": 10,
+    "dataset_split": "",
+    "scenario_limit": 0
+  },
+  "result_count": 300,
+  "result_summary": [
+    {
+      "scenario": "Synthetic away_mode 0016",
+      "method": "简单取平均",
+      "avg_satisfaction": 0.8362643034232744,
+      "min_satisfaction": 0.5968523662960254,
+      "user_count": 4,
+      "solve_time_sec": 0.000530100000105449,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic away_mode 0016",
+      "method": "优先级法",
+      "avg_satisfaction": 0.6104002328120369,
+      "min_satisfaction": 0.2905351428950741,
+      "user_count": 4,
+      "solve_time_sec": 0.0005091999998967367,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic away_mode 0016",
+      "method": "NSGA-II v3",
+      "avg_satisfaction": 0.8395835424348818,
+      "min_satisfaction": 0.6932925050823465,
+      "user_count": 4,
+      "solve_time_sec": 0.1812548999998853,
+      "cache_stats": {
+        "cache_calls": 1140,
+        "cache_hits": 909,
+        "cache_misses": 231,
+        "unique_evaluations": 231,
+        "cache_hit_rate": 0.7973684210526316,
+        "estimated_saved_evaluations": 909,
+        "estimated_saved_ratio": 0.7973684210526316
+      },
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic away_mode 0017",
+      "method": "简单取平均",
+      "avg_satisfaction": 0.9120124380619029,
+      "min_satisfaction": 0.8069799340511902,
+      "user_count": 3,
+      "solve_time_sec": 0.0003696000001127686,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic away_mode 0017",
+      "method": "优先级法",
+      "avg_satisfaction": 0.901582837309051,
+      "min_satisfaction": 0.7804453107882194,
+      "user_count": 3,
+      "solve_time_sec": 0.0002432000001135748,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic away_mode 0017",
+      "method": "NSGA-II v3",
+      "avg_satisfaction": 0.9612399999193578,
+      "min_satisfaction": 0.9437862122828772,
+      "user_count": 3,
+      "solve_time_sec": 0.28307970000014393,
+      "cache_stats": {
+        "cache_calls": 2196,
+        "cache_hits": 1764,
+        "cache_misses": 432,
+        "unique_evaluations": 432,
+        "cache_hit_rate": 0.8032786885245902,
+        "estimated_saved_evaluations": 1764,
+        "estimated_saved_ratio": 0.8032786885245902
+      },
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic away_mode 0023",
+      "method": "简单取平均",
+      "avg_satisfaction": 0.7165532793792733,
+      "min_satisfaction": 0.32622700238304514,
+      "user_count": 3,
+      "solve_time_sec": 0.0003851000001304783,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic away_mode 0023",
+      "method": "优先级法",
+      "avg_satisfaction": 0.48703006468059656,
+      "min_satisfaction": 0.08347342280708796,
+      "user_count": 3,
+      "solve_time_sec": 0.0002670999999736523,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic away_mode 0023",
+      "method": "NSGA-II v3",
+      "avg_satisfaction": 0.771430968188937,
+      "min_satisfaction": 0.7026412581583692,
+      "user_count": 3,
+      "solve_time_sec": 0.3456702999999379,
+      "cache_stats": {
+        "cache_calls": 3276,
+        "cache_hits": 2652,
+        "cache_misses": 624,
+        "unique_evaluations": 624,
+        "cache_hit_rate": 0.8095238095238095,
+        "estimated_saved_evaluations": 2652,
+        "estimated_saved_ratio": 0.8095238095238095
+      },
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic away_mode 0024",
+      "method": "简单取平均",
+      "avg_satisfaction": 0.8811784608804791,
+      "min_satisfaction": 0.7344657218696524,
+      "user_count": 4,
+      "solve_time_sec": 0.0005717999999887979,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic away_mode 0024",
+      "method": "优先级法",
+      "avg_satisfaction": 0.5528413220429027,
+      "min_satisfaction": 0.0808156762391291,
+      "user_count": 4,
+      "solve_time_sec": 0.0003139000000373926,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic away_mode 0024",
+      "method": "NSGA-II v3",
+      "avg_satisfaction": 0.8988168449273176,
+      "min_satisfaction": 0.8460105321356018,
+      "user_count": 4,
+      "solve_time_sec": 0.32230280000021594,
+      "cache_stats": {
+        "cache_calls": 2940,
+        "cache_hits": 2369,
+        "cache_misses": 571,
+        "unique_evaluations": 571,
+        "cache_hit_rate": 0.8057823129251701,
+        "estimated_saved_evaluations": 2369,
+        "estimated_saved_ratio": 0.8057823129251701
+      },
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic away_mode 0029",
+      "method": "简单取平均",
+      "avg_satisfaction": 0.5117419049678362,
+      "min_satisfaction": 0.2670875840184983,
+      "user_count": 2,
+      "solve_time_sec": 0.0003592000000480766,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic away_mode 0029",
+      "method": "优先级法",
+      "avg_satisfaction": 0.5444421982437884,
+      "min_satisfaction": 0.09692091751789039,
+      "user_count": 2,
+      "solve_time_sec": 0.0003271999999014952,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic away_mode 0029",
+      "method": "NSGA-II v3",
+      "avg_satisfaction": 0.5637315495871852,
+      "min_satisfaction": 0.2857004022002408,
+      "user_count": 2,
+      "solve_time_sec": 0.16803189999995993,
+      "cache_stats": {
+        "cache_calls": 2016,
+        "cache_hits": 1627,
+        "cache_misses": 389,
+        "unique_evaluations": 389,
+        "cache_hit_rate": 0.8070436507936508,
+        "estimated_saved_evaluations": 1627,
+        "estimated_saved_ratio": 0.8070436507936508
+      },
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic away_mode 0032",
+      "method": "简单取平均",
+      "avg_satisfaction": 0.9881898904965858,
+      "min_satisfaction": 0.98803597930675,
+      "user_count": 2,
+      "solve_time_sec": 0.0004037999999582098,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic away_mode 0032",
+      "method": "优先级法",
+      "avg_satisfaction": 0.9841994008700952,
+      "min_satisfaction": 0.9747375318573733,
+      "user_count": 2,
+      "solve_time_sec": 0.0004073000000062166,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic away_mode 0032",
+      "method": "NSGA-II v3",
+      "avg_satisfaction": 0.9881871301271608,
+      "min_satisfaction": 0.9881264981295061,
+      "user_count": 2,
+      "solve_time_sec": 0.06986110000002554,
+      "cache_stats": {
+        "cache_calls": 836,
+        "cache_hits": 667,
+        "cache_misses": 169,
+        "unique_evaluations": 169,
+        "cache_hit_rate": 0.7978468899521531,
+        "estimated_saved_evaluations": 667,
+        "estimated_saved_ratio": 0.7978468899521531
+      },
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic away_mode 0040",
+      "method": "简单取平均",
+      "avg_satisfaction": 0.930354118517355,
+      "min_satisfaction": 0.8840673427806764,
+      "user_count": 3,
+      "solve_time_sec": 0.00037380000003395253,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic away_mode 0040",
+      "method": "优先级法",
+      "avg_satisfaction": 0.5126507665289232,
+      "min_satisfaction": 0.07790351896808928,
+      "user_count": 3,
+      "solve_time_sec": 0.00037489999999706924,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic away_mode 0040",
+      "method": "NSGA-II v3",
+      "avg_satisfaction": 0.9299125760867203,
+      "min_satisfaction": 0.9002123064172928,
+      "user_count": 3,
+      "solve_time_sec": 0.2409964000000855,
+      "cache_stats": {
+        "cache_calls": 2646,
+        "cache_hits": 2123,
+        "cache_misses": 523,
+        "unique_evaluations": 523,
+        "cache_hit_rate": 0.8023431594860166,
+        "estimated_saved_evaluations": 2123,
+        "estimated_saved_ratio": 0.8023431594860166
+      },
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic away_mode 0048",
+      "method": "简单取平均",
+      "avg_satisfaction": 0.9828620023966976,
+      "min_satisfaction": 0.9804651004372514,
+      "user_count": 2,
+      "solve_time_sec": 0.0002323000001069886,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic away_mode 0048",
+      "method": "优先级法",
+      "avg_satisfaction": 0.9638997270697076,
+      "min_satisfaction": 0.9342234704754059,
+      "user_count": 2,
+      "solve_time_sec": 0.0003325999998651241,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic away_mode 0048",
+      "method": "NSGA-II v3",
+      "avg_satisfaction": 0.9831335832026109,
+      "min_satisfaction": 0.9831015468081841,
+      "user_count": 2,
+      "solve_time_sec": 0.15616049999994175,
+      "cache_stats": {
+        "cache_calls": 1739,
+        "cache_hits": 1388,
+        "cache_misses": 351,
+        "unique_evaluations": 351,
+        "cache_hit_rate": 0.7981598619896493,
+        "estimated_saved_evaluations": 1388,
+        "estimated_saved_ratio": 0.7981598619896493
+      },
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic away_mode 0056",
+      "method": "简单取平均",
+      "avg_satisfaction": 0.8671569220073437,
+      "min_satisfaction": 0.7369555893902703,
+      "user_count": 3,
+      "solve_time_sec": 0.00048249999986182956,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic away_mode 0056",
+      "method": "优先级法",
+      "avg_satisfaction": 0.7421005973472331,
+      "min_satisfaction": 0.3448496254234881,
+      "user_count": 3,
+      "solve_time_sec": 0.000475600000072518,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic away_mode 0056",
+      "method": "NSGA-II v3",
+      "avg_satisfaction": 0.890033176107515,
+      "min_satisfaction": 0.8402686685757379,
+      "user_count": 3,
+      "solve_time_sec": 0.17916599999989558,
+      "cache_stats": {
+        "cache_calls": 1836,
+        "cache_hits": 1473,
+        "cache_misses": 363,
+        "unique_evaluations": 363,
+        "cache_hit_rate": 0.8022875816993464,
+        "estimated_saved_evaluations": 1473,
+        "estimated_saved_ratio": 0.8022875816993464
+      },
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic away_mode 0061",
+      "method": "简单取平均",
+      "avg_satisfaction": 0.8014907468875618,
+      "min_satisfaction": 0.6372829195316394,
+      "user_count": 3,
+      "solve_time_sec": 0.0003145000000586151,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic away_mode 0061",
+      "method": "优先级法",
+      "avg_satisfaction": 0.5293956423303364,
+      "min_satisfaction": 0.08573525281153466,
+      "user_count": 3,
+      "solve_time_sec": 0.00025369999980284774,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic away_mode 0061",
+      "method": "NSGA-II v3",
+      "avg_satisfaction": 0.8597746573963544,
+      "min_satisfaction": 0.7916106415423572,
+      "user_count": 3,
+      "solve_time_sec": 0.3068057000000408,
+      "cache_stats": {
+        "cache_calls": 3276,
+        "cache_hits": 2646,
+        "cache_misses": 630,
+        "unique_evaluations": 630,
+        "cache_hit_rate": 0.8076923076923077,
+        "estimated_saved_evaluations": 2646,
+        "estimated_saved_ratio": 0.8076923076923077
+      },
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic away_mode 0064",
+      "method": "简单取平均",
+      "avg_satisfaction": 0.9810470399020357,
+      "min_satisfaction": 0.9656786965810105,
+      "user_count": 3,
+      "solve_time_sec": 0.00048509999987800256,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic away_mode 0064",
+      "method": "优先级法",
+      "avg_satisfaction": 0.9640563880448451,
+      "min_satisfaction": 0.9079410505778147,
+      "user_count": 3,
+      "solve_time_sec": 0.0003782999999657477,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic away_mode 0064",
+      "method": "NSGA-II v3",
+      "avg_satisfaction": 0.9822980280912678,
+      "min_satisfaction": 0.9719231113974999,
+      "user_count": 3,
+      "solve_time_sec": 0.22357390000001942,
+      "cache_stats": {
+        "cache_calls": 2376,
+        "cache_hits": 1924,
+        "cache_misses": 452,
+        "unique_evaluations": 452,
+        "cache_hit_rate": 0.8097643097643098,
+        "estimated_saved_evaluations": 1924,
+        "estimated_saved_ratio": 0.8097643097643098
+      },
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic away_mode 0072",
+      "method": "简单取平均",
+      "avg_satisfaction": 0.5122377992604181,
+      "min_satisfaction": 0.46644774062413197,
+      "user_count": 2,
+      "solve_time_sec": 0.00042589999998199346,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic away_mode 0072",
+      "method": "优先级法",
+      "avg_satisfaction": 0.5308824645778351,
+      "min_satisfaction": 0.06725132675831783,
+      "user_count": 2,
+      "solve_time_sec": 0.00033910000001924345,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic away_mode 0072",
+      "method": "NSGA-II v3",
+      "avg_satisfaction": 0.5583026621561533,
+      "min_satisfaction": 0.30042334722823194,
+      "user_count": 2,
+      "solve_time_sec": 0.22698430000014014,
+      "cache_stats": {
+        "cache_calls": 2646,
+        "cache_hits": 2136,
+        "cache_misses": 510,
+        "unique_evaluations": 510,
+        "cache_hit_rate": 0.8072562358276644,
+        "estimated_saved_evaluations": 2136,
+        "estimated_saved_ratio": 0.8072562358276644
+      },
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic away_mode 0088",
+      "method": "简单取平均",
+      "avg_satisfaction": 0.7198868703304409,
+      "min_satisfaction": 0.4754514785004172,
+      "user_count": 2,
+      "solve_time_sec": 0.00027060000002165907,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic away_mode 0088",
+      "method": "优先级法",
+      "avg_satisfaction": 0.6553271563347013,
+      "min_satisfaction": 0.3194477005048335,
+      "user_count": 2,
+      "solve_time_sec": 0.00025129999994533136,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic away_mode 0088",
+      "method": "NSGA-II v3",
+      "avg_satisfaction": 0.9054582754196284,
+      "min_satisfaction": 0.8873451057034868,
+      "user_count": 2,
+      "solve_time_sec": 0.077362199999925,
+      "cache_stats": {
+        "cache_calls": 936,
+        "cache_hits": 745,
+        "cache_misses": 191,
+        "unique_evaluations": 191,
+        "cache_hit_rate": 0.7959401709401709,
+        "estimated_saved_evaluations": 745,
+        "estimated_saved_ratio": 0.7959401709401709
+      },
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic away_mode 0096",
+      "method": "简单取平均",
+      "avg_satisfaction": 0.9677716685195876,
+      "min_satisfaction": 0.9464090040762589,
+      "user_count": 4,
+      "solve_time_sec": 0.00037320000001273,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic away_mode 0096",
+      "method": "优先级法",
+      "avg_satisfaction": 0.9460577895688014,
+      "min_satisfaction": 0.8978639680140253,
+      "user_count": 4,
+      "solve_time_sec": 0.0003626000000167551,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic away_mode 0096",
+      "method": "NSGA-II v3",
+      "avg_satisfaction": 0.9689214576125489,
+      "min_satisfaction": 0.9556241065122537,
+      "user_count": 4,
+      "solve_time_sec": 0.19439059999990604,
+      "cache_stats": {
+        "cache_calls": 1940,
+        "cache_hits": 1555,
+        "cache_misses": 385,
+        "unique_evaluations": 385,
+        "cache_hit_rate": 0.8015463917525774,
+        "estimated_saved_evaluations": 1555,
+        "estimated_saved_ratio": 0.8015463917525774
+      },
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic baby_care 0004",
+      "method": "简单取平均",
+      "avg_satisfaction": 0.8525170301925268,
+      "min_satisfaction": 0.634400717221205,
+      "user_count": 3,
+      "solve_time_sec": 0.0002925999999661144,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic baby_care 0004",
+      "method": "优先级法",
+      "avg_satisfaction": 0.4165393085150701,
+      "min_satisfaction": 0.043315283861365614,
+      "user_count": 3,
+      "solve_time_sec": 0.00022699999999531428,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic baby_care 0004",
+      "method": "NSGA-II v3",
+      "avg_satisfaction": 0.8933460742431946,
+      "min_satisfaction": 0.8634230156402164,
+      "user_count": 3,
+      "solve_time_sec": 0.30772120000006,
+      "cache_stats": {
+        "cache_calls": 3276,
+        "cache_hits": 2648,
+        "cache_misses": 628,
+        "unique_evaluations": 628,
+        "cache_hit_rate": 0.8083028083028083,
+        "estimated_saved_evaluations": 2648,
+        "estimated_saved_ratio": 0.8083028083028083
+      },
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic baby_care 0005",
+      "method": "简单取平均",
+      "avg_satisfaction": 0.7721373347432076,
+      "min_satisfaction": 0.31770522037103116,
+      "user_count": 4,
+      "solve_time_sec": 0.0005284999999730644,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic baby_care 0005",
+      "method": "优先级法",
+      "avg_satisfaction": 0.5003963391322984,
+      "min_satisfaction": 0.13645484772591085,
+      "user_count": 4,
+      "solve_time_sec": 0.00044520000005832117,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic baby_care 0005",
+      "method": "NSGA-II v3",
+      "avg_satisfaction": 0.8189737362676717,
+      "min_satisfaction": 0.582789089553469,
+      "user_count": 4,
+      "solve_time_sec": 0.38903229999982614,
+      "cache_stats": {
+        "cache_calls": 3940,
+        "cache_hits": 3178,
+        "cache_misses": 762,
+        "unique_evaluations": 762,
+        "cache_hit_rate": 0.8065989847715737,
+        "estimated_saved_evaluations": 3178,
+        "estimated_saved_ratio": 0.8065989847715737
+      },
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic baby_care 0013",
+      "method": "简单取平均",
+      "avg_satisfaction": 0.9149924449201595,
+      "min_satisfaction": 0.8941575838275395,
+      "user_count": 3,
+      "solve_time_sec": 0.0002879000001030363,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic baby_care 0013",
+      "method": "优先级法",
+      "avg_satisfaction": 0.7376176097721672,
+      "min_satisfaction": 0.3423103702164175,
+      "user_count": 3,
+      "solve_time_sec": 0.0002532000000883272,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic baby_care 0013",
+      "method": "NSGA-II v3",
+      "avg_satisfaction": 0.917370745667441,
+      "min_satisfaction": 0.8863316600857222,
+      "user_count": 3,
+      "solve_time_sec": 0.10280199999988326,
+      "cache_stats": {
+        "cache_calls": 1116,
+        "cache_hits": 891,
+        "cache_misses": 225,
+        "unique_evaluations": 225,
+        "cache_hit_rate": 0.7983870967741935,
+        "estimated_saved_evaluations": 891,
+        "estimated_saved_ratio": 0.7983870967741935
+      },
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic baby_care 0021",
+      "method": "简单取平均",
+      "avg_satisfaction": 0.6504067095391151,
+      "min_satisfaction": 0.15467081856751963,
+      "user_count": 4,
+      "solve_time_sec": 0.0004311999998662941,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic baby_care 0021",
+      "method": "优先级法",
+      "avg_satisfaction": 0.6547252483010256,
+      "min_satisfaction": 0.09829258042382737,
+      "user_count": 4,
+      "solve_time_sec": 0.0003939000000627857,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic baby_care 0021",
+      "method": "NSGA-II v3",
+      "avg_satisfaction": 0.7471275913270895,
+      "min_satisfaction": 0.10640840792470187,
+      "user_count": 4,
+      "solve_time_sec": 0.6051434000000881,
+      "cache_stats": {
+        "cache_calls": 4840,
+        "cache_hits": 3906,
+        "cache_misses": 934,
+        "unique_evaluations": 934,
+        "cache_hit_rate": 0.8070247933884298,
+        "estimated_saved_evaluations": 3906,
+        "estimated_saved_ratio": 0.8070247933884298
+      },
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic baby_care 0045",
+      "method": "简单取平均",
+      "avg_satisfaction": 0.9212823408669641,
+      "min_satisfaction": 0.8541185453770603,
+      "user_count": 4,
+      "solve_time_sec": 0.00034679999998843414,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic baby_care 0045",
+      "method": "优先级法",
+      "avg_satisfaction": 0.7348491015984635,
+      "min_satisfaction": 0.2250471278129181,
+      "user_count": 4,
+      "solve_time_sec": 0.00037640000005012553,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic baby_care 0045",
+      "method": "NSGA-II v3",
+      "avg_satisfaction": 0.92696493682674,
+      "min_satisfaction": 0.8725380938261461,
+      "user_count": 4,
+      "solve_time_sec": 0.3771298999999999,
+      "cache_stats": {
+        "cache_calls": 2940,
+        "cache_hits": 2367,
+        "cache_misses": 573,
+        "unique_evaluations": 573,
+        "cache_hit_rate": 0.8051020408163265,
+        "estimated_saved_evaluations": 2367,
+        "estimated_saved_ratio": 0.8051020408163265
+      },
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic baby_care 0052",
+      "method": "简单取平均",
+      "avg_satisfaction": 0.8192621431427928,
+      "min_satisfaction": 0.6894807276740228,
+      "user_count": 3,
+      "solve_time_sec": 0.0004332999999405729,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic baby_care 0052",
+      "method": "优先级法",
+      "avg_satisfaction": 0.5605365875226057,
+      "min_satisfaction": 0.24575259352352313,
+      "user_count": 3,
+      "solve_time_sec": 0.0003778000000238535,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic baby_care 0052",
+      "method": "NSGA-II v3",
+      "avg_satisfaction": 0.8396780652710274,
+      "min_satisfaction": 0.735508253261824,
+      "user_count": 3,
+      "solve_time_sec": 0.3310518000000684,
+      "cache_stats": {
+        "cache_calls": 3005,
+        "cache_hits": 2418,
+        "cache_misses": 587,
+        "unique_evaluations": 587,
+        "cache_hit_rate": 0.8046589018302829,
+        "estimated_saved_evaluations": 2418,
+        "estimated_saved_ratio": 0.8046589018302829
+      },
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic baby_care 0053",
+      "method": "简单取平均",
+      "avg_satisfaction": 0.8131516716423233,
+      "min_satisfaction": 0.42643489559795394,
+      "user_count": 4,
+      "solve_time_sec": 0.00035559999992074154,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic baby_care 0053",
+      "method": "优先级法",
+      "avg_satisfaction": 0.713861754854471,
+      "min_satisfaction": 0.06026009903611476,
+      "user_count": 4,
+      "solve_time_sec": 0.0003526999998939573,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic baby_care 0053",
+      "method": "NSGA-II v3",
+      "avg_satisfaction": 0.8708592300806712,
+      "min_satisfaction": 0.8096905402837007,
+      "user_count": 4,
+      "solve_time_sec": 0.3585828999998739,
+      "cache_stats": {
+        "cache_calls": 3440,
+        "cache_hits": 2775,
+        "cache_misses": 665,
+        "unique_evaluations": 665,
+        "cache_hit_rate": 0.8066860465116279,
+        "estimated_saved_evaluations": 2775,
+        "estimated_saved_ratio": 0.8066860465116279
+      },
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic baby_care 0069",
+      "method": "简单取平均",
+      "avg_satisfaction": 0.6535161941430933,
+      "min_satisfaction": 0.14778597579120037,
+      "user_count": 3,
+      "solve_time_sec": 0.000570200000083787,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic baby_care 0069",
+      "method": "优先级法",
+      "avg_satisfaction": 0.5067830114671869,
+      "min_satisfaction": 0.07273339997885567,
+      "user_count": 3,
+      "solve_time_sec": 0.00027100000011159864,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic baby_care 0069",
+      "method": "NSGA-II v3",
+      "avg_satisfaction": 0.6754334746036866,
+      "min_satisfaction": 0.2714906745232876,
+      "user_count": 3,
+      "solve_time_sec": 0.16391209999983403,
+      "cache_stats": {
+        "cache_calls": 1746,
+        "cache_hits": 1408,
+        "cache_misses": 338,
+        "unique_evaluations": 338,
+        "cache_hit_rate": 0.8064146620847652,
+        "estimated_saved_evaluations": 1408,
+        "estimated_saved_ratio": 0.8064146620847652
+      },
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic baby_care 0070",
+      "method": "简单取平均",
+      "avg_satisfaction": 0.5592061544265068,
+      "min_satisfaction": 0.13952604240064134,
+      "user_count": 2,
+      "solve_time_sec": 0.0003176000000166823,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic baby_care 0070",
+      "method": "优先级法",
+      "avg_satisfaction": 0.754867418782595,
+      "min_satisfaction": 0.5184260406686528,
+      "user_count": 2,
+      "solve_time_sec": 0.0002312999999958265,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic baby_care 0070",
+      "method": "NSGA-II v3",
+      "avg_satisfaction": 0.9119746302636069,
+      "min_satisfaction": 0.8800091191403304,
+      "user_count": 2,
+      "solve_time_sec": 0.20348790000002737,
+      "cache_stats": {
+        "cache_calls": 2369,
+        "cache_hits": 1911,
+        "cache_misses": 458,
+        "unique_evaluations": 458,
+        "cache_hit_rate": 0.8066694807935838,
+        "estimated_saved_evaluations": 1911,
+        "estimated_saved_ratio": 0.8066694807935838
+      },
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic baby_care 0077",
+      "method": "简单取平均",
+      "avg_satisfaction": 0.7128850167936538,
+      "min_satisfaction": 0.24298441397345483,
+      "user_count": 4,
+      "solve_time_sec": 0.0003257999999277672,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic baby_care 0077",
+      "method": "优先级法",
+      "avg_satisfaction": 0.7036894847094334,
+      "min_satisfaction": 0.09886636340651256,
+      "user_count": 4,
+      "solve_time_sec": 0.000282599999991362,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic baby_care 0077",
+      "method": "NSGA-II v3",
+      "avg_satisfaction": 0.7565466279553142,
+      "min_satisfaction": 0.25605169183112564,
+      "user_count": 4,
+      "solve_time_sec": 0.2938736000000972,
+      "cache_stats": {
+        "cache_calls": 2938,
+        "cache_hits": 2357,
+        "cache_misses": 581,
+        "unique_evaluations": 581,
+        "cache_hit_rate": 0.8022464261402315,
+        "estimated_saved_evaluations": 2357,
+        "estimated_saved_ratio": 0.8022464261402315
+      },
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic baby_care 0080",
+      "method": "简单取平均",
+      "avg_satisfaction": 0.9797571840242691,
+      "min_satisfaction": 0.966907660843982,
+      "user_count": 2,
+      "solve_time_sec": 0.00036150000005363836,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic baby_care 0080",
+      "method": "优先级法",
+      "avg_satisfaction": 0.8092131760551837,
+      "min_satisfaction": 0.6214169596492379,
+      "user_count": 2,
+      "solve_time_sec": 0.0002887999999074964,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic baby_care 0080",
+      "method": "NSGA-II v3",
+      "avg_satisfaction": 0.9872356120975143,
+      "min_satisfaction": 0.985983655937379,
+      "user_count": 2,
+      "solve_time_sec": 0.12040619999993396,
+      "cache_stats": {
+        "cache_calls": 1473,
+        "cache_hits": 1193,
+        "cache_misses": 280,
+        "unique_evaluations": 280,
+        "cache_hit_rate": 0.8099117447386287,
+        "estimated_saved_evaluations": 1193,
+        "estimated_saved_ratio": 0.8099117447386287
+      },
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic baby_care 0085",
+      "method": "简单取平均",
+      "avg_satisfaction": 0.6296546858510174,
+      "min_satisfaction": 0.14834323833832447,
+      "user_count": 5,
+      "solve_time_sec": 0.00038020000010874355,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic baby_care 0085",
+      "method": "优先级法",
+      "avg_satisfaction": 0.498096237454572,
+      "min_satisfaction": 0.07694439108966633,
+      "user_count": 5,
+      "solve_time_sec": 0.00043929999992542434,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic baby_care 0085",
+      "method": "NSGA-II v3",
+      "avg_satisfaction": 0.6523787645410526,
+      "min_satisfaction": 0.11982465848018309,
+      "user_count": 5,
+      "solve_time_sec": 0.11876569999981257,
+      "cache_stats": {
+        "cache_calls": 1140,
+        "cache_hits": 904,
+        "cache_misses": 236,
+        "unique_evaluations": 236,
+        "cache_hit_rate": 0.7929824561403509,
+        "estimated_saved_evaluations": 904,
+        "estimated_saved_ratio": 0.7929824561403509
+      },
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic baby_care 0093",
+      "method": "简单取平均",
+      "avg_satisfaction": 0.9211387719554605,
+      "min_satisfaction": 0.9183012453602448,
+      "user_count": 2,
+      "solve_time_sec": 0.0002391000000443455,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic baby_care 0093",
+      "method": "优先级法",
+      "avg_satisfaction": 0.604335734744831,
+      "min_satisfaction": 0.21758955249971706,
+      "user_count": 2,
+      "solve_time_sec": 0.0003456000001733628,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic baby_care 0093",
+      "method": "NSGA-II v3",
+      "avg_satisfaction": 0.9211247696476446,
+      "min_satisfaction": 0.9210724919724604,
+      "user_count": 2,
+      "solve_time_sec": 0.0777115999999296,
+      "cache_stats": {
+        "cache_calls": 936,
+        "cache_hits": 748,
+        "cache_misses": 188,
+        "unique_evaluations": 188,
+        "cache_hit_rate": 0.7991452991452992,
+        "estimated_saved_evaluations": 748,
+        "estimated_saved_ratio": 0.7991452991452992
+      },
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic elderly_support 0006",
+      "method": "简单取平均",
+      "avg_satisfaction": 0.6115489625739582,
+      "min_satisfaction": 0.28096057905491156,
+      "user_count": 3,
+      "solve_time_sec": 0.0002670999999736523,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic elderly_support 0006",
+      "method": "优先级法",
+      "avg_satisfaction": 0.6011783025509563,
+      "min_satisfaction": 0.11003012091580112,
+      "user_count": 3,
+      "solve_time_sec": 0.0002415999999811902,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic elderly_support 0006",
+      "method": "NSGA-II v3",
+      "avg_satisfaction": 0.6669123586340651,
+      "min_satisfaction": 0.17766022150363606,
+      "user_count": 3,
+      "solve_time_sec": 0.2091906000000563,
+      "cache_stats": {
+        "cache_calls": 2286,
+        "cache_hits": 1841,
+        "cache_misses": 445,
+        "unique_evaluations": 445,
+        "cache_hit_rate": 0.805336832895888,
+        "estimated_saved_evaluations": 1841,
+        "estimated_saved_ratio": 0.805336832895888
+      },
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic elderly_support 0014",
+      "method": "简单取平均",
+      "avg_satisfaction": 0.9437898538824674,
+      "min_satisfaction": 0.9011726401170641,
+      "user_count": 4,
+      "solve_time_sec": 0.0005301999999574036,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic elderly_support 0014",
+      "method": "优先级法",
+      "avg_satisfaction": 0.6799065775299369,
+      "min_satisfaction": 0.148339044220835,
+      "user_count": 4,
+      "solve_time_sec": 0.0003881999998611718,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic elderly_support 0014",
+      "method": "NSGA-II v3",
+      "avg_satisfaction": 0.9439368972967797,
+      "min_satisfaction": 0.8989275207033252,
+      "user_count": 4,
+      "solve_time_sec": 0.09606450000001132,
+      "cache_stats": {
+        "cache_calls": 940,
+        "cache_hits": 750,
+        "cache_misses": 190,
+        "unique_evaluations": 190,
+        "cache_hit_rate": 0.7978723404255319,
+        "estimated_saved_evaluations": 750,
+        "estimated_saved_ratio": 0.7978723404255319
+      },
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic elderly_support 0022",
+      "method": "简单取平均",
+      "avg_satisfaction": 0.9547458631452337,
+      "min_satisfaction": 0.8433236575861517,
+      "user_count": 5,
+      "solve_time_sec": 0.0003756999999495747,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic elderly_support 0022",
+      "method": "优先级法",
+      "avg_satisfaction": 0.8461519007967778,
+      "min_satisfaction": 0.34106667044441263,
+      "user_count": 5,
+      "solve_time_sec": 0.0003022999999302556,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic elderly_support 0022",
+      "method": "NSGA-II v3",
+      "avg_satisfaction": 0.9675780204838699,
+      "min_satisfaction": 0.9363761813794094,
+      "user_count": 5,
+      "solve_time_sec": 0.30744819999995343,
+      "cache_stats": {
+        "cache_calls": 2840,
+        "cache_hits": 2278,
+        "cache_misses": 562,
+        "unique_evaluations": 562,
+        "cache_hit_rate": 0.8021126760563381,
+        "estimated_saved_evaluations": 2278,
+        "estimated_saved_ratio": 0.8021126760563381
+      },
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic elderly_support 0027",
+      "method": "简单取平均",
+      "avg_satisfaction": 0.6049539385563217,
+      "min_satisfaction": 0.2945506553889779,
+      "user_count": 5,
+      "solve_time_sec": 0.00037599999996018596,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic elderly_support 0027",
+      "method": "优先级法",
+      "avg_satisfaction": 0.5902203868815141,
+      "min_satisfaction": 0.07345350720337522,
+      "user_count": 5,
+      "solve_time_sec": 0.00038829999994050013,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic elderly_support 0027",
+      "method": "NSGA-II v3",
+      "avg_satisfaction": 0.7271297577007451,
+      "min_satisfaction": 0.25217221228641357,
+      "user_count": 5,
+      "solve_time_sec": 0.431738199999927,
+      "cache_stats": {
+        "cache_calls": 4040,
+        "cache_hits": 3264,
+        "cache_misses": 776,
+        "unique_evaluations": 776,
+        "cache_hit_rate": 0.807920792079208,
+        "estimated_saved_evaluations": 3264,
+        "estimated_saved_ratio": 0.807920792079208
+      },
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic elderly_support 0030",
+      "method": "简单取平均",
+      "avg_satisfaction": 0.9731078860808339,
+      "min_satisfaction": 0.9618314383803974,
+      "user_count": 5,
+      "solve_time_sec": 0.0004916000000321219,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic elderly_support 0030",
+      "method": "优先级法",
+      "avg_satisfaction": 0.9599643779472092,
+      "min_satisfaction": 0.9104145533962976,
+      "user_count": 5,
+      "solve_time_sec": 0.0005128000000240718,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic elderly_support 0030",
+      "method": "NSGA-II v3",
+      "avg_satisfaction": 0.9747020987055557,
+      "min_satisfaction": 0.9651478607786583,
+      "user_count": 5,
+      "solve_time_sec": 0.27112510000006296,
+      "cache_stats": {
+        "cache_calls": 2440,
+        "cache_hits": 1967,
+        "cache_misses": 473,
+        "unique_evaluations": 473,
+        "cache_hit_rate": 0.8061475409836065,
+        "estimated_saved_evaluations": 1967,
+        "estimated_saved_ratio": 0.8061475409836065
+      },
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic elderly_support 0037",
+      "method": "简单取平均",
+      "avg_satisfaction": 0.9481036317214293,
+      "min_satisfaction": 0.8935905745160243,
+      "user_count": 5,
+      "solve_time_sec": 0.00038109999991320365,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic elderly_support 0037",
+      "method": "优先级法",
+      "avg_satisfaction": 0.8464228935506395,
+      "min_satisfaction": 0.5849471965144816,
+      "user_count": 5,
+      "solve_time_sec": 0.0003260000000864238,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic elderly_support 0037",
+      "method": "NSGA-II v3",
+      "avg_satisfaction": 0.9502101186261891,
+      "min_satisfaction": 0.9072882503374607,
+      "user_count": 5,
+      "solve_time_sec": 0.2799666000000798,
+      "cache_stats": {
+        "cache_calls": 2540,
+        "cache_hits": 2036,
+        "cache_misses": 504,
+        "unique_evaluations": 504,
+        "cache_hit_rate": 0.8015748031496063,
+        "estimated_saved_evaluations": 2036,
+        "estimated_saved_ratio": 0.8015748031496063
+      },
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic elderly_support 0038",
+      "method": "简单取平均",
+      "avg_satisfaction": 0.7127790036836307,
+      "min_satisfaction": 0.09765579053103252,
+      "user_count": 5,
+      "solve_time_sec": 0.0007252000000335102,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic elderly_support 0038",
+      "method": "优先级法",
+      "avg_satisfaction": 0.3352987292448794,
+      "min_satisfaction": 0.016599819620662322,
+      "user_count": 5,
+      "solve_time_sec": 0.00041549999991730147,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic elderly_support 0038",
+      "method": "NSGA-II v3",
+      "avg_satisfaction": 0.6969830731261905,
+      "min_satisfaction": 0.32815201811457373,
+      "user_count": 5,
+      "solve_time_sec": 0.25694399999997586,
+      "cache_stats": {
+        "cache_calls": 2440,
+        "cache_hits": 1960,
+        "cache_misses": 480,
+        "unique_evaluations": 480,
+        "cache_hit_rate": 0.8032786885245902,
+        "estimated_saved_evaluations": 1960,
+        "estimated_saved_ratio": 0.8032786885245902
+      },
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic elderly_support 0054",
+      "method": "简单取平均",
+      "avg_satisfaction": 0.6768813795206653,
+      "min_satisfaction": 0.1286352493059416,
+      "user_count": 3,
+      "solve_time_sec": 0.0003493000001526525,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic elderly_support 0054",
+      "method": "优先级法",
+      "avg_satisfaction": 0.3434177823341478,
+      "min_satisfaction": 0.008054764407216175,
+      "user_count": 3,
+      "solve_time_sec": 0.0002970999998979096,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic elderly_support 0054",
+      "method": "NSGA-II v3",
+      "avg_satisfaction": 0.7689756086878857,
+      "min_satisfaction": 0.7425476803579185,
+      "user_count": 3,
+      "solve_time_sec": 0.31583900000009635,
+      "cache_stats": {
+        "cache_calls": 3275,
+        "cache_hits": 2635,
+        "cache_misses": 640,
+        "unique_evaluations": 640,
+        "cache_hit_rate": 0.8045801526717558,
+        "estimated_saved_evaluations": 2635,
+        "estimated_saved_ratio": 0.8045801526717558
+      },
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic elderly_support 0086",
+      "method": "简单取平均",
+      "avg_satisfaction": 0.6641890527527504,
+      "min_satisfaction": 0.07511686893116314,
+      "user_count": 3,
+      "solve_time_sec": 0.00031100000001060835,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic elderly_support 0086",
+      "method": "优先级法",
+      "avg_satisfaction": 0.6548216013404936,
+      "min_satisfaction": 0.004306401597730905,
+      "user_count": 3,
+      "solve_time_sec": 0.0003315999999813357,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic elderly_support 0086",
+      "method": "NSGA-II v3",
+      "avg_satisfaction": 0.7181321013062599,
+      "min_satisfaction": 0.4474201566341516,
+      "user_count": 3,
+      "solve_time_sec": 0.30686020000007375,
+      "cache_stats": {
+        "cache_calls": 3275,
+        "cache_hits": 2631,
+        "cache_misses": 644,
+        "unique_evaluations": 644,
+        "cache_hit_rate": 0.8033587786259542,
+        "estimated_saved_evaluations": 2631,
+        "estimated_saved_ratio": 0.8033587786259542
+      },
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic elderly_support 0091",
+      "method": "简单取平均",
+      "avg_satisfaction": 0.6558453768223822,
+      "min_satisfaction": 0.3670298438316924,
+      "user_count": 5,
+      "solve_time_sec": 0.0003917999999885069,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic elderly_support 0091",
+      "method": "优先级法",
+      "avg_satisfaction": 0.522790461237733,
+      "min_satisfaction": 0.07107351629809486,
+      "user_count": 5,
+      "solve_time_sec": 0.00035509999997884734,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic elderly_support 0091",
+      "method": "NSGA-II v3",
+      "avg_satisfaction": 0.7117848055361448,
+      "min_satisfaction": 0.1568665596019305,
+      "user_count": 5,
+      "solve_time_sec": 0.306389099999933,
+      "cache_stats": {
+        "cache_calls": 2840,
+        "cache_hits": 2291,
+        "cache_misses": 549,
+        "unique_evaluations": 549,
+        "cache_hit_rate": 0.8066901408450704,
+        "estimated_saved_evaluations": 2291,
+        "estimated_saved_ratio": 0.8066901408450704
+      },
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic elderly_support 0094",
+      "method": "简单取平均",
+      "avg_satisfaction": 0.7194251592893125,
+      "min_satisfaction": 0.0471075054983893,
+      "user_count": 4,
+      "solve_time_sec": 0.0004931999999371328,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic elderly_support 0094",
+      "method": "优先级法",
+      "avg_satisfaction": 0.3108953824702647,
+      "min_satisfaction": 0.0040676276722214424,
+      "user_count": 4,
+      "solve_time_sec": 0.00038380000000870496,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic elderly_support 0094",
+      "method": "NSGA-II v3",
+      "avg_satisfaction": 0.7364665868986247,
+      "min_satisfaction": 0.015860707960892215,
+      "user_count": 4,
+      "solve_time_sec": 0.17082619999996496,
+      "cache_stats": {
+        "cache_calls": 1740,
+        "cache_hits": 1390,
+        "cache_misses": 350,
+        "unique_evaluations": 350,
+        "cache_hit_rate": 0.7988505747126436,
+        "estimated_saved_evaluations": 1390,
+        "estimated_saved_ratio": 0.7988505747126436
+      },
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic elderly_support 0099",
+      "method": "简单取平均",
+      "avg_satisfaction": 0.8909015025861493,
+      "min_satisfaction": 0.8284867734310251,
+      "user_count": 4,
+      "solve_time_sec": 0.0003543000000263419,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic elderly_support 0099",
+      "method": "优先级法",
+      "avg_satisfaction": 0.4673875953784431,
+      "min_satisfaction": 0.03604070845423515,
+      "user_count": 4,
+      "solve_time_sec": 0.00026529999990998476,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic elderly_support 0099",
+      "method": "NSGA-II v3",
+      "avg_satisfaction": 0.8930338462697791,
+      "min_satisfaction": 0.8451758870704977,
+      "user_count": 4,
+      "solve_time_sec": 0.09488450000003468,
+      "cache_stats": {
+        "cache_calls": 940,
+        "cache_hits": 746,
+        "cache_misses": 194,
+        "unique_evaluations": 194,
+        "cache_hit_rate": 0.7936170212765957,
+        "estimated_saved_evaluations": 746,
+        "estimated_saved_ratio": 0.7936170212765957
+      },
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic family_daily 0001",
+      "method": "简单取平均",
+      "avg_satisfaction": 0.9399628550970416,
+      "min_satisfaction": 0.843408180763494,
+      "user_count": 5,
+      "solve_time_sec": 0.00045329999989007774,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic family_daily 0001",
+      "method": "优先级法",
+      "avg_satisfaction": 0.9094268742459791,
+      "min_satisfaction": 0.6901128993603715,
+      "user_count": 5,
+      "solve_time_sec": 0.0004437000000052649,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic family_daily 0001",
+      "method": "NSGA-II v3",
+      "avg_satisfaction": 0.9450837664738145,
+      "min_satisfaction": 0.9039560317670593,
+      "user_count": 5,
+      "solve_time_sec": 0.34806589999993776,
+      "cache_stats": {
+        "cache_calls": 3440,
+        "cache_hits": 2786,
+        "cache_misses": 654,
+        "unique_evaluations": 654,
+        "cache_hit_rate": 0.8098837209302325,
+        "estimated_saved_evaluations": 2786,
+        "estimated_saved_ratio": 0.8098837209302325
+      },
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic family_daily 0008",
+      "method": "简单取平均",
+      "avg_satisfaction": 0.812371858800301,
+      "min_satisfaction": 0.6081106148170404,
+      "user_count": 4,
+      "solve_time_sec": 0.00031160000003183086,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic family_daily 0008",
+      "method": "优先级法",
+      "avg_satisfaction": 0.7097625670559327,
+      "min_satisfaction": 0.1599149333903537,
+      "user_count": 4,
+      "solve_time_sec": 0.00024819999998726416,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic family_daily 0008",
+      "method": "NSGA-II v3",
+      "avg_satisfaction": 0.8137746099008177,
+      "min_satisfaction": 0.6613356480725278,
+      "user_count": 4,
+      "solve_time_sec": 0.23559679999993932,
+      "cache_stats": {
+        "cache_calls": 2556,
+        "cache_hits": 2063,
+        "cache_misses": 493,
+        "unique_evaluations": 493,
+        "cache_hit_rate": 0.8071205007824727,
+        "estimated_saved_evaluations": 2063,
+        "estimated_saved_ratio": 0.8071205007824727
+      },
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic family_daily 0009",
+      "method": "简单取平均",
+      "avg_satisfaction": 0.634531464140109,
+      "min_satisfaction": 0.13318519607569518,
+      "user_count": 6,
+      "solve_time_sec": 0.0005354999998417043,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic family_daily 0009",
+      "method": "优先级法",
+      "avg_satisfaction": 0.5707976375927417,
+      "min_satisfaction": 0.0045000140567679975,
+      "user_count": 6,
+      "solve_time_sec": 0.00033610000014050456,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic family_daily 0009",
+      "method": "NSGA-II v3",
+      "avg_satisfaction": 0.6944669197710788,
+      "min_satisfaction": 0.15996246518741447,
+      "user_count": 6,
+      "solve_time_sec": 0.33334000000013475,
+      "cache_stats": {
+        "cache_calls": 3040,
+        "cache_hits": 2442,
+        "cache_misses": 598,
+        "unique_evaluations": 598,
+        "cache_hit_rate": 0.8032894736842106,
+        "estimated_saved_evaluations": 2442,
+        "estimated_saved_ratio": 0.8032894736842106
+      },
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic family_daily 0025",
+      "method": "简单取平均",
+      "avg_satisfaction": 0.7900568517035917,
+      "min_satisfaction": 0.13869020468598853,
+      "user_count": 5,
+      "solve_time_sec": 0.00034279999999853317,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic family_daily 0025",
+      "method": "优先级法",
+      "avg_satisfaction": 0.7543200592799677,
+      "min_satisfaction": 0.03424312434763882,
+      "user_count": 5,
+      "solve_time_sec": 0.0002955999998448533,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic family_daily 0025",
+      "method": "NSGA-II v3",
+      "avg_satisfaction": 0.7737178045104706,
+      "min_satisfaction": 0.42209606238069786,
+      "user_count": 5,
+      "solve_time_sec": 0.14026150000017878,
+      "cache_stats": {
+        "cache_calls": 1340,
+        "cache_hits": 1074,
+        "cache_misses": 266,
+        "unique_evaluations": 266,
+        "cache_hit_rate": 0.8014925373134328,
+        "estimated_saved_evaluations": 1074,
+        "estimated_saved_ratio": 0.8014925373134328
+      },
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic family_daily 0028",
+      "method": "简单取平均",
+      "avg_satisfaction": 0.6575296933106457,
+      "min_satisfaction": 0.05659854588085538,
+      "user_count": 6,
+      "solve_time_sec": 0.00035460000003695313,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic family_daily 0028",
+      "method": "优先级法",
+      "avg_satisfaction": 0.5883565134703451,
+      "min_satisfaction": 0.03849210483923945,
+      "user_count": 6,
+      "solve_time_sec": 0.0003107999998519517,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic family_daily 0028",
+      "method": "NSGA-II v3",
+      "avg_satisfaction": 0.6586017648207132,
+      "min_satisfaction": 0.059329631284443074,
+      "user_count": 6,
+      "solve_time_sec": 0.2794901999998274,
+      "cache_stats": {
+        "cache_calls": 2540,
+        "cache_hits": 2034,
+        "cache_misses": 506,
+        "unique_evaluations": 506,
+        "cache_hit_rate": 0.8007874015748031,
+        "estimated_saved_evaluations": 2034,
+        "estimated_saved_ratio": 0.8007874015748031
+      },
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic family_daily 0033",
+      "method": "简单取平均",
+      "avg_satisfaction": 0.7438181082350728,
+      "min_satisfaction": 0.05819001671732637,
+      "user_count": 4,
+      "solve_time_sec": 0.000452399999858244,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic family_daily 0033",
+      "method": "优先级法",
+      "avg_satisfaction": 0.35161995472408475,
+      "min_satisfaction": 0.030159728253329125,
+      "user_count": 4,
+      "solve_time_sec": 0.00034469999991415534,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic family_daily 0033",
+      "method": "NSGA-II v3",
+      "avg_satisfaction": 0.7516715506473606,
+      "min_satisfaction": 0.03781681881444411,
+      "user_count": 4,
+      "solve_time_sec": 0.08055450000006203,
+      "cache_stats": {
+        "cache_calls": 846,
+        "cache_hits": 670,
+        "cache_misses": 176,
+        "unique_evaluations": 176,
+        "cache_hit_rate": 0.7919621749408984,
+        "estimated_saved_evaluations": 670,
+        "estimated_saved_ratio": 0.7919621749408984
+      },
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic family_daily 0034",
+      "method": "简单取平均",
+      "avg_satisfaction": 0.947757833814356,
+      "min_satisfaction": 0.9113483006894648,
+      "user_count": 4,
+      "solve_time_sec": 0.00034469999991415534,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic family_daily 0034",
+      "method": "优先级法",
+      "avg_satisfaction": 0.7300517660852757,
+      "min_satisfaction": 0.11284167080680353,
+      "user_count": 4,
+      "solve_time_sec": 0.0003283999999439402,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic family_daily 0034",
+      "method": "NSGA-II v3",
+      "avg_satisfaction": 0.9474889398963289,
+      "min_satisfaction": 0.9134680920129106,
+      "user_count": 4,
+      "solve_time_sec": 0.0890578999999434,
+      "cache_stats": {
+        "cache_calls": 936,
+        "cache_hits": 745,
+        "cache_misses": 191,
+        "unique_evaluations": 191,
+        "cache_hit_rate": 0.7959401709401709,
+        "estimated_saved_evaluations": 745,
+        "estimated_saved_ratio": 0.7959401709401709
+      },
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic family_daily 0041",
+      "method": "简单取平均",
+      "avg_satisfaction": 0.8221114478567839,
+      "min_satisfaction": 0.3273364058349856,
+      "user_count": 5,
+      "solve_time_sec": 0.00048709999987295305,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic family_daily 0041",
+      "method": "优先级法",
+      "avg_satisfaction": 0.8178814609597019,
+      "min_satisfaction": 0.3979931551179683,
+      "user_count": 5,
+      "solve_time_sec": 0.0004540999998425832,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic family_daily 0041",
+      "method": "NSGA-II v3",
+      "avg_satisfaction": 0.839676584680485,
+      "min_satisfaction": 0.6577123891901597,
+      "user_count": 5,
+      "solve_time_sec": 0.29608699999994315,
+      "cache_stats": {
+        "cache_calls": 2540,
+        "cache_hits": 2041,
+        "cache_misses": 499,
+        "unique_evaluations": 499,
+        "cache_hit_rate": 0.8035433070866141,
+        "estimated_saved_evaluations": 2041,
+        "estimated_saved_ratio": 0.8035433070866141
+      },
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic family_daily 0049",
+      "method": "简单取平均",
+      "avg_satisfaction": 0.6406485100374772,
+      "min_satisfaction": 0.026431016799821263,
+      "user_count": 6,
+      "solve_time_sec": 0.0006865999998808547,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic family_daily 0049",
+      "method": "优先级法",
+      "avg_satisfaction": 0.6612952358204073,
+      "min_satisfaction": 0.026260290364183595,
+      "user_count": 6,
+      "solve_time_sec": 0.0004754999999931897,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic family_daily 0049",
+      "method": "NSGA-II v3",
+      "avg_satisfaction": 0.6781903243978701,
+      "min_satisfaction": 0.026321427920966076,
+      "user_count": 6,
+      "solve_time_sec": 0.26569160000008196,
+      "cache_stats": {
+        "cache_calls": 2340,
+        "cache_hits": 1874,
+        "cache_misses": 466,
+        "unique_evaluations": 466,
+        "cache_hit_rate": 0.8008547008547009,
+        "estimated_saved_evaluations": 1874,
+        "estimated_saved_ratio": 0.8008547008547009
+      },
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic family_daily 0055",
+      "method": "简单取平均",
+      "avg_satisfaction": 0.5993935067400338,
+      "min_satisfaction": 0.01600524682788851,
+      "user_count": 5,
+      "solve_time_sec": 0.0005593999999291555,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic family_daily 0055",
+      "method": "优先级法",
+      "avg_satisfaction": 0.4046933527193334,
+      "min_satisfaction": 0.00046492770866254614,
+      "user_count": 5,
+      "solve_time_sec": 0.0004392000000734697,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic family_daily 0055",
+      "method": "NSGA-II v3",
+      "avg_satisfaction": 0.6335116232536092,
+      "min_satisfaction": 0.02105753548630881,
+      "user_count": 5,
+      "solve_time_sec": 0.21845890000008694,
+      "cache_stats": {
+        "cache_calls": 2140,
+        "cache_hits": 1726,
+        "cache_misses": 414,
+        "unique_evaluations": 414,
+        "cache_hit_rate": 0.8065420560747664,
+        "estimated_saved_evaluations": 1726,
+        "estimated_saved_ratio": 0.8065420560747664
+      },
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic family_daily 0057",
+      "method": "简单取平均",
+      "avg_satisfaction": 0.930402413248888,
+      "min_satisfaction": 0.8881215490861152,
+      "user_count": 4,
+      "solve_time_sec": 0.00039050000009410724,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic family_daily 0057",
+      "method": "优先级法",
+      "avg_satisfaction": 0.5340723313653952,
+      "min_satisfaction": 0.08411826712370545,
+      "user_count": 4,
+      "solve_time_sec": 0.0002536000001782668,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic family_daily 0057",
+      "method": "NSGA-II v3",
+      "avg_satisfaction": 0.9306040781545852,
+      "min_satisfaction": 0.9086275405088136,
+      "user_count": 4,
+      "solve_time_sec": 0.13455439999984264,
+      "cache_stats": {
+        "cache_calls": 1386,
+        "cache_hits": 1113,
+        "cache_misses": 273,
+        "unique_evaluations": 273,
+        "cache_hit_rate": 0.803030303030303,
+        "estimated_saved_evaluations": 1113,
+        "estimated_saved_ratio": 0.803030303030303
+      },
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic family_daily 0065",
+      "method": "简单取平均",
+      "avg_satisfaction": 0.9441843370734471,
+      "min_satisfaction": 0.8609777374869252,
+      "user_count": 5,
+      "solve_time_sec": 0.00037789999987580813,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic family_daily 0065",
+      "method": "优先级法",
+      "avg_satisfaction": 0.8994260932438266,
+      "min_satisfaction": 0.789200880129943,
+      "user_count": 5,
+      "solve_time_sec": 0.00034060000007229974,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic family_daily 0065",
+      "method": "NSGA-II v3",
+      "avg_satisfaction": 0.9514037864269085,
+      "min_satisfaction": 0.9315560478209268,
+      "user_count": 5,
+      "solve_time_sec": 0.31942990000015925,
+      "cache_stats": {
+        "cache_calls": 2940,
+        "cache_hits": 2375,
+        "cache_misses": 565,
+        "unique_evaluations": 565,
+        "cache_hit_rate": 0.8078231292517006,
+        "estimated_saved_evaluations": 2375,
+        "estimated_saved_ratio": 0.8078231292517006
+      },
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic family_daily 0073",
+      "method": "简单取平均",
+      "avg_satisfaction": 0.9822249772945889,
+      "min_satisfaction": 0.9660340455457289,
+      "user_count": 4,
+      "solve_time_sec": 0.0006273999999848456,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic family_daily 0073",
+      "method": "优先级法",
+      "avg_satisfaction": 0.8203477645147494,
+      "min_satisfaction": 0.49618813885575913,
+      "user_count": 4,
+      "solve_time_sec": 0.000233299999990777,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic family_daily 0073",
+      "method": "NSGA-II v3",
+      "avg_satisfaction": 0.9835323556289922,
+      "min_satisfaction": 0.9768029719528503,
+      "user_count": 4,
+      "solve_time_sec": 0.2434745999998995,
+      "cache_stats": {
+        "cache_calls": 2466,
+        "cache_hits": 1993,
+        "cache_misses": 473,
+        "unique_evaluations": 473,
+        "cache_hit_rate": 0.8081914030819141,
+        "estimated_saved_evaluations": 1993,
+        "estimated_saved_ratio": 0.8081914030819141
+      },
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic family_daily 0081",
+      "method": "简单取平均",
+      "avg_satisfaction": 0.8914381164895389,
+      "min_satisfaction": 0.7313361140847573,
+      "user_count": 4,
+      "solve_time_sec": 0.00040239999998448184,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic family_daily 0081",
+      "method": "优先级法",
+      "avg_satisfaction": 0.5868355651104123,
+      "min_satisfaction": 0.05457908875634445,
+      "user_count": 4,
+      "solve_time_sec": 0.0002658999999312073,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic family_daily 0081",
+      "method": "NSGA-II v3",
+      "avg_satisfaction": 0.9147544892784434,
+      "min_satisfaction": 0.8590957672030566,
+      "user_count": 4,
+      "solve_time_sec": 0.20875890000002073,
+      "cache_stats": {
+        "cache_calls": 2016,
+        "cache_hits": 1620,
+        "cache_misses": 396,
+        "unique_evaluations": 396,
+        "cache_hit_rate": 0.8035714285714286,
+        "estimated_saved_evaluations": 1620,
+        "estimated_saved_ratio": 0.8035714285714286
+      },
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic family_daily 0089",
+      "method": "简单取平均",
+      "avg_satisfaction": 0.7416444110269869,
+      "min_satisfaction": 0.36019130012835665,
+      "user_count": 4,
+      "solve_time_sec": 0.0003387999997812585,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic family_daily 0089",
+      "method": "优先级法",
+      "avg_satisfaction": 0.4548870943278448,
+      "min_satisfaction": 0.0009227680217938687,
+      "user_count": 4,
+      "solve_time_sec": 0.0002750000001014996,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic family_daily 0089",
+      "method": "NSGA-II v3",
+      "avg_satisfaction": 0.7757460661788204,
+      "min_satisfaction": 0.6154379753223364,
+      "user_count": 4,
+      "solve_time_sec": 0.3320280999998886,
+      "cache_stats": {
+        "cache_calls": 3276,
+        "cache_hits": 2653,
+        "cache_misses": 623,
+        "unique_evaluations": 623,
+        "cache_hit_rate": 0.8098290598290598,
+        "estimated_saved_evaluations": 2653,
+        "estimated_saved_ratio": 0.8098290598290598
+      },
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic family_daily 0097",
+      "method": "简单取平均",
+      "avg_satisfaction": 0.8553022839181598,
+      "min_satisfaction": 0.310282835051672,
+      "user_count": 6,
+      "solve_time_sec": 0.0004911000000902277,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic family_daily 0097",
+      "method": "优先级法",
+      "avg_satisfaction": 0.4530416502683691,
+      "min_satisfaction": 0.05358227157890323,
+      "user_count": 6,
+      "solve_time_sec": 0.00033239999993384117,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic family_daily 0097",
+      "method": "NSGA-II v3",
+      "avg_satisfaction": 0.9168334191475133,
+      "min_satisfaction": 0.8123310751622107,
+      "user_count": 6,
+      "solve_time_sec": 0.23900000000003274,
+      "cache_stats": {
+        "cache_calls": 2140,
+        "cache_hits": 1721,
+        "cache_misses": 419,
+        "unique_evaluations": 419,
+        "cache_hit_rate": 0.8042056074766355,
+        "estimated_saved_evaluations": 1721,
+        "estimated_saved_ratio": 0.8042056074766355
+      },
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic family_daily 0100",
+      "method": "简单取平均",
+      "avg_satisfaction": 0.9005904570129031,
+      "min_satisfaction": 0.6364703324459489,
+      "user_count": 5,
+      "solve_time_sec": 0.0005438000000594911,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic family_daily 0100",
+      "method": "优先级法",
+      "avg_satisfaction": 0.8246794602195611,
+      "min_satisfaction": 0.23821782139736788,
+      "user_count": 5,
+      "solve_time_sec": 0.0004490000001169392,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic family_daily 0100",
+      "method": "NSGA-II v3",
+      "avg_satisfaction": 0.9250573411667539,
+      "min_satisfaction": 0.9054254948394765,
+      "user_count": 5,
+      "solve_time_sec": 0.22043509999980415,
+      "cache_stats": {
+        "cache_calls": 2140,
+        "cache_hits": 1719,
+        "cache_misses": 421,
+        "unique_evaluations": 421,
+        "cache_hit_rate": 0.8032710280373832,
+        "estimated_saved_evaluations": 1719,
+        "estimated_saved_ratio": 0.8032710280373832
+      },
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic fitness 0007",
+      "method": "简单取平均",
+      "avg_satisfaction": 0.9748707875594806,
+      "min_satisfaction": 0.9435410232217722,
+      "user_count": 4,
+      "solve_time_sec": 0.0004955999997946492,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic fitness 0007",
+      "method": "优先级法",
+      "avg_satisfaction": 0.8324744295553665,
+      "min_satisfaction": 0.38420754729417933,
+      "user_count": 4,
+      "solve_time_sec": 0.00036090000003241585,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic fitness 0007",
+      "method": "NSGA-II v3",
+      "avg_satisfaction": 0.9770576360392772,
+      "min_satisfaction": 0.9659940785737603,
+      "user_count": 4,
+      "solve_time_sec": 0.3678918999999041,
+      "cache_stats": {
+        "cache_calls": 3540,
+        "cache_hits": 2853,
+        "cache_misses": 687,
+        "unique_evaluations": 687,
+        "cache_hit_rate": 0.8059322033898305,
+        "estimated_saved_evaluations": 2853,
+        "estimated_saved_ratio": 0.8059322033898305
+      },
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic fitness 0015",
+      "method": "简单取平均",
+      "avg_satisfaction": 0.8185019702332749,
+      "min_satisfaction": 0.25164644895876814,
+      "user_count": 5,
+      "solve_time_sec": 0.0005003999999644293,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic fitness 0015",
+      "method": "优先级法",
+      "avg_satisfaction": 0.7441739597521828,
+      "min_satisfaction": 0.03344998552991353,
+      "user_count": 5,
+      "solve_time_sec": 0.00034849999997277337,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic fitness 0015",
+      "method": "NSGA-II v3",
+      "avg_satisfaction": 0.8926222319609984,
+      "min_satisfaction": 0.7987016090872299,
+      "user_count": 5,
+      "solve_time_sec": 0.5342247000000953,
+      "cache_stats": {
+        "cache_calls": 4540,
+        "cache_hits": 3665,
+        "cache_misses": 875,
+        "unique_evaluations": 875,
+        "cache_hit_rate": 0.8072687224669604,
+        "estimated_saved_evaluations": 3665,
+        "estimated_saved_ratio": 0.8072687224669604
+      },
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic fitness 0018",
+      "method": "简单取平均",
+      "avg_satisfaction": 0.8325760854382821,
+      "min_satisfaction": 0.6487766664525683,
+      "user_count": 3,
+      "solve_time_sec": 0.00044189999994159734,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic fitness 0018",
+      "method": "优先级法",
+      "avg_satisfaction": 0.6690128713169439,
+      "min_satisfaction": 0.272210413681014,
+      "user_count": 3,
+      "solve_time_sec": 0.00028770000017175335,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic fitness 0018",
+      "method": "NSGA-II v3",
+      "avg_satisfaction": 0.8796672423399796,
+      "min_satisfaction": 0.837318161891978,
+      "user_count": 3,
+      "solve_time_sec": 0.23436769999989338,
+      "cache_stats": {
+        "cache_calls": 2286,
+        "cache_hits": 1839,
+        "cache_misses": 447,
+        "unique_evaluations": 447,
+        "cache_hit_rate": 0.8044619422572179,
+        "estimated_saved_evaluations": 1839,
+        "estimated_saved_ratio": 0.8044619422572179
+      },
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic fitness 0031",
+      "method": "简单取平均",
+      "avg_satisfaction": 0.6736448631422224,
+      "min_satisfaction": 0.16810689834719614,
+      "user_count": 4,
+      "solve_time_sec": 0.00033889999986058683,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic fitness 0031",
+      "method": "优先级法",
+      "avg_satisfaction": 0.5138751764457066,
+      "min_satisfaction": 0.07486040652506584,
+      "user_count": 4,
+      "solve_time_sec": 0.0003581000000849599,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic fitness 0031",
+      "method": "NSGA-II v3",
+      "avg_satisfaction": 0.7241273273373412,
+      "min_satisfaction": 0.08139218338601083,
+      "user_count": 4,
+      "solve_time_sec": 0.57781749999981,
+      "cache_stats": {
+        "cache_calls": 4840,
+        "cache_hits": 3912,
+        "cache_misses": 928,
+        "unique_evaluations": 928,
+        "cache_hit_rate": 0.8082644628099174,
+        "estimated_saved_evaluations": 3912,
+        "estimated_saved_ratio": 0.8082644628099174
+      },
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic fitness 0039",
+      "method": "简单取平均",
+      "avg_satisfaction": 0.9010797638123342,
+      "min_satisfaction": 0.7521567663947517,
+      "user_count": 4,
+      "solve_time_sec": 0.00044460000003709865,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic fitness 0039",
+      "method": "优先级法",
+      "avg_satisfaction": 0.7699441282534872,
+      "min_satisfaction": 0.16200414138133887,
+      "user_count": 4,
+      "solve_time_sec": 0.00035900000011679367,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic fitness 0039",
+      "method": "NSGA-II v3",
+      "avg_satisfaction": 0.9155398166448161,
+      "min_satisfaction": 0.8388972677053159,
+      "user_count": 4,
+      "solve_time_sec": 0.3859251999999742,
+      "cache_stats": {
+        "cache_calls": 3240,
+        "cache_hits": 2617,
+        "cache_misses": 623,
+        "unique_evaluations": 623,
+        "cache_hit_rate": 0.807716049382716,
+        "estimated_saved_evaluations": 2617,
+        "estimated_saved_ratio": 0.807716049382716
+      },
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic fitness 0047",
+      "method": "简单取平均",
+      "avg_satisfaction": 0.8930025625469411,
+      "min_satisfaction": 0.7521991678721481,
+      "user_count": 4,
+      "solve_time_sec": 0.0004221000001507491,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic fitness 0047",
+      "method": "优先级法",
+      "avg_satisfaction": 0.7650656700126025,
+      "min_satisfaction": 0.13299003473384877,
+      "user_count": 4,
+      "solve_time_sec": 0.00044210000010025396,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic fitness 0047",
+      "method": "NSGA-II v3",
+      "avg_satisfaction": 0.9035552242415914,
+      "min_satisfaction": 0.8312490302735968,
+      "user_count": 4,
+      "solve_time_sec": 0.1885403999999653,
+      "cache_stats": {
+        "cache_calls": 1540,
+        "cache_hits": 1238,
+        "cache_misses": 302,
+        "unique_evaluations": 302,
+        "cache_hit_rate": 0.8038961038961039,
+        "estimated_saved_evaluations": 1238,
+        "estimated_saved_ratio": 0.8038961038961039
+      },
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic fitness 0063",
+      "method": "简单取平均",
+      "avg_satisfaction": 0.8102328901149631,
+      "min_satisfaction": 0.5654642310365333,
+      "user_count": 5,
+      "solve_time_sec": 0.00045860000000175205,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic fitness 0063",
+      "method": "优先级法",
+      "avg_satisfaction": 0.4750593240356939,
+      "min_satisfaction": 0.0779012735620692,
+      "user_count": 5,
+      "solve_time_sec": 0.00037219999990156794,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic fitness 0063",
+      "method": "NSGA-II v3",
+      "avg_satisfaction": 0.8071093425568506,
+      "min_satisfaction": 0.6540513751017776,
+      "user_count": 5,
+      "solve_time_sec": 0.21169239999994716,
+      "cache_stats": {
+        "cache_calls": 1640,
+        "cache_hits": 1311,
+        "cache_misses": 329,
+        "unique_evaluations": 329,
+        "cache_hit_rate": 0.7993902439024391,
+        "estimated_saved_evaluations": 1311,
+        "estimated_saved_ratio": 0.7993902439024391
+      },
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic fitness 0067",
+      "method": "简单取平均",
+      "avg_satisfaction": 0.8122454550295292,
+      "min_satisfaction": 0.4060574973248899,
+      "user_count": 5,
+      "solve_time_sec": 0.0003736000001026696,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic fitness 0067",
+      "method": "优先级法",
+      "avg_satisfaction": 0.7798444223064591,
+      "min_satisfaction": 0.125797179523742,
+      "user_count": 5,
+      "solve_time_sec": 0.00044559999992088706,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic fitness 0067",
+      "method": "NSGA-II v3",
+      "avg_satisfaction": 0.8004006781398114,
+      "min_satisfaction": 0.5285255446616524,
+      "user_count": 5,
+      "solve_time_sec": 0.2430587999999716,
+      "cache_stats": {
+        "cache_calls": 1940,
+        "cache_hits": 1571,
+        "cache_misses": 369,
+        "unique_evaluations": 369,
+        "cache_hit_rate": 0.8097938144329897,
+        "estimated_saved_evaluations": 1571,
+        "estimated_saved_ratio": 0.8097938144329897
+      },
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic fitness 0071",
+      "method": "简单取平均",
+      "avg_satisfaction": 0.9758229450472443,
+      "min_satisfaction": 0.9626958082652682,
+      "user_count": 3,
+      "solve_time_sec": 0.0003050000000257569,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic fitness 0071",
+      "method": "优先级法",
+      "avg_satisfaction": 0.9527172371003724,
+      "min_satisfaction": 0.9262864278862633,
+      "user_count": 3,
+      "solve_time_sec": 0.0004271000000244385,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic fitness 0071",
+      "method": "NSGA-II v3",
+      "avg_satisfaction": 0.9773524803972893,
+      "min_satisfaction": 0.9768934726997575,
+      "user_count": 3,
+      "solve_time_sec": 0.2484509999999318,
+      "cache_stats": {
+        "cache_calls": 2286,
+        "cache_hits": 1827,
+        "cache_misses": 459,
+        "unique_evaluations": 459,
+        "cache_hit_rate": 0.7992125984251969,
+        "estimated_saved_evaluations": 1827,
+        "estimated_saved_ratio": 0.7992125984251969
+      },
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic fitness 0079",
+      "method": "简单取平均",
+      "avg_satisfaction": 0.9669435450346938,
+      "min_satisfaction": 0.9334311714934,
+      "user_count": 3,
+      "solve_time_sec": 0.0003119000000424421,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic fitness 0079",
+      "method": "优先级法",
+      "avg_satisfaction": 0.9295004633862218,
+      "min_satisfaction": 0.8454147283961995,
+      "user_count": 3,
+      "solve_time_sec": 0.0002615000000787404,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic fitness 0079",
+      "method": "NSGA-II v3",
+      "avg_satisfaction": 0.9751946758764375,
+      "min_satisfaction": 0.9697912682116092,
+      "user_count": 3,
+      "solve_time_sec": 0.23976799999991272,
+      "cache_stats": {
+        "cache_calls": 2285,
+        "cache_hits": 1839,
+        "cache_misses": 446,
+        "unique_evaluations": 446,
+        "cache_hit_rate": 0.8048140043763676,
+        "estimated_saved_evaluations": 1839,
+        "estimated_saved_ratio": 0.8048140043763676
+      },
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic fitness 0087",
+      "method": "简单取平均",
+      "avg_satisfaction": 0.927284626134992,
+      "min_satisfaction": 0.8424791602580831,
+      "user_count": 3,
+      "solve_time_sec": 0.0003985000000739092,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic fitness 0087",
+      "method": "优先级法",
+      "avg_satisfaction": 0.5243789516380302,
+      "min_satisfaction": 0.08145155304521877,
+      "user_count": 3,
+      "solve_time_sec": 0.00036599999998543353,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic fitness 0087",
+      "method": "NSGA-II v3",
+      "avg_satisfaction": 0.9346845392427395,
+      "min_satisfaction": 0.911158141416324,
+      "user_count": 3,
+      "solve_time_sec": 0.26792249999994056,
+      "cache_stats": {
+        "cache_calls": 2376,
+        "cache_hits": 1907,
+        "cache_misses": 469,
+        "unique_evaluations": 469,
+        "cache_hit_rate": 0.8026094276094277,
+        "estimated_saved_evaluations": 1907,
+        "estimated_saved_ratio": 0.8026094276094277
+      },
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic fitness 0095",
+      "method": "简单取平均",
+      "avg_satisfaction": 0.7916487141484632,
+      "min_satisfaction": 0.22249015027975605,
+      "user_count": 5,
+      "solve_time_sec": 0.0004318999999668449,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic fitness 0095",
+      "method": "优先级法",
+      "avg_satisfaction": 0.6928369292904505,
+      "min_satisfaction": 0.06279421082474687,
+      "user_count": 5,
+      "solve_time_sec": 0.0004192999999759195,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic fitness 0095",
+      "method": "NSGA-II v3",
+      "avg_satisfaction": 0.7918085329659228,
+      "min_satisfaction": 0.21171562342234226,
+      "user_count": 5,
+      "solve_time_sec": 0.10475629999996272,
+      "cache_stats": {
+        "cache_calls": 940,
+        "cache_hits": 747,
+        "cache_misses": 193,
+        "unique_evaluations": 193,
+        "cache_hit_rate": 0.7946808510638298,
+        "estimated_saved_evaluations": 747,
+        "estimated_saved_ratio": 0.7946808510638298
+      },
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic social_event 0003",
+      "method": "简单取平均",
+      "avg_satisfaction": 0.867735367677566,
+      "min_satisfaction": 0.42239192391525426,
+      "user_count": 5,
+      "solve_time_sec": 0.0004708999999820662,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic social_event 0003",
+      "method": "优先级法",
+      "avg_satisfaction": 0.8297075507993126,
+      "min_satisfaction": 0.22961817581002397,
+      "user_count": 5,
+      "solve_time_sec": 0.0003662999999960448,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic social_event 0003",
+      "method": "NSGA-II v3",
+      "avg_satisfaction": 0.9590179309093969,
+      "min_satisfaction": 0.9095059038246343,
+      "user_count": 5,
+      "solve_time_sec": 0.2839590999999473,
+      "cache_stats": {
+        "cache_calls": 2740,
+        "cache_hits": 2203,
+        "cache_misses": 537,
+        "unique_evaluations": 537,
+        "cache_hit_rate": 0.804014598540146,
+        "estimated_saved_evaluations": 2203,
+        "estimated_saved_ratio": 0.804014598540146
+      },
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic social_event 0011",
+      "method": "简单取平均",
+      "avg_satisfaction": 0.7751503300737277,
+      "min_satisfaction": 0.16540290950902917,
+      "user_count": 4,
+      "solve_time_sec": 0.0004769999998188723,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic social_event 0011",
+      "method": "优先级法",
+      "avg_satisfaction": 0.5019058843993918,
+      "min_satisfaction": 0.06581869098089048,
+      "user_count": 4,
+      "solve_time_sec": 0.0004398000000946922,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic social_event 0011",
+      "method": "NSGA-II v3",
+      "avg_satisfaction": 0.8193745192841186,
+      "min_satisfaction": 0.689190887416993,
+      "user_count": 4,
+      "solve_time_sec": 0.48376169999983176,
+      "cache_stats": {
+        "cache_calls": 4840,
+        "cache_hits": 3906,
+        "cache_misses": 934,
+        "unique_evaluations": 934,
+        "cache_hit_rate": 0.8070247933884298,
+        "estimated_saved_evaluations": 3906,
+        "estimated_saved_ratio": 0.8070247933884298
+      },
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic social_event 0019",
+      "method": "简单取平均",
+      "avg_satisfaction": 0.8238296232849325,
+      "min_satisfaction": 0.4379454999417165,
+      "user_count": 4,
+      "solve_time_sec": 0.00032499999997526174,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic social_event 0019",
+      "method": "优先级法",
+      "avg_satisfaction": 0.45235506675996767,
+      "min_satisfaction": 0.025132759331591766,
+      "user_count": 4,
+      "solve_time_sec": 0.00039530000003651367,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic social_event 0019",
+      "method": "NSGA-II v3",
+      "avg_satisfaction": 0.8932339000529439,
+      "min_satisfaction": 0.825274072430044,
+      "user_count": 4,
+      "solve_time_sec": 0.4311751000000186,
+      "cache_stats": {
+        "cache_calls": 4340,
+        "cache_hits": 3486,
+        "cache_misses": 854,
+        "unique_evaluations": 854,
+        "cache_hit_rate": 0.8032258064516129,
+        "estimated_saved_evaluations": 3486,
+        "estimated_saved_ratio": 0.8032258064516129
+      },
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic social_event 0035",
+      "method": "简单取平均",
+      "avg_satisfaction": 0.9165402513375452,
+      "min_satisfaction": 0.7895271224776012,
+      "user_count": 5,
+      "solve_time_sec": 0.0006298999999216903,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic social_event 0035",
+      "method": "优先级法",
+      "avg_satisfaction": 0.7299141246882132,
+      "min_satisfaction": 0.539124660505453,
+      "user_count": 5,
+      "solve_time_sec": 0.0005679000000782253,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic social_event 0035",
+      "method": "NSGA-II v3",
+      "avg_satisfaction": 0.943586268081545,
+      "min_satisfaction": 0.9087077797092513,
+      "user_count": 5,
+      "solve_time_sec": 0.19572500000003856,
+      "cache_stats": {
+        "cache_calls": 1740,
+        "cache_hits": 1392,
+        "cache_misses": 348,
+        "unique_evaluations": 348,
+        "cache_hit_rate": 0.8,
+        "estimated_saved_evaluations": 1392,
+        "estimated_saved_ratio": 0.8
+      },
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic social_event 0043",
+      "method": "简单取平均",
+      "avg_satisfaction": 0.6781428888985412,
+      "min_satisfaction": 0.14352772802221533,
+      "user_count": 6,
+      "solve_time_sec": 0.00036510000018097344,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic social_event 0043",
+      "method": "优先级法",
+      "avg_satisfaction": 0.5689486232082809,
+      "min_satisfaction": 0.04631556930035939,
+      "user_count": 6,
+      "solve_time_sec": 0.0004503999998632935,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic social_event 0043",
+      "method": "NSGA-II v3",
+      "avg_satisfaction": 0.7420492450715255,
+      "min_satisfaction": 0.13866214546511862,
+      "user_count": 6,
+      "solve_time_sec": 0.432921800000031,
+      "cache_stats": {
+        "cache_calls": 3440,
+        "cache_hits": 2763,
+        "cache_misses": 677,
+        "unique_evaluations": 677,
+        "cache_hit_rate": 0.8031976744186047,
+        "estimated_saved_evaluations": 2763,
+        "estimated_saved_ratio": 0.8031976744186047
+      },
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic social_event 0046",
+      "method": "简单取平均",
+      "avg_satisfaction": 0.7356922172796919,
+      "min_satisfaction": 0.4610625346841287,
+      "user_count": 4,
+      "solve_time_sec": 0.0003790000000662985,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic social_event 0046",
+      "method": "优先级法",
+      "avg_satisfaction": 0.33711012419662423,
+      "min_satisfaction": 0.07127669692158804,
+      "user_count": 4,
+      "solve_time_sec": 0.0004275999999663327,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic social_event 0046",
+      "method": "NSGA-II v3",
+      "avg_satisfaction": 0.8361298396103742,
+      "min_satisfaction": 0.7049855028839146,
+      "user_count": 4,
+      "solve_time_sec": 0.31832280000003266,
+      "cache_stats": {
+        "cache_calls": 3040,
+        "cache_hits": 2445,
+        "cache_misses": 595,
+        "unique_evaluations": 595,
+        "cache_hit_rate": 0.8042763157894737,
+        "estimated_saved_evaluations": 2445,
+        "estimated_saved_ratio": 0.8042763157894737
+      },
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic social_event 0059",
+      "method": "简单取平均",
+      "avg_satisfaction": 0.6970453476549783,
+      "min_satisfaction": 0.06755805403972379,
+      "user_count": 6,
+      "solve_time_sec": 0.0004105999998955667,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic social_event 0059",
+      "method": "优先级法",
+      "avg_satisfaction": 0.5902261837965195,
+      "min_satisfaction": 0.06096554462888147,
+      "user_count": 6,
+      "solve_time_sec": 0.00033970000004046597,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic social_event 0059",
+      "method": "NSGA-II v3",
+      "avg_satisfaction": 0.7004511218531572,
+      "min_satisfaction": 0.050146888762452366,
+      "user_count": 6,
+      "solve_time_sec": 0.11362720000010995,
+      "cache_stats": {
+        "cache_calls": 940,
+        "cache_hits": 749,
+        "cache_misses": 191,
+        "unique_evaluations": 191,
+        "cache_hit_rate": 0.7968085106382978,
+        "estimated_saved_evaluations": 749,
+        "estimated_saved_ratio": 0.7968085106382978
+      },
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic social_event 0062",
+      "method": "简单取平均",
+      "avg_satisfaction": 0.931921769531614,
+      "min_satisfaction": 0.7819479970572566,
+      "user_count": 6,
+      "solve_time_sec": 0.0006994000000304368,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic social_event 0062",
+      "method": "优先级法",
+      "avg_satisfaction": 0.9323144334492666,
+      "min_satisfaction": 0.8326265055796146,
+      "user_count": 6,
+      "solve_time_sec": 0.0006152000000838598,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic social_event 0062",
+      "method": "NSGA-II v3",
+      "avg_satisfaction": 0.9463485157115218,
+      "min_satisfaction": 0.9115747851174254,
+      "user_count": 6,
+      "solve_time_sec": 0.43443619999993643,
+      "cache_stats": {
+        "cache_calls": 3640,
+        "cache_hits": 2932,
+        "cache_misses": 708,
+        "unique_evaluations": 708,
+        "cache_hit_rate": 0.8054945054945055,
+        "estimated_saved_evaluations": 2932,
+        "estimated_saved_ratio": 0.8054945054945055
+      },
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic social_event 0075",
+      "method": "简单取平均",
+      "avg_satisfaction": 0.8989468298138777,
+      "min_satisfaction": 0.6944913282108396,
+      "user_count": 6,
+      "solve_time_sec": 0.00044439999987844203,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic social_event 0075",
+      "method": "优先级法",
+      "avg_satisfaction": 0.6368695736126253,
+      "min_satisfaction": 0.0635918249345526,
+      "user_count": 6,
+      "solve_time_sec": 0.0003779000001031818,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic social_event 0075",
+      "method": "NSGA-II v3",
+      "avg_satisfaction": 0.9165433596164818,
+      "min_satisfaction": 0.8380094707668114,
+      "user_count": 6,
+      "solve_time_sec": 0.31821049999985007,
+      "cache_stats": {
+        "cache_calls": 2640,
+        "cache_hits": 2112,
+        "cache_misses": 528,
+        "unique_evaluations": 528,
+        "cache_hit_rate": 0.8,
+        "estimated_saved_evaluations": 2112,
+        "estimated_saved_ratio": 0.8
+      },
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic social_event 0083",
+      "method": "简单取平均",
+      "avg_satisfaction": 0.7992608073007518,
+      "min_satisfaction": 0.3527126655593795,
+      "user_count": 4,
+      "solve_time_sec": 0.0003113000000212196,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic social_event 0083",
+      "method": "优先级法",
+      "avg_satisfaction": 0.6893959443219732,
+      "min_satisfaction": 0.12626074167209408,
+      "user_count": 4,
+      "solve_time_sec": 0.0005522999999811873,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic social_event 0083",
+      "method": "NSGA-II v3",
+      "avg_satisfaction": 0.8977606453997498,
+      "min_satisfaction": 0.8483075262980171,
+      "user_count": 4,
+      "solve_time_sec": 0.2755068999999821,
+      "cache_stats": {
+        "cache_calls": 2640,
+        "cache_hits": 2118,
+        "cache_misses": 522,
+        "unique_evaluations": 522,
+        "cache_hit_rate": 0.8022727272727272,
+        "estimated_saved_evaluations": 2118,
+        "estimated_saved_ratio": 0.8022727272727272
+      },
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic weather_energy 0012",
+      "method": "简单取平均",
+      "avg_satisfaction": 0.9746736703330996,
+      "min_satisfaction": 0.9646541135956292,
+      "user_count": 2,
+      "solve_time_sec": 0.00023249999981089786,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic weather_energy 0012",
+      "method": "优先级法",
+      "avg_satisfaction": 0.8902338726525205,
+      "min_satisfaction": 0.7856741380777685,
+      "user_count": 2,
+      "solve_time_sec": 0.00024240000016106933,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic weather_energy 0012",
+      "method": "NSGA-II v3",
+      "avg_satisfaction": 0.9779042158313695,
+      "min_satisfaction": 0.9737098053995838,
+      "user_count": 2,
+      "solve_time_sec": 0.20115000000009786,
+      "cache_stats": {
+        "cache_calls": 2188,
+        "cache_hits": 1766,
+        "cache_misses": 422,
+        "unique_evaluations": 422,
+        "cache_hit_rate": 0.8071297989031079,
+        "estimated_saved_evaluations": 1766,
+        "estimated_saved_ratio": 0.8071297989031079
+      },
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic weather_energy 0036",
+      "method": "简单取平均",
+      "avg_satisfaction": 0.884647925502749,
+      "min_satisfaction": 0.7115384960043286,
+      "user_count": 4,
+      "solve_time_sec": 0.0003034999999727006,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic weather_energy 0036",
+      "method": "优先级法",
+      "avg_satisfaction": 0.7065366422105691,
+      "min_satisfaction": 0.06071048577741995,
+      "user_count": 4,
+      "solve_time_sec": 0.0002690999999686028,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic weather_energy 0036",
+      "method": "NSGA-II v3",
+      "avg_satisfaction": 0.911973969356574,
+      "min_satisfaction": 0.8748576924150699,
+      "user_count": 4,
+      "solve_time_sec": 0.16514600000004975,
+      "cache_stats": {
+        "cache_calls": 1540,
+        "cache_hits": 1234,
+        "cache_misses": 306,
+        "unique_evaluations": 306,
+        "cache_hit_rate": 0.8012987012987013,
+        "estimated_saved_evaluations": 1234,
+        "estimated_saved_ratio": 0.8012987012987013
+      },
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic weather_energy 0044",
+      "method": "简单取平均",
+      "avg_satisfaction": 0.9292628178289595,
+      "min_satisfaction": 0.9291457838813229,
+      "user_count": 2,
+      "solve_time_sec": 0.0003761999998914689,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic weather_energy 0044",
+      "method": "优先级法",
+      "avg_satisfaction": 0.5885002484153042,
+      "min_satisfaction": 0.18282244165937778,
+      "user_count": 2,
+      "solve_time_sec": 0.0002833000000919128,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic weather_energy 0044",
+      "method": "NSGA-II v3",
+      "avg_satisfaction": 0.929262850837075,
+      "min_satisfaction": 0.9292067733882157,
+      "user_count": 2,
+      "solve_time_sec": 0.08616369999981544,
+      "cache_stats": {
+        "cache_calls": 846,
+        "cache_hits": 677,
+        "cache_misses": 169,
+        "unique_evaluations": 169,
+        "cache_hit_rate": 0.8002364066193853,
+        "estimated_saved_evaluations": 677,
+        "estimated_saved_ratio": 0.8002364066193853
+      },
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic weather_energy 0051",
+      "method": "简单取平均",
+      "avg_satisfaction": 0.932594458260853,
+      "min_satisfaction": 0.7521656936998633,
+      "user_count": 5,
+      "solve_time_sec": 0.00040520000015931146,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic weather_energy 0051",
+      "method": "优先级法",
+      "avg_satisfaction": 0.8395833195379645,
+      "min_satisfaction": 0.4174375883384844,
+      "user_count": 5,
+      "solve_time_sec": 0.0002996999999140826,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic weather_energy 0051",
+      "method": "NSGA-II v3",
+      "avg_satisfaction": 0.961662830449133,
+      "min_satisfaction": 0.9289238554493877,
+      "user_count": 5,
+      "solve_time_sec": 0.23595570000020416,
+      "cache_stats": {
+        "cache_calls": 1740,
+        "cache_hits": 1393,
+        "cache_misses": 347,
+        "unique_evaluations": 347,
+        "cache_hit_rate": 0.8005747126436782,
+        "estimated_saved_evaluations": 1393,
+        "estimated_saved_ratio": 0.8005747126436782
+      },
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic weather_energy 0060",
+      "method": "简单取平均",
+      "avg_satisfaction": 0.9723065276273387,
+      "min_satisfaction": 0.9420299158701014,
+      "user_count": 4,
+      "solve_time_sec": 0.0004897000001164997,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic weather_energy 0060",
+      "method": "优先级法",
+      "avg_satisfaction": 0.9328257381871041,
+      "min_satisfaction": 0.8414149885250148,
+      "user_count": 4,
+      "solve_time_sec": 0.00034329999994042737,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic weather_energy 0060",
+      "method": "NSGA-II v3",
+      "avg_satisfaction": 0.9754337887830943,
+      "min_satisfaction": 0.9658149024125399,
+      "user_count": 4,
+      "solve_time_sec": 0.3705112000000099,
+      "cache_stats": {
+        "cache_calls": 3238,
+        "cache_hits": 2621,
+        "cache_misses": 617,
+        "unique_evaluations": 617,
+        "cache_hit_rate": 0.8094502779493514,
+        "estimated_saved_evaluations": 2621,
+        "estimated_saved_ratio": 0.8094502779493514
+      },
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic weather_energy 0068",
+      "method": "简单取平均",
+      "avg_satisfaction": 0.7239949042839346,
+      "min_satisfaction": 0.39572243240339106,
+      "user_count": 3,
+      "solve_time_sec": 0.00029030000018792634,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic weather_energy 0068",
+      "method": "优先级法",
+      "avg_satisfaction": 0.3764801120120873,
+      "min_satisfaction": 0.01673847109884533,
+      "user_count": 3,
+      "solve_time_sec": 0.0003440000000409782,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic weather_energy 0068",
+      "method": "NSGA-II v3",
+      "avg_satisfaction": 0.7547467146957182,
+      "min_satisfaction": 0.5352899678463491,
+      "user_count": 3,
+      "solve_time_sec": 0.14524219999998422,
+      "cache_stats": {
+        "cache_calls": 1566,
+        "cache_hits": 1255,
+        "cache_misses": 311,
+        "unique_evaluations": 311,
+        "cache_hit_rate": 0.801404853128991,
+        "estimated_saved_evaluations": 1255,
+        "estimated_saved_ratio": 0.801404853128991
+      },
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic weather_energy 0076",
+      "method": "简单取平均",
+      "avg_satisfaction": 0.9495402658499132,
+      "min_satisfaction": 0.866818901454004,
+      "user_count": 4,
+      "solve_time_sec": 0.00035370000000511936,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic weather_energy 0076",
+      "method": "优先级法",
+      "avg_satisfaction": 0.9391729182563936,
+      "min_satisfaction": 0.8238923164691346,
+      "user_count": 4,
+      "solve_time_sec": 0.0008600999999544001,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic weather_energy 0076",
+      "method": "NSGA-II v3",
+      "avg_satisfaction": 0.9567700583627476,
+      "min_satisfaction": 0.9306086545735628,
+      "user_count": 4,
+      "solve_time_sec": 0.21500619999983428,
+      "cache_stats": {
+        "cache_calls": 2140,
+        "cache_hits": 1714,
+        "cache_misses": 426,
+        "unique_evaluations": 426,
+        "cache_hit_rate": 0.8009345794392523,
+        "estimated_saved_evaluations": 1714,
+        "estimated_saved_ratio": 0.8009345794392523
+      },
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic weather_energy 0084",
+      "method": "简单取平均",
+      "avg_satisfaction": 0.9064412320715691,
+      "min_satisfaction": 0.8481936942555152,
+      "user_count": 2,
+      "solve_time_sec": 0.00046750000001338776,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic weather_energy 0084",
+      "method": "优先级法",
+      "avg_satisfaction": 0.7425720943056333,
+      "min_satisfaction": 0.4922493300833195,
+      "user_count": 2,
+      "solve_time_sec": 0.0002391000000443455,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic weather_energy 0084",
+      "method": "NSGA-II v3",
+      "avg_satisfaction": 0.9330888069490986,
+      "min_satisfaction": 0.9330106891742388,
+      "user_count": 2,
+      "solve_time_sec": 0.27880210000012084,
+      "cache_stats": {
+        "cache_calls": 3270,
+        "cache_hits": 2647,
+        "cache_misses": 623,
+        "unique_evaluations": 623,
+        "cache_hit_rate": 0.809480122324159,
+        "estimated_saved_evaluations": 2647,
+        "estimated_saved_ratio": 0.809480122324159
+      },
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic weather_energy 0090",
+      "method": "简单取平均",
+      "avg_satisfaction": 0.6302201181667958,
+      "min_satisfaction": 0.407259313575411,
+      "user_count": 3,
+      "solve_time_sec": 0.0003185000000485161,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic weather_energy 0090",
+      "method": "优先级法",
+      "avg_satisfaction": 0.5654267450368916,
+      "min_satisfaction": 0.018374567961305287,
+      "user_count": 3,
+      "solve_time_sec": 0.00022230000013223616,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic weather_energy 0090",
+      "method": "NSGA-II v3",
+      "avg_satisfaction": 0.8445098482700284,
+      "min_satisfaction": 0.8025563798644997,
+      "user_count": 3,
+      "solve_time_sec": 0.2619744000000992,
+      "cache_stats": {
+        "cache_calls": 2736,
+        "cache_hits": 2206,
+        "cache_misses": 530,
+        "unique_evaluations": 530,
+        "cache_hit_rate": 0.8062865497076024,
+        "estimated_saved_evaluations": 2206,
+        "estimated_saved_ratio": 0.8062865497076024
+      },
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic weather_energy 0092",
+      "method": "简单取平均",
+      "avg_satisfaction": 0.5285837685077316,
+      "min_satisfaction": 0.14930245754076096,
+      "user_count": 4,
+      "solve_time_sec": 0.0004240000000663713,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic weather_energy 0092",
+      "method": "优先级法",
+      "avg_satisfaction": 0.5180940515357885,
+      "min_satisfaction": 0.004183824396396817,
+      "user_count": 4,
+      "solve_time_sec": 0.0005287999999836757,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic weather_energy 0092",
+      "method": "NSGA-II v3",
+      "avg_satisfaction": 0.681705119381179,
+      "min_satisfaction": 0.011980764891166716,
+      "user_count": 4,
+      "solve_time_sec": 0.17358549999994466,
+      "cache_stats": {
+        "cache_calls": 1740,
+        "cache_hits": 1390,
+        "cache_misses": 350,
+        "unique_evaluations": 350,
+        "cache_hit_rate": 0.7988505747126436,
+        "estimated_saved_evaluations": 1390,
+        "estimated_saved_ratio": 0.7988505747126436
+      },
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic work_study 0002",
+      "method": "简单取平均",
+      "avg_satisfaction": 0.9043998135422912,
+      "min_satisfaction": 0.8424627135214519,
+      "user_count": 3,
+      "solve_time_sec": 0.00028500000007625204,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic work_study 0002",
+      "method": "优先级法",
+      "avg_satisfaction": 0.38479370126210033,
+      "min_satisfaction": 0.06965585557161133,
+      "user_count": 3,
+      "solve_time_sec": 0.000394000000142114,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic work_study 0002",
+      "method": "NSGA-II v3",
+      "avg_satisfaction": 0.9050282553338183,
+      "min_satisfaction": 0.8582674732565452,
+      "user_count": 3,
+      "solve_time_sec": 0.12294429999997192,
+      "cache_stats": {
+        "cache_calls": 1295,
+        "cache_hits": 1036,
+        "cache_misses": 259,
+        "unique_evaluations": 259,
+        "cache_hit_rate": 0.8,
+        "estimated_saved_evaluations": 1036,
+        "estimated_saved_ratio": 0.8
+      },
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic work_study 0010",
+      "method": "简单取平均",
+      "avg_satisfaction": 0.9304653756565352,
+      "min_satisfaction": 0.8752607093486012,
+      "user_count": 4,
+      "solve_time_sec": 0.00036449999993237725,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic work_study 0010",
+      "method": "优先级法",
+      "avg_satisfaction": 0.41314871148214966,
+      "min_satisfaction": 0.07840195915753283,
+      "user_count": 4,
+      "solve_time_sec": 0.0003054999999676511,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic work_study 0010",
+      "method": "NSGA-II v3",
+      "avg_satisfaction": 0.938695631531148,
+      "min_satisfaction": 0.8971296956121303,
+      "user_count": 4,
+      "solve_time_sec": 0.18428399999993417,
+      "cache_stats": {
+        "cache_calls": 1839,
+        "cache_hits": 1470,
+        "cache_misses": 369,
+        "unique_evaluations": 369,
+        "cache_hit_rate": 0.799347471451876,
+        "estimated_saved_evaluations": 1470,
+        "estimated_saved_ratio": 0.799347471451876
+      },
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic work_study 0020",
+      "method": "简单取平均",
+      "avg_satisfaction": 0.7294128281685622,
+      "min_satisfaction": 0.36506127745074546,
+      "user_count": 4,
+      "solve_time_sec": 0.00034230000005663896,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic work_study 0020",
+      "method": "优先级法",
+      "avg_satisfaction": 0.7028097604263054,
+      "min_satisfaction": 0.08590237487033615,
+      "user_count": 4,
+      "solve_time_sec": 0.00033589999998184794,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic work_study 0020",
+      "method": "NSGA-II v3",
+      "avg_satisfaction": 0.7582791978766219,
+      "min_satisfaction": 0.2477215182271207,
+      "user_count": 4,
+      "solve_time_sec": 0.11436250000019754,
+      "cache_stats": {
+        "cache_calls": 1140,
+        "cache_hits": 909,
+        "cache_misses": 231,
+        "unique_evaluations": 231,
+        "cache_hit_rate": 0.7973684210526316,
+        "estimated_saved_evaluations": 909,
+        "estimated_saved_ratio": 0.7973684210526316
+      },
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic work_study 0026",
+      "method": "简单取平均",
+      "avg_satisfaction": 0.9887785336709403,
+      "min_satisfaction": 0.982416062391021,
+      "user_count": 3,
+      "solve_time_sec": 0.00027449999993223173,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic work_study 0026",
+      "method": "优先级法",
+      "avg_satisfaction": 0.9450060448939754,
+      "min_satisfaction": 0.8685468988607002,
+      "user_count": 3,
+      "solve_time_sec": 0.0003076999998938845,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic work_study 0026",
+      "method": "NSGA-II v3",
+      "avg_satisfaction": 0.9891029821272418,
+      "min_satisfaction": 0.9848936860223433,
+      "user_count": 3,
+      "solve_time_sec": 0.10536019999995005,
+      "cache_stats": {
+        "cache_calls": 1116,
+        "cache_hits": 891,
+        "cache_misses": 225,
+        "unique_evaluations": 225,
+        "cache_hit_rate": 0.7983870967741935,
+        "estimated_saved_evaluations": 891,
+        "estimated_saved_ratio": 0.7983870967741935
+      },
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic work_study 0042",
+      "method": "简单取平均",
+      "avg_satisfaction": 0.872440795740416,
+      "min_satisfaction": 0.6623328864808575,
+      "user_count": 4,
+      "solve_time_sec": 0.0004555999998956395,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic work_study 0042",
+      "method": "优先级法",
+      "avg_satisfaction": 0.5154700633472936,
+      "min_satisfaction": 0.1024764699163038,
+      "user_count": 4,
+      "solve_time_sec": 0.0004571999998006504,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic work_study 0042",
+      "method": "NSGA-II v3",
+      "avg_satisfaction": 0.9020668355957036,
+      "min_satisfaction": 0.8425661746309764,
+      "user_count": 4,
+      "solve_time_sec": 0.3379118999998809,
+      "cache_stats": {
+        "cache_calls": 2940,
+        "cache_hits": 2366,
+        "cache_misses": 574,
+        "unique_evaluations": 574,
+        "cache_hit_rate": 0.8047619047619048,
+        "estimated_saved_evaluations": 2366,
+        "estimated_saved_ratio": 0.8047619047619048
+      },
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic work_study 0050",
+      "method": "简单取平均",
+      "avg_satisfaction": 0.625827316290515,
+      "min_satisfaction": 0.14222707476043137,
+      "user_count": 4,
+      "solve_time_sec": 0.00044360000015331025,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic work_study 0050",
+      "method": "优先级法",
+      "avg_satisfaction": 0.5838868295538125,
+      "min_satisfaction": 0.146649893637071,
+      "user_count": 4,
+      "solve_time_sec": 0.0002844000000550295,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic work_study 0050",
+      "method": "NSGA-II v3",
+      "avg_satisfaction": 0.7634816193761137,
+      "min_satisfaction": 0.13523583800892916,
+      "user_count": 4,
+      "solve_time_sec": 0.3724416000000019,
+      "cache_stats": {
+        "cache_calls": 3440,
+        "cache_hits": 2769,
+        "cache_misses": 671,
+        "unique_evaluations": 671,
+        "cache_hit_rate": 0.8049418604651163,
+        "estimated_saved_evaluations": 2769,
+        "estimated_saved_ratio": 0.8049418604651163
+      },
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic work_study 0058",
+      "method": "简单取平均",
+      "avg_satisfaction": 0.9618489607064891,
+      "min_satisfaction": 0.9337584113994287,
+      "user_count": 2,
+      "solve_time_sec": 0.0002610000001368462,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic work_study 0058",
+      "method": "优先级法",
+      "avg_satisfaction": 0.641610011895984,
+      "min_satisfaction": 0.286415544078915,
+      "user_count": 2,
+      "solve_time_sec": 0.00024399999983870657,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic work_study 0058",
+      "method": "NSGA-II v3",
+      "avg_satisfaction": 0.9802960586847114,
+      "min_satisfaction": 0.9771462881037956,
+      "user_count": 2,
+      "solve_time_sec": 0.1621396000000459,
+      "cache_stats": {
+        "cache_calls": 1926,
+        "cache_hits": 1555,
+        "cache_misses": 371,
+        "unique_evaluations": 371,
+        "cache_hit_rate": 0.8073727933541017,
+        "estimated_saved_evaluations": 1555,
+        "estimated_saved_ratio": 0.8073727933541017
+      },
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic work_study 0066",
+      "method": "简单取平均",
+      "avg_satisfaction": 0.7856557933666614,
+      "min_satisfaction": 0.6079852199355235,
+      "user_count": 3,
+      "solve_time_sec": 0.00035840000009557116,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic work_study 0066",
+      "method": "优先级法",
+      "avg_satisfaction": 0.5183466066166947,
+      "min_satisfaction": 0.13181471832593253,
+      "user_count": 3,
+      "solve_time_sec": 0.0002700999998523912,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic work_study 0066",
+      "method": "NSGA-II v3",
+      "avg_satisfaction": 0.7952784806538968,
+      "min_satisfaction": 0.7080300871790296,
+      "user_count": 3,
+      "solve_time_sec": 0.11592259999997623,
+      "cache_stats": {
+        "cache_calls": 1296,
+        "cache_hits": 1042,
+        "cache_misses": 254,
+        "unique_evaluations": 254,
+        "cache_hit_rate": 0.8040123456790124,
+        "estimated_saved_evaluations": 1042,
+        "estimated_saved_ratio": 0.8040123456790124
+      },
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic work_study 0074",
+      "method": "简单取平均",
+      "avg_satisfaction": 0.6442867860481695,
+      "min_satisfaction": 0.04247123936468163,
+      "user_count": 5,
+      "solve_time_sec": 0.00043469999991430086,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic work_study 0074",
+      "method": "优先级法",
+      "avg_satisfaction": 0.5865506239488685,
+      "min_satisfaction": 0.083320049446366,
+      "user_count": 5,
+      "solve_time_sec": 0.0003868000001148175,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic work_study 0074",
+      "method": "NSGA-II v3",
+      "avg_satisfaction": 0.7682657919123175,
+      "min_satisfaction": 0.006258195066108443,
+      "user_count": 5,
+      "solve_time_sec": 0.5239638999998988,
+      "cache_stats": {
+        "cache_calls": 4840,
+        "cache_hits": 3888,
+        "cache_misses": 952,
+        "unique_evaluations": 952,
+        "cache_hit_rate": 0.8033057851239669,
+        "estimated_saved_evaluations": 3888,
+        "estimated_saved_ratio": 0.8033057851239669
+      },
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic work_study 0078",
+      "method": "简单取平均",
+      "avg_satisfaction": 0.6508693150900762,
+      "min_satisfaction": 0.1189870512421864,
+      "user_count": 4,
+      "solve_time_sec": 0.0005428000001757027,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic work_study 0078",
+      "method": "优先级法",
+      "avg_satisfaction": 0.4343461218987911,
+      "min_satisfaction": 0.06439224061291353,
+      "user_count": 4,
+      "solve_time_sec": 0.00045560000012301316,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic work_study 0078",
+      "method": "NSGA-II v3",
+      "avg_satisfaction": 0.7349642958585691,
+      "min_satisfaction": 0.0614401997718658,
+      "user_count": 4,
+      "solve_time_sec": 0.3074327000001631,
+      "cache_stats": {
+        "cache_calls": 3238,
+        "cache_hits": 2609,
+        "cache_misses": 629,
+        "unique_evaluations": 629,
+        "cache_hit_rate": 0.8057442865966646,
+        "estimated_saved_evaluations": 2609,
+        "estimated_saved_ratio": 0.8057442865966646
+      },
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic work_study 0082",
+      "method": "简单取平均",
+      "avg_satisfaction": 0.8231514193909056,
+      "min_satisfaction": 0.6423903892033245,
+      "user_count": 5,
+      "solve_time_sec": 0.0004986999999800901,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic work_study 0082",
+      "method": "优先级法",
+      "avg_satisfaction": 0.34920489467798016,
+      "min_satisfaction": 0.02887994556838216,
+      "user_count": 5,
+      "solve_time_sec": 0.0004661000000396598,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic work_study 0082",
+      "method": "NSGA-II v3",
+      "avg_satisfaction": 0.8278816795973395,
+      "min_satisfaction": 0.6030630561423826,
+      "user_count": 5,
+      "solve_time_sec": 0.13134760000002643,
+      "cache_stats": {
+        "cache_calls": 1240,
+        "cache_hits": 992,
+        "cache_misses": 248,
+        "unique_evaluations": 248,
+        "cache_hit_rate": 0.8,
+        "estimated_saved_evaluations": 992,
+        "estimated_saved_ratio": 0.8
+      },
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic work_study 0098",
+      "method": "简单取平均",
+      "avg_satisfaction": 0.9083197044748955,
+      "min_satisfaction": 0.8179142276257548,
+      "user_count": 5,
+      "solve_time_sec": 0.0005711999999675754,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic work_study 0098",
+      "method": "优先级法",
+      "avg_satisfaction": 0.5147408021916172,
+      "min_satisfaction": 0.09993469384460933,
+      "user_count": 5,
+      "solve_time_sec": 0.0005426000000170461,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "Synthetic work_study 0098",
+      "method": "NSGA-II v3",
+      "avg_satisfaction": 0.9210343498584921,
+      "min_satisfaction": 0.8589673652159191,
+      "user_count": 5,
+      "solve_time_sec": 0.45862990000000536,
+      "cache_stats": {
+        "cache_calls": 4340,
+        "cache_hits": 3497,
+        "cache_misses": 843,
+        "unique_evaluations": 843,
+        "cache_hit_rate": 0.8057603686635945,
+        "estimated_saved_evaluations": 3497,
+        "estimated_saved_ratio": 0.8057603686635945
+      },
+      "split": "all"
+    }
+  ],
+  "cache_overview_by_method": {
+    "NSGA-II v3": {
+      "runs": 100,
+      "cache_calls": 241743,
+      "cache_hits": 194479,
+      "cache_misses": 47264,
+      "estimated_saved_evaluations": 194479,
+      "solve_time_sec_total": 25.41916289999881,
+      "cache_hit_rate": 0.8044865828586557,
+      "estimated_saved_ratio": 0.8044865828586557,
+      "avg_solve_time_sec": 0.2541916289999881
+    }
+  },
+  "split_metrics": {
+    "all": {
+      "简单取平均": {
+        "runs": 100,
+        "avg_satisfaction_sum": 81.758737835362,
+        "min_satisfaction_sum": 55.70511358301244,
+        "solve_time_sec_sum": 0.0411231999996744,
+        "avg_satisfaction_mean": 0.8175873783536199,
+        "min_satisfaction_mean": 0.5570511358301244,
+        "solve_time_sec_mean": 0.00041123199999674396
+      },
+      "优先级法": {
+        "runs": 100,
+        "avg_satisfaction_sum": 64.95729995960922,
+        "min_satisfaction_sum": 25.14972740871189,
+        "solve_time_sec_sum": 0.03621689999999944,
+        "avg_satisfaction_mean": 0.6495729995960922,
+        "min_satisfaction_mean": 0.2514972740871189,
+        "solve_time_sec_mean": 0.00036216899999999444
+      },
+      "NSGA-II v3": {
+        "runs": 100,
+        "avg_satisfaction_sum": 85.3548478623128,
+        "min_satisfaction_sum": 66.42384760804778,
+        "solve_time_sec_sum": 25.41916289999881,
+        "avg_satisfaction_mean": 0.853548478623128,
+        "min_satisfaction_mean": 0.6642384760804778,
+        "solve_time_sec_mean": 0.2541916289999881
+      }
+    }
+  }
+}

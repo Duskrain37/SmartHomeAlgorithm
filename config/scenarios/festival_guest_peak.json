@@ -1,0 +1,70 @@
+{
+  "scenario_id": "S18",
+  "scenario_name": "节庆来客高峰场景",
+  "description": "节庆时段访客密集，客厅、餐区、儿童区同时使用，用户规模和冲突强度都较高。",
+  "devices": [
+    {"name": "temperature", "range_min": 18, "range_max": 31, "unit": "°C", "priority": 1.0},
+    {"name": "light", "range_min": 0, "range_max": 100, "unit": "%", "priority": 0.9},
+    {"name": "volume", "range_min": 0, "range_max": 100, "unit": "%", "priority": 0.9},
+    {"name": "humidity", "range_min": 30, "range_max": 70, "unit": "%", "priority": 0.6}
+  ],
+  "users": [
+    {
+      "id": "host_father",
+      "role": "adult",
+      "preferences": {"temperature": 24, "light": 80, "volume": 55, "humidity": 46},
+      "sensitivity": 1.8,
+      "weight": 1.2
+    },
+    {
+      "id": "host_mother",
+      "role": "adult",
+      "preferences": {"temperature": 25, "light": 78, "volume": 48, "humidity": 48},
+      "sensitivity": 1.9,
+      "weight": 1.2
+    },
+    {
+      "id": "elder_guest",
+      "role": "elder",
+      "preferences": {"temperature": 27, "light": 62, "volume": 22, "humidity": 52},
+      "sensitivity": 2.8,
+      "weight": 1.3
+    },
+    {
+      "id": "teen_guest_1",
+      "role": "teen",
+      "preferences": {"temperature": 22, "light": 86, "volume": 72, "humidity": 44},
+      "sensitivity": 2.4,
+      "weight": 1.0
+    },
+    {
+      "id": "teen_guest_2",
+      "role": "teen",
+      "preferences": {"temperature": 23, "light": 84, "volume": 70, "humidity": 45},
+      "sensitivity": 2.2,
+      "weight": 1.0
+    },
+    {
+      "id": "child_guest_1",
+      "role": "child",
+      "preferences": {"temperature": 24, "light": 88, "volume": 62, "humidity": 50},
+      "sensitivity": 2.7,
+      "weight": 0.9
+    },
+    {
+      "id": "child_guest_2",
+      "role": "child",
+      "preferences": {"temperature": 25, "light": 90, "volume": 58, "humidity": 51},
+      "sensitivity": 2.8,
+      "weight": 0.9
+    },
+    {
+      "id": "kitchen_staff",
+      "role": "adult",
+      "preferences": {"temperature": 23, "light": 70, "volume": 30, "humidity": 47},
+      "sensitivity": 1.6,
+      "weight": 0.8,
+      "active": false
+    }
+  ]
+}

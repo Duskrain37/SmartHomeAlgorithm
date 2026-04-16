@@ -1,0 +1,96 @@
+{
+  "scenario_id": "GS0857",
+  "scenario_name": "Synthetic family_daily 0857",
+  "description": "Auto-generated scenario #857 based on template family_daily.",
+  "template_id": "family_daily",
+  "metadata": {
+    "template_id": "family_daily",
+    "source": "synthetic_generator_v1",
+    "generation_seed": 5810081
+  },
+  "devices": [
+    {
+      "name": "temperature",
+      "range_min": 18,
+      "range_max": 30,
+      "unit": "°C",
+      "priority": 1.0
+    },
+    {
+      "name": "light",
+      "range_min": 0,
+      "range_max": 100,
+      "unit": "%",
+      "priority": 0.9
+    },
+    {
+      "name": "volume",
+      "range_min": 0,
+      "range_max": 100,
+      "unit": "%",
+      "priority": 0.8
+    }
+  ],
+  "users": [
+    {
+      "id": "u_0857_1",
+      "role": "adult",
+      "preferences": {
+        "temperature": 21.80114159108421,
+        "light": 52.7077769140569,
+        "volume": 26.04692222624784
+      },
+      "sensitivity": 2.157938535692434,
+      "weight": 1.201337081670953,
+      "active": true
+    },
+    {
+      "id": "u_0857_2",
+      "role": "adult",
+      "preferences": {
+        "temperature": 29.78537976758122,
+        "light": 61.79343570668323,
+        "volume": 33.75416456478291
+      },
+      "sensitivity": 3.5,
+      "weight": 0.7407865705245347,
+      "active": true
+    },
+    {
+      "id": "u_0857_3",
+      "role": "teen",
+      "preferences": {
+        "temperature": 23.447274668936124,
+        "light": 75.18145240874821,
+        "volume": 4.827725270985887
+      },
+      "sensitivity": 1.5919670373582346,
+      "weight": 0.6695714560222249,
+      "active": true
+    },
+    {
+      "id": "u_0857_4",
+      "role": "child",
+      "preferences": {
+        "temperature": 29.381005066172495,
+        "light": 66.74545800322522,
+        "volume": 26.7675313397736
+      },
+      "sensitivity": 1.0110784378052193,
+      "weight": 1.16378988267889,
+      "active": true
+    },
+    {
+      "id": "u_0857_5",
+      "role": "adult",
+      "preferences": {
+        "temperature": 19.526598668165374,
+        "light": 65.11023449421788,
+        "volume": 41.61410800878156
+      },
+      "sensitivity": 2.406026931314768,
+      "weight": 0.6381346005941428,
+      "active": true
+    }
+  ]
+}

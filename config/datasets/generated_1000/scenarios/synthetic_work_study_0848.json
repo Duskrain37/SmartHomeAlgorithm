@@ -1,0 +1,108 @@
+{
+  "scenario_id": "GS0848",
+  "scenario_name": "Synthetic work_study 0848",
+  "description": "Auto-generated scenario #848 based on template work_study.",
+  "template_id": "work_study",
+  "metadata": {
+    "template_id": "work_study",
+    "source": "synthetic_generator_v1",
+    "generation_seed": 7138446
+  },
+  "devices": [
+    {
+      "name": "temperature",
+      "range_min": 18,
+      "range_max": 30,
+      "unit": "°C",
+      "priority": 1.0
+    },
+    {
+      "name": "light",
+      "range_min": 0,
+      "range_max": 100,
+      "unit": "%",
+      "priority": 0.9
+    },
+    {
+      "name": "volume",
+      "range_min": 0,
+      "range_max": 100,
+      "unit": "%",
+      "priority": 0.8
+    },
+    {
+      "name": "humidity",
+      "range_min": 30,
+      "range_max": 75,
+      "unit": "%",
+      "priority": 0.85
+    }
+  ],
+  "users": [
+    {
+      "id": "u_0848_1",
+      "role": "adult",
+      "preferences": {
+        "temperature": 21.769916178887957,
+        "light": 70.21391016038616,
+        "volume": 12.279504506584031,
+        "humidity": 56.6071557753047
+      },
+      "sensitivity": 0.8050166457064045,
+      "weight": 1.5623757798275852,
+      "active": true
+    },
+    {
+      "id": "u_0848_2",
+      "role": "adult",
+      "preferences": {
+        "temperature": 28.19767660684067,
+        "light": 80.93414490236486,
+        "volume": 16.476584665819612,
+        "humidity": 44.327128501751055
+      },
+      "sensitivity": 1.7322023797431303,
+      "weight": 1.0437750480236694,
+      "active": true
+    },
+    {
+      "id": "u_0848_3",
+      "role": "teen",
+      "preferences": {
+        "temperature": 24.918472054774558,
+        "light": 93.25741399621359,
+        "volume": 4.1788260765442615,
+        "humidity": 54.32588183142575
+      },
+      "sensitivity": 1.3830576126329508,
+      "weight": 0.9845128383360667,
+      "active": true
+    },
+    {
+      "id": "u_0848_4",
+      "role": "child",
+      "preferences": {
+        "temperature": 26.343560905790934,
+        "light": 72.1298354469301,
+        "volume": 15.953374987415256,
+        "humidity": 54.8148813317715
+      },
+      "sensitivity": 2.1281647853994947,
+      "weight": 1.2707709116274546,
+      "active": true
+    },
+    {
+      "id": "u_0848_5",
+      "role": "elder",
+      "preferences": {
+        "temperature": 27.84281567463237,
+        "light": 78.98256617272216,
+        "volume": 8.632179416761947,
+        "humidity": 53.48529113389695
+      },
+      "sensitivity": 2.829280872590388,
+      "weight": 1.0190386003426186,
+      "active": true
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+    "scenario_id": "S08",
+    "scenario_name": "深夜场景",
+    "description": "夜间休息环境，部分用户活跃",
+    "devices": [
+      {"name": "temperature", "range_min": 18, "range_max": 30, "unit": "°C", "priority": 1.0},
+      {"name": "light", "range_min": 0, "range_max": 100, "unit": "%", "priority": 0.5},
+      {"name": "volume", "range_min": 0, "range_max": 100, "unit": "%", "priority": 0.4}
+    ],
+    "users": [
+      {
+        "id": "sleeping_child",
+        "role": "child",
+        "preferences": {
+          "temperature": 24,
+          "light": 10,
+          "volume": 5
+        },
+        "sensitivity": 2.0,
+        "weight": 1.3,
+        "active": false
+      },
+      {
+        "id": "working_adult",
+        "role": "adult",
+        "preferences": {
+          "temperature": 22,
+          "light": 30,
+          "volume": 15
+        },
+        "sensitivity": 1.5,
+        "weight": 1.0,
+        "active": true
+      }
+    ]
+  }

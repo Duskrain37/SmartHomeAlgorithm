@@ -1,0 +1,33 @@
+{
+  "scenario_id": "S13",
+  "scenario_name": "周末大扫除场景",
+  "description": "家务劳动期间，亮度和音量可偏高，温度适中。",
+  "devices": [
+    {"name": "temperature", "range_min": 18, "range_max": 30, "unit": "°C", "priority": 0.7},
+    {"name": "light", "range_min": 0, "range_max": 100, "unit": "%", "priority": 1.0},
+    {"name": "volume", "range_min": 0, "range_max": 100, "unit": "%", "priority": 0.8}
+  ],
+  "users": [
+    {
+      "id": "mom",
+      "role": "adult",
+      "preferences": {"temperature": 23, "light": 90, "volume": 55},
+      "sensitivity": 1.6,
+      "weight": 1.1
+    },
+    {
+      "id": "dad",
+      "role": "adult",
+      "preferences": {"temperature": 22, "light": 85, "volume": 60},
+      "sensitivity": 1.7,
+      "weight": 1.0
+    },
+    {
+      "id": "kid",
+      "role": "child",
+      "preferences": {"temperature": 24, "light": 80, "volume": 65},
+      "sensitivity": 2.4,
+      "weight": 0.8
+    }
+  ]
+}

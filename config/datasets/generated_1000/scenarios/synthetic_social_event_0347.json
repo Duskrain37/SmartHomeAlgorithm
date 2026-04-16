@@ -1,0 +1,108 @@
+{
+  "scenario_id": "GS0347",
+  "scenario_name": "Synthetic social_event 0347",
+  "description": "Auto-generated scenario #347 based on template social_event.",
+  "template_id": "social_event",
+  "metadata": {
+    "template_id": "social_event",
+    "source": "synthetic_generator_v1",
+    "generation_seed": 6928607
+  },
+  "devices": [
+    {
+      "name": "temperature",
+      "range_min": 18,
+      "range_max": 30,
+      "unit": "°C",
+      "priority": 1.0
+    },
+    {
+      "name": "light",
+      "range_min": 0,
+      "range_max": 100,
+      "unit": "%",
+      "priority": 0.9
+    },
+    {
+      "name": "volume",
+      "range_min": 0,
+      "range_max": 100,
+      "unit": "%",
+      "priority": 0.8
+    },
+    {
+      "name": "humidity",
+      "range_min": 30,
+      "range_max": 75,
+      "unit": "%",
+      "priority": 0.85
+    }
+  ],
+  "users": [
+    {
+      "id": "u_0347_1",
+      "role": "adult",
+      "preferences": {
+        "temperature": 22.83450498937305,
+        "light": 67.9870573893032,
+        "volume": 36.28993675955,
+        "humidity": 64.71637046481293
+      },
+      "sensitivity": 2.35334836660743,
+      "weight": 1.0464356888373618,
+      "active": true
+    },
+    {
+      "id": "u_0347_2",
+      "role": "adult",
+      "preferences": {
+        "temperature": 24.98792368337768,
+        "light": 87.7151240050415,
+        "volume": 72.65192874357284,
+        "humidity": 44.200877427363096
+      },
+      "sensitivity": 2.158556089304866,
+      "weight": 0.9958484912870997,
+      "active": true
+    },
+    {
+      "id": "u_0347_3",
+      "role": "adult",
+      "preferences": {
+        "temperature": 23.79684039606261,
+        "light": 75.01378614886356,
+        "volume": 66.63589641361538,
+        "humidity": 56.526738505826145
+      },
+      "sensitivity": 2.365313543047393,
+      "weight": 0.9459749832705627,
+      "active": true
+    },
+    {
+      "id": "u_0347_4",
+      "role": "elder",
+      "preferences": {
+        "temperature": 24.14697554761906,
+        "light": 78.03036338899386,
+        "volume": 59.31475990612016,
+        "humidity": 59.275183250653825
+      },
+      "sensitivity": 2.0035036519300715,
+      "weight": 0.7877944424864938,
+      "active": true
+    },
+    {
+      "id": "u_0347_5",
+      "role": "child",
+      "preferences": {
+        "temperature": 19.528213069306474,
+        "light": 79.8603408951252,
+        "volume": 56.97701099648158,
+        "humidity": 41.93946381824423
+      },
+      "sensitivity": 1.6821695433641097,
+      "weight": 0.6202460489309707,
+      "active": true
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "scenario_id": "S02",
+  "scenario_name": "老人照护场景",
+  "description": "重点照顾老人舒适性，同时维持其他家庭成员基本舒适。",
+  "devices": [
+    {"name": "temperature", "range_min": 18, "range_max": 30, "unit": "°C", "priority": 1.0},
+    {"name": "light", "range_min": 0, "range_max": 100, "unit": "%", "priority": 0.8},
+    {"name": "volume", "range_min": 0, "range_max": 100, "unit": "%", "priority": 0.5},
+    {"name": "humidity", "range_min": 30, "range_max": 70, "unit": "%", "priority": 0.9}
+  ],
+  "users": [
+    {
+      "id": "grandpa",
+      "role": "elder",
+      "preferences": {"temperature": 27, "light": 55, "volume": 20, "humidity": 52},
+      "sensitivity": 2.9,
+      "weight": 1.4
+    },
+    {
+      "id": "caregiver",
+      "role": "adult",
+      "preferences": {"temperature": 24, "light": 65, "volume": 25, "humidity": 48},
+      "sensitivity": 1.7,
+      "weight": 1.1
+    },
+    {
+      "id": "son",
+      "role": "adult",
+      "preferences": {"temperature": 23, "light": 70, "volume": 30, "humidity": 45},
+      "sensitivity": 1.8,
+      "weight": 0.9
+    }
+  ]
+}

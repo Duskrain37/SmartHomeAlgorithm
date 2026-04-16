@@ -1,0 +1,108 @@
+{
+  "scenario_id": "GS0051",
+  "scenario_name": "Synthetic weather_energy 0051",
+  "description": "Auto-generated scenario #51 based on template weather_energy.",
+  "template_id": "weather_energy",
+  "metadata": {
+    "template_id": "weather_energy",
+    "source": "synthetic_generator_v1",
+    "generation_seed": 8973011
+  },
+  "devices": [
+    {
+      "name": "temperature",
+      "range_min": 18,
+      "range_max": 30,
+      "unit": "°C",
+      "priority": 1.0
+    },
+    {
+      "name": "light",
+      "range_min": 0,
+      "range_max": 100,
+      "unit": "%",
+      "priority": 0.9
+    },
+    {
+      "name": "humidity",
+      "range_min": 30,
+      "range_max": 75,
+      "unit": "%",
+      "priority": 0.85
+    },
+    {
+      "name": "air_quality",
+      "range_min": 0,
+      "range_max": 100,
+      "unit": "%",
+      "priority": 0.7
+    }
+  ],
+  "users": [
+    {
+      "id": "u_0051_1",
+      "role": "adult",
+      "preferences": {
+        "temperature": 28.83121239691776,
+        "light": 48.34716264702438,
+        "humidity": 53.87727805799239,
+        "air_quality": 47.23761727504244
+      },
+      "sensitivity": 1.4203363270879446,
+      "weight": 1.1276086229631184,
+      "active": true
+    },
+    {
+      "id": "u_0051_2",
+      "role": "adult",
+      "preferences": {
+        "temperature": 25.49734253527439,
+        "light": 55.329995024656355,
+        "humidity": 42.36238593657854,
+        "air_quality": 67.23529055757172
+      },
+      "sensitivity": 2.5912613803102134,
+      "weight": 0.9862394696281447,
+      "active": true
+    },
+    {
+      "id": "u_0051_3",
+      "role": "elder",
+      "preferences": {
+        "temperature": 27.174377315439727,
+        "light": 70.3356574759974,
+        "humidity": 43.73036716462562,
+        "air_quality": 71.65118432727776
+      },
+      "sensitivity": 1.3593733479468417,
+      "weight": 1.1535483925718009,
+      "active": true
+    },
+    {
+      "id": "u_0051_4",
+      "role": "pet",
+      "preferences": {
+        "temperature": 26.71133634655222,
+        "light": 52.169497202749085,
+        "humidity": 46.243151302710906,
+        "air_quality": 72.24277050717494
+      },
+      "sensitivity": 1.5775043897871044,
+      "weight": 0.8316032500355176,
+      "active": true
+    },
+    {
+      "id": "u_0051_5",
+      "role": "child",
+      "preferences": {
+        "temperature": 23.467836888949716,
+        "light": 61.13547685231647,
+        "humidity": 44.03361954620614,
+        "air_quality": 64.17046087175243
+      },
+      "sensitivity": 2.6665596058084917,
+      "weight": 1.1696162071623248,
+      "active": true
+    }
+  ]
+}

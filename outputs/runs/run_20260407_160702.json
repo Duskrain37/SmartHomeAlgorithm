@@ -1,0 +1,96 @@
+{
+  "timestamp": "2026-04-07T16:07:02",
+  "seed": 2026,
+  "split": "val",
+  "scenario_names": [
+    "allergy_sensitive_rain_night",
+    "hybrid_work_study_day",
+    "multigenerational_dinner"
+  ],
+  "scenario_split_map": {
+    "allergy_sensitive_rain_night": "val",
+    "hybrid_work_study_day": "val",
+    "multigenerational_dinner": "val"
+  },
+  "solver_names": [
+    "简单取平均"
+  ],
+  "solver_settings": {
+    "simple_average": {
+      "enabled": true
+    },
+    "priority": {
+      "enabled": true
+    },
+    "nsga2": {
+      "enabled": true,
+      "pop_size": 20,
+      "max_gen": 50
+    },
+    "nsga2_restarted": {
+      "enabled": true,
+      "pop_size": 20,
+      "max_gen": 50,
+      "restarts": 4,
+      "base_seed": 2026
+    },
+    "nsga2_v2": {
+      "enabled": true,
+      "pop_size": 24,
+      "max_gen": 60,
+      "seed_baselines": true
+    }
+  },
+  "run_settings": {
+    "global_seed": 2026,
+    "record_run": true,
+    "record_dir": "outputs/runs"
+  },
+  "result_count": 3,
+  "result_summary": [
+    {
+      "scenario": "雨夜过敏敏感场景",
+      "method": "简单取平均",
+      "avg_satisfaction": 0.9720889852372748,
+      "min_satisfaction": 0.9598455942816977,
+      "user_count": 4,
+      "solve_time_sec": 0.0021808999990753364,
+      "cache_stats": null,
+      "split": "val"
+    },
+    {
+      "scenario": "混合办公学习日场景",
+      "method": "简单取平均",
+      "avg_satisfaction": 0.80116702193068,
+      "min_satisfaction": 0.05689770260910856,
+      "user_count": 6,
+      "solve_time_sec": 0.0005248000015853904,
+      "cache_stats": null,
+      "split": "val"
+    },
+    {
+      "scenario": "三代同堂晚餐场景",
+      "method": "简单取平均",
+      "avg_satisfaction": 0.8840780874161016,
+      "min_satisfaction": 0.6918067613819585,
+      "user_count": 6,
+      "solve_time_sec": 0.000861699998495169,
+      "cache_stats": null,
+      "split": "val"
+    }
+  ],
+  "cache_overview_by_method": {},
+  "split_metrics": {
+    "val": {
+      "简单取平均": {
+        "runs": 3,
+        "avg_satisfaction_sum": 2.6573340945840567,
+        "min_satisfaction_sum": 1.7085500582727648,
+        "solve_time_sec_sum": 0.003567399999155896,
+        "avg_satisfaction_mean": 0.8857780315280189,
+        "min_satisfaction_mean": 0.5695166860909217,
+        "solve_time_sec_mean": 0.0011891333330519653
+      }
+    }
+  }
+}

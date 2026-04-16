@@ -1,0 +1,33 @@
+{
+  "scenario_id": "S11",
+  "scenario_name": "学习专注场景",
+  "description": "多人学习，低噪、较高照度、舒适温度。",
+  "devices": [
+    {"name": "temperature", "range_min": 18, "range_max": 30, "unit": "°C", "priority": 0.8},
+    {"name": "light", "range_min": 0, "range_max": 100, "unit": "%", "priority": 1.0},
+    {"name": "volume", "range_min": 0, "range_max": 100, "unit": "%", "priority": 0.9}
+  ],
+  "users": [
+    {
+      "id": "student_a",
+      "role": "teen",
+      "preferences": {"temperature": 22, "light": 88, "volume": 10},
+      "sensitivity": 2.5,
+      "weight": 1.1
+    },
+    {
+      "id": "student_b",
+      "role": "teen",
+      "preferences": {"temperature": 23, "light": 82, "volume": 15},
+      "sensitivity": 2.2,
+      "weight": 1.0
+    },
+    {
+      "id": "tutor",
+      "role": "adult",
+      "preferences": {"temperature": 24, "light": 75, "volume": 20},
+      "sensitivity": 1.8,
+      "weight": 1.0
+    }
+  ]
+}

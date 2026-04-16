@@ -1,0 +1,108 @@
+{
+  "scenario_id": "GS0091",
+  "scenario_name": "Synthetic elderly_support 0091",
+  "description": "Auto-generated scenario #91 based on template elderly_support.",
+  "template_id": "elderly_support",
+  "metadata": {
+    "template_id": "elderly_support",
+    "source": "synthetic_generator_v1",
+    "generation_seed": 8351156
+  },
+  "devices": [
+    {
+      "name": "temperature",
+      "range_min": 18,
+      "range_max": 30,
+      "unit": "°C",
+      "priority": 1.0
+    },
+    {
+      "name": "light",
+      "range_min": 0,
+      "range_max": 100,
+      "unit": "%",
+      "priority": 0.9
+    },
+    {
+      "name": "volume",
+      "range_min": 0,
+      "range_max": 100,
+      "unit": "%",
+      "priority": 0.8
+    },
+    {
+      "name": "humidity",
+      "range_min": 30,
+      "range_max": 75,
+      "unit": "%",
+      "priority": 0.85
+    }
+  ],
+  "users": [
+    {
+      "id": "u_0091_1",
+      "role": "elder",
+      "preferences": {
+        "temperature": 25.184591908334365,
+        "light": 63.16397912613593,
+        "volume": 6.047751794265947,
+        "humidity": 55.26133248632776
+      },
+      "sensitivity": 2.414952481603211,
+      "weight": 0.7572699175962473,
+      "active": true
+    },
+    {
+      "id": "u_0091_2",
+      "role": "adult",
+      "preferences": {
+        "temperature": 23.361946945869327,
+        "light": 52.47283927029876,
+        "volume": 0.0,
+        "humidity": 61.257720249094
+      },
+      "sensitivity": 1.9035008767122952,
+      "weight": 0.921433652628485,
+      "active": true
+    },
+    {
+      "id": "u_0091_3",
+      "role": "adult",
+      "preferences": {
+        "temperature": 19.57015195179485,
+        "light": 60.75273975795943,
+        "volume": 30.62719330546325,
+        "humidity": 30.006589875036834
+      },
+      "sensitivity": 2.286733428819118,
+      "weight": 0.9046141183703656,
+      "active": true
+    },
+    {
+      "id": "u_0091_4",
+      "role": "elder",
+      "preferences": {
+        "temperature": 21.368503269091356,
+        "light": 59.30898122151664,
+        "volume": 31.801521356619013,
+        "humidity": 38.721812808367375
+      },
+      "sensitivity": 1.4342649141831079,
+      "weight": 1.2079390321353984,
+      "active": true
+    },
+    {
+      "id": "u_0091_5",
+      "role": "adult",
+      "preferences": {
+        "temperature": 20.612808758814094,
+        "light": 37.28649350635121,
+        "volume": 9.020475129555221,
+        "humidity": 39.17662602385124
+      },
+      "sensitivity": 2.927777123898993,
+      "weight": 0.7402816704822518,
+      "active": true
+    }
+  ]
+}

@@ -1,0 +1,108 @@
+{
+  "scenario_id": "GS0272",
+  "scenario_name": "Synthetic family_daily 0272",
+  "description": "Auto-generated scenario #272 based on template family_daily.",
+  "template_id": "family_daily",
+  "metadata": {
+    "template_id": "family_daily",
+    "source": "synthetic_generator_v1",
+    "generation_seed": 106937
+  },
+  "devices": [
+    {
+      "name": "temperature",
+      "range_min": 18,
+      "range_max": 30,
+      "unit": "°C",
+      "priority": 1.0
+    },
+    {
+      "name": "light",
+      "range_min": 0,
+      "range_max": 100,
+      "unit": "%",
+      "priority": 0.9
+    },
+    {
+      "name": "volume",
+      "range_min": 0,
+      "range_max": 100,
+      "unit": "%",
+      "priority": 0.8
+    }
+  ],
+  "users": [
+    {
+      "id": "u_0272_1",
+      "role": "adult",
+      "preferences": {
+        "temperature": 18.0,
+        "light": 88.92222991920528,
+        "volume": 36.53497274208809
+      },
+      "sensitivity": 1.954977465065414,
+      "weight": 0.7576361716807096,
+      "active": false
+    },
+    {
+      "id": "u_0272_2",
+      "role": "adult",
+      "preferences": {
+        "temperature": 28.108524861590716,
+        "light": 69.43693741154102,
+        "volume": 40.55848365712727
+      },
+      "sensitivity": 2.1267638577861896,
+      "weight": 0.9058836285562191,
+      "active": true
+    },
+    {
+      "id": "u_0272_3",
+      "role": "teen",
+      "preferences": {
+        "temperature": 18.85422645838374,
+        "light": 60.34686195455774,
+        "volume": 41.287507833651034
+      },
+      "sensitivity": 3.5,
+      "weight": 1.011739851642192,
+      "active": true
+    },
+    {
+      "id": "u_0272_4",
+      "role": "child",
+      "preferences": {
+        "temperature": 23.191908980476978,
+        "light": 66.58778758235191,
+        "volume": 46.74591598764952
+      },
+      "sensitivity": 2.259857569809173,
+      "weight": 1.328913827704965,
+      "active": true
+    },
+    {
+      "id": "u_0272_5",
+      "role": "elder",
+      "preferences": {
+        "temperature": 25.39472137320884,
+        "light": 65.97877199676732,
+        "volume": 33.464433021320666
+      },
+      "sensitivity": 1.952177709638528,
+      "weight": 1.0062591617540082,
+      "active": true
+    },
+    {
+      "id": "u_0272_6",
+      "role": "pet",
+      "preferences": {
+        "temperature": 26.237015523042828,
+        "light": 47.89450950677911,
+        "volume": 21.913857022928813
+      },
+      "sensitivity": 2.747665483963268,
+      "weight": 0.7763514512737576,
+      "active": true
+    }
+  ]
+}

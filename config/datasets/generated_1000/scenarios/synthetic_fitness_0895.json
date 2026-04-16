@@ -1,0 +1,82 @@
+{
+  "scenario_id": "GS0895",
+  "scenario_name": "Synthetic fitness 0895",
+  "description": "Auto-generated scenario #895 based on template fitness.",
+  "template_id": "fitness",
+  "metadata": {
+    "template_id": "fitness",
+    "source": "synthetic_generator_v1",
+    "generation_seed": 7694656
+  },
+  "devices": [
+    {
+      "name": "temperature",
+      "range_min": 18,
+      "range_max": 30,
+      "unit": "°C",
+      "priority": 1.0
+    },
+    {
+      "name": "light",
+      "range_min": 0,
+      "range_max": 100,
+      "unit": "%",
+      "priority": 0.9
+    },
+    {
+      "name": "volume",
+      "range_min": 0,
+      "range_max": 100,
+      "unit": "%",
+      "priority": 0.8
+    },
+    {
+      "name": "air_quality",
+      "range_min": 0,
+      "range_max": 100,
+      "unit": "%",
+      "priority": 0.7
+    }
+  ],
+  "users": [
+    {
+      "id": "u_0895_1",
+      "role": "adult",
+      "preferences": {
+        "temperature": 19.713465825578385,
+        "light": 71.49678451817076,
+        "volume": 47.151713171131924,
+        "air_quality": 88.4414469033885
+      },
+      "sensitivity": 3.1538501792249756,
+      "weight": 1.0458230256204553,
+      "active": true
+    },
+    {
+      "id": "u_0895_2",
+      "role": "adult",
+      "preferences": {
+        "temperature": 19.48211384293562,
+        "light": 81.89581780074587,
+        "volume": 75.7327139883673,
+        "air_quality": 80.64515222075666
+      },
+      "sensitivity": 1.4673283289496584,
+      "weight": 1.1800998836952885,
+      "active": true
+    },
+    {
+      "id": "u_0895_3",
+      "role": "teen",
+      "preferences": {
+        "temperature": 22.90642827395252,
+        "light": 79.44858909805802,
+        "volume": 76.32690112054922,
+        "air_quality": 85.49880271207122
+      },
+      "sensitivity": 3.5,
+      "weight": 0.9846900436133483,
+      "active": false
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+    "scenario_id": "S03",
+    "scenario_name": "家庭客厅场景",
+    "description": "三代同堂的客厅环境，包含老人、青年和儿童",
+    "devices": [
+      {"name": "temperature", "range_min": 18, "range_max": 30, "unit": "°C", "priority": 1.0},
+      {"name": "light", "range_min": 0, "range_max": 100, "unit": "%", "priority": 0.9},
+      {"name": "volume", "range_min": 0, "range_max": 100, "unit": "%", "priority": 0.8}
+    ],
+    "users": [
+      {
+        "id": "grandpa",
+        "role": "elder",
+        "preferences": {
+          "temperature": 26,
+          "light": 40,
+          "volume": 15
+        },
+        "sensitivity": 3.0,
+        "weight": 1.2
+      },
+      {
+        "id": "teen",
+        "role": "young",
+        "preferences": {
+          "temperature": 22,
+          "light": 80,
+          "volume": 60
+        },
+        "sensitivity": 2.0,
+        "weight": 1.0
+      },
+      {
+        "id": "mother",
+        "role": "adult",
+        "preferences": {
+          "temperature": 24,
+          "light": 60,
+          "volume": 30
+        },
+        "sensitivity": 1.5,
+        "weight": 1.1
+      }
+    ]
+  }

@@ -1,0 +1,108 @@
+{
+  "scenario_id": "GS0398",
+  "scenario_name": "Synthetic elderly_support 0398",
+  "description": "Auto-generated scenario #398 based on template elderly_support.",
+  "template_id": "elderly_support",
+  "metadata": {
+    "template_id": "elderly_support",
+    "source": "synthetic_generator_v1",
+    "generation_seed": 7557635
+  },
+  "devices": [
+    {
+      "name": "temperature",
+      "range_min": 18,
+      "range_max": 30,
+      "unit": "°C",
+      "priority": 1.0
+    },
+    {
+      "name": "light",
+      "range_min": 0,
+      "range_max": 100,
+      "unit": "%",
+      "priority": 0.9
+    },
+    {
+      "name": "volume",
+      "range_min": 0,
+      "range_max": 100,
+      "unit": "%",
+      "priority": 0.8
+    },
+    {
+      "name": "humidity",
+      "range_min": 30,
+      "range_max": 75,
+      "unit": "%",
+      "priority": 0.85
+    }
+  ],
+  "users": [
+    {
+      "id": "u_0398_1",
+      "role": "elder",
+      "preferences": {
+        "temperature": 23.33601575882961,
+        "light": 42.16846771314923,
+        "volume": 8.557681330238022,
+        "humidity": 58.802813497274265
+      },
+      "sensitivity": 2.9850596391505384,
+      "weight": 0.8510589364752167,
+      "active": true
+    },
+    {
+      "id": "u_0398_2",
+      "role": "adult",
+      "preferences": {
+        "temperature": 26.791247632345527,
+        "light": 45.90915208345102,
+        "volume": 18.032601733192998,
+        "humidity": 33.64644726008441
+      },
+      "sensitivity": 1.0555789852253052,
+      "weight": 0.8228196928716667,
+      "active": true
+    },
+    {
+      "id": "u_0398_3",
+      "role": "adult",
+      "preferences": {
+        "temperature": 24.919380323721747,
+        "light": 57.79190672805754,
+        "volume": 42.75380992739566,
+        "humidity": 30.0
+      },
+      "sensitivity": 0.6376416272182959,
+      "weight": 1.2234070764126699,
+      "active": true
+    },
+    {
+      "id": "u_0398_4",
+      "role": "teen",
+      "preferences": {
+        "temperature": 28.050242451710602,
+        "light": 50.10601537381788,
+        "volume": 27.565597971897144,
+        "humidity": 59.065730939831795
+      },
+      "sensitivity": 2.1296129321911352,
+      "weight": 0.6640393257209565,
+      "active": false
+    },
+    {
+      "id": "u_0398_5",
+      "role": "teen",
+      "preferences": {
+        "temperature": 19.995876885960044,
+        "light": 50.10879447015163,
+        "volume": 41.04083144776065,
+        "humidity": 40.42197903400664
+      },
+      "sensitivity": 1.4911048792300563,
+      "weight": 0.6,
+      "active": false
+    }
+  ]
+}

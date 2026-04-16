@@ -1,0 +1,479 @@
+import json
+from datetime import datetime
+from pathlib import Path
+import time
+from typing import List, Dict, Any, Optional, Tuple
+
+import numpy as np
+
+from core.scenario import DynamicScenario
+from solvers.average_solver import SimpleAverageSolver
+from solvers.nsga2_quality_first_solver import RestartedNSGA2Solver
+from solvers.nsga2_quantity_first_solver import NSGA2Solver
+from solvers.nsga2_v2_solver import NSGA2V2Solver
+from solvers.nsga2_v3_solver import NSGA2V3Solver
+from solvers.priority_solver import PrioritySolver
+from utils.config_loader import ConfigLoader
+
+
+DEFAULT_SOLVER_SETTINGS: Dict[str, Dict[str, Any]] = {
+    "simple_average": {"enabled": True},
+    "priority": {"enabled": True},
+    "nsga2": {"enabled": True, "pop_size": 20, "max_gen": 50},
+    "nsga2_restarted": {
+        "enabled": True,
+        "pop_size": 20,
+        "max_gen": 50,
+        "restarts": 4,
+        "base_seed": 2026,
+    },
+    "nsga2_v2": {
+        "enabled": True,
+        "pop_size": 24,
+        "max_gen": 60,
+        "seed_baselines": True,
+    },
+    "nsga2_v3": {
+        "enabled": True,
+        "pop_size": 24,
+        "max_gen": 60,
+        "seed_baselines": True,
+        "early_stop_patience": 8,
+        "early_stop_delta": 0.0001,
+        "adaptive_budget": True,
+    },
+}
+
+DEFAULT_RUN_SETTINGS: Dict[str, Any] = {
+    "global_seed": 2026,
+    "record_run": True,
+    "record_dir": "outputs/runs",
+    "dataset_mode": "existing18",
+    "dataset_catalog_path": "config/datasets/catalog.json",
+    "dataset_auto_generate_if_missing": True,
+    "generated_dataset_target_count": 100,
+    "generated_dataset_seed": 2026,
+    "visualization_sample_scenarios": 10,
+}
+
+
+class ScenarioRunner:
+    """场景运行器"""
+
+    def __init__(
+        self,
+        config_loader: ConfigLoader = None,
+        solver_settings_path: str = "config/solver_settings.json",
+    ):
+        self.solver_settings_path = Path(solver_settings_path)
+        self.user_settings = self._load_user_settings()
+        self.solver_settings = self._load_solver_settings(self.user_settings)
+        self.run_settings = self._load_run_settings(self.user_settings)
+        self.config_loader = config_loader or self._build_config_loader()
+        self.solvers = self._build_solvers()
+
+    def _build_config_loader(self) -> ConfigLoader:
+        mode = str(self.run_settings.get("dataset_mode", "existing18")).lower()
+        dataset_map = {
+            "existing18": "existing_18",
+            "generated100": "generated_100",
+            "generated1000": "generated_1000",
+        }
+        dataset_id = dataset_map.get(mode, "existing_18")
+
+        loader = ConfigLoader(
+            catalog_path=str(self.run_settings.get("dataset_catalog_path", "config/datasets/catalog.json")),
+            dataset_id=dataset_id,
+        )
+
+        if dataset_id.startswith("generated_") and bool(
+            self.run_settings.get("dataset_auto_generate_if_missing", True)
+        ):
+            self._ensure_generated_dataset(loader, dataset_id=dataset_id)
+
+        info = loader.get_active_dataset_info()
+        print(
+            "数据集模式: "
+            f"{mode} (dataset_id={info.get('dataset_id')}, "
+            f"scenarios={info.get('config_dir')})"
+        )
+        return loader
+
+    def _ensure_generated_dataset(self, loader: ConfigLoader, dataset_id: str) -> None:
+        existing_count = len(loader.list_scenarios())
+        default_target = 1000 if dataset_id == "generated_1000" else 100
+        target_count = int(self.run_settings.get("generated_dataset_target_count", default_target))
+        if existing_count >= target_count:
+            return
+
+        from experiments.generate_synthetic_dataset import generate_synthetic_dataset
+        info = loader.get_active_dataset_info()
+        scenario_dir = Path(str(info.get("config_dir", "")))
+        index_path = Path(str(info.get("dataset_index_path", "")))
+        bundle_path_raw = info.get("bundle_path")
+        bundle_path = Path(str(bundle_path_raw)) if bundle_path_raw else scenario_dir.parent / "dataset_bundle.json"
+        quality_report_json_path = scenario_dir.parent / "quality_report.json"
+        quality_report_md_path = scenario_dir.parent / "quality_report.md"
+
+        print(
+            f"检测到 {dataset_id} 数据集不足: {existing_count}/{target_count}，开始自动生成..."
+        )
+        generate_synthetic_dataset(
+            dataset_id=dataset_id,
+            output_dir=scenario_dir,
+            index_path=index_path,
+            bundle_path=bundle_path,
+            quality_report_json_path=quality_report_json_path,
+            quality_report_md_path=quality_report_md_path,
+            count=target_count,
+            seed=int(self.run_settings.get("generated_dataset_seed", 2026)),
+            train_ratio=0.7,
+            val_ratio=0.15,
+            test_ratio=0.15,
+            overwrite=True,
+        )
+
+    def _load_user_settings(self) -> Dict[str, Any]:
+        if not self.solver_settings_path.exists():
+            return {}
+
+        with open(self.solver_settings_path, "r", encoding="utf-8") as f:
+            return json.load(f)
+
+    def _load_solver_settings(self, user_settings: Dict[str, Any]) -> Dict[str, Dict[str, Any]]:
+        settings: Dict[str, Dict[str, Any]] = {
+            key: value.copy() for key, value in DEFAULT_SOLVER_SETTINGS.items()
+        }
+
+        for solver_key, default_conf in settings.items():
+            override = user_settings.get(solver_key)
+            if isinstance(override, dict):
+                default_conf.update(override)
+
+        return settings
+
+    def _load_run_settings(self, user_settings: Dict[str, Any]) -> Dict[str, Any]:
+        run_settings = DEFAULT_RUN_SETTINGS.copy()
+        override = user_settings.get("run_control")
+        if isinstance(override, dict):
+            run_settings.update(override)
+        return run_settings
+
+    def _build_solvers(self) -> Dict[str, Any]:
+        solvers: Dict[str, Any] = {}
+
+        if self.solver_settings["simple_average"].get("enabled", True):
+            solvers["简单取平均"] = SimpleAverageSolver()
+
+        if self.solver_settings["priority"].get("enabled", True):
+            solvers["优先级法"] = PrioritySolver()
+
+        nsga_conf = self.solver_settings["nsga2"]
+        if nsga_conf.get("enabled", True):
+            solvers["nsga2-quantityFirst"] = NSGA2Solver(
+                pop_size=int(nsga_conf.get("pop_size", 20)),
+                max_gen=int(nsga_conf.get("max_gen", 50)),
+            )
+
+        nsga_restart_conf = self.solver_settings["nsga2_restarted"]
+        if nsga_restart_conf.get("enabled", True):
+            restart_seed = nsga_restart_conf.get("base_seed", self.run_settings["global_seed"])
+            solvers["nsga2-qualityFirst"] = RestartedNSGA2Solver(
+                pop_size=int(nsga_restart_conf.get("pop_size", 20)),
+                max_gen=int(nsga_restart_conf.get("max_gen", 50)),
+                restarts=int(nsga_restart_conf.get("restarts", 4)),
+                base_seed=restart_seed,
+            )
+
+        nsga2_v2_conf = self.solver_settings["nsga2_v2"]
+        if nsga2_v2_conf.get("enabled", True):
+            solvers["NSGA-II v2"] = NSGA2V2Solver(
+                pop_size=int(nsga2_v2_conf.get("pop_size", 24)),
+                max_gen=int(nsga2_v2_conf.get("max_gen", 60)),
+                seed_baselines=bool(nsga2_v2_conf.get("seed_baselines", True)),
+            )
+
+        nsga2_v3_conf = self.solver_settings["nsga2_v3"]
+        if nsga2_v3_conf.get("enabled", True):
+            solvers["NSGA-II v3"] = NSGA2V3Solver(
+                pop_size=int(nsga2_v3_conf.get("pop_size", 24)),
+                max_gen=int(nsga2_v3_conf.get("max_gen", 60)),
+                seed_baselines=bool(nsga2_v3_conf.get("seed_baselines", True)),
+                early_stop_patience=int(nsga2_v3_conf.get("early_stop_patience", 8)),
+                early_stop_delta=float(nsga2_v3_conf.get("early_stop_delta", 1e-4)),
+                adaptive_budget=bool(nsga2_v3_conf.get("adaptive_budget", True)),
+            )
+
+        if not solvers:
+            raise ValueError("没有启用任何 solver，请检查 config/solver_settings.json")
+
+        return solvers
+
+    def run_single_scenario(
+        self, scenario: DynamicScenario, solver_names: List[str] = None
+    ) -> List[Dict[str, Any]]:
+        if solver_names is None:
+            solver_names = list(self.solvers.keys())
+
+        print(f"\n处理场景: {scenario.scenario_name}")
+        print(f"  设备数量: {scenario.get_device_count()}")
+        print(f"  活跃用户: {scenario.get_active_users()}")
+        print("-" * 50)
+
+        results: List[Dict[str, Any]] = []
+        for solver_name in solver_names:
+            solver = self.solvers[solver_name]
+            started = time.perf_counter()
+            result = solver.solve(scenario)
+            elapsed = time.perf_counter() - started
+            if result:
+                result["scenario"] = scenario.scenario_name
+                result["solver_key"] = solver_name
+                result["solve_time_sec"] = float(elapsed)
+                results.append(result)
+
+                print(f"{result['method']}:")
+                print(f"  设备设置: {self._format_solution(result['solution'], scenario)}")
+                print(f"  用户满意度: {self._format_satisfactions(result['satisfactions'])}")
+                print(f"  平均满意度: {result['avg_satisfaction']:.3f}")
+                print(f"  最差用户: {result['min_satisfaction']:.3f}")
+                print(f"  求解耗时: {elapsed:.4f}s")
+                cache_stats = result.get("cache_stats")
+                if isinstance(cache_stats, dict):
+                    print(
+                        "  缓存命中率: "
+                        f"{cache_stats.get('cache_hit_rate', 0.0):.2%} "
+                        f"(节省评估约 {cache_stats.get('estimated_saved_ratio', 0.0):.2%})"
+                    )
+
+        return results
+
+    def run_all_scenarios(
+        self,
+        scenario_names: List[str] = None,
+        solver_names: List[str] = None,
+        split: Optional[str] = None,
+    ) -> List[Dict[str, Any]]:
+        print("=" * 80)
+        print("                      多场景综合算法性能比较")
+        print("=" * 80)
+
+        scenario_names, scenario_split_map = self._resolve_scenarios(
+            scenario_names=scenario_names,
+            split=split,
+        )
+        if split:
+            print(f"数据集 split: {split}")
+
+        seed = int(self.run_settings.get("global_seed", 2026))
+        np.random.seed(seed)
+        print(f"全局随机种子: {seed}")
+
+        all_results: List[Dict[str, Any]] = []
+        for scenario_name in scenario_names:
+            try:
+                config = self.config_loader.load_scenario(scenario_name)
+                scenario = DynamicScenario.from_config(config)
+                results = self.run_single_scenario(scenario, solver_names)
+                scenario_split = scenario_split_map.get(scenario_name)
+                if scenario_split:
+                    for item in results:
+                        item["split"] = scenario_split
+                all_results.extend(results)
+            except Exception as e:
+                print(f"运行场景 {scenario_name} 失败: {e}")
+
+        self._record_run(
+            scenario_names=scenario_names,
+            solver_names=solver_names or list(self.solvers.keys()),
+            seed=seed,
+            all_results=all_results,
+            split=split,
+            scenario_split_map=scenario_split_map,
+        )
+
+        return all_results
+
+    def run_splits(
+        self,
+        splits: List[str],
+        solver_names: List[str] = None,
+    ) -> Dict[str, List[Dict[str, Any]]]:
+        """按多个 split 分别运行并返回结果"""
+        split_results: Dict[str, List[Dict[str, Any]]] = {}
+        for split in splits:
+            print("\n" + "#" * 80)
+            print(f"运行 split: {split}")
+            print("#" * 80)
+            split_results[split] = self.run_all_scenarios(
+                scenario_names=None,
+                solver_names=solver_names,
+                split=split,
+            )
+        return split_results
+
+    def _resolve_scenarios(
+        self,
+        scenario_names: Optional[List[str]],
+        split: Optional[str],
+    ) -> Tuple[List[str], Dict[str, str]]:
+        if scenario_names is not None:
+            explicit_split = split or "custom"
+            return scenario_names, {name: explicit_split for name in scenario_names}
+
+        if split:
+            names = self.config_loader.list_scenarios(split=split)
+            return names, {name: split for name in names}
+
+        names = self.config_loader.list_scenarios()
+        return names, {name: "all" for name in names}
+
+    def _record_run(
+        self,
+        scenario_names: List[str],
+        solver_names: List[str],
+        seed: int,
+        all_results: List[Dict[str, Any]],
+        split: Optional[str],
+        scenario_split_map: Dict[str, str],
+    ):
+        if not bool(self.run_settings.get("record_run", True)):
+            return
+
+        record_dir = Path(self.run_settings.get("record_dir", "outputs/runs"))
+        record_dir.mkdir(parents=True, exist_ok=True)
+
+        now = datetime.now()
+        filename = f"run_{now.strftime('%Y%m%d_%H%M%S_%f')}.json"
+        record_path = record_dir / filename
+
+        summary = []
+        for item in all_results:
+            summary.append(
+                {
+                    "scenario": item.get("scenario"),
+                    "method": item.get("method"),
+                    "avg_satisfaction": item.get("avg_satisfaction"),
+                    "min_satisfaction": item.get("min_satisfaction"),
+                    "user_count": item.get("user_count"),
+                    "solve_time_sec": item.get("solve_time_sec"),
+                    "cache_stats": item.get("cache_stats"),
+                    "split": item.get("split") or scenario_split_map.get(item.get("scenario")),
+                }
+            )
+
+        payload = {
+            "timestamp": now.isoformat(timespec="seconds"),
+            "seed": seed,
+            "split": split,
+            "dataset": self.config_loader.get_active_dataset_info(),
+            "scenario_names": scenario_names,
+            "scenario_split_map": scenario_split_map,
+            "solver_names": solver_names,
+            "solver_settings": self.solver_settings,
+            "run_settings": self.run_settings,
+            "result_count": len(all_results),
+            "result_summary": summary,
+            "cache_overview_by_method": self._aggregate_cache_overview(all_results),
+            "split_metrics": self._aggregate_split_metrics(all_results, scenario_split_map),
+        }
+
+        with open(record_path, "w", encoding="utf-8") as f:
+            json.dump(payload, f, ensure_ascii=False, indent=2)
+
+        print(f"运行记录已保存: {record_path}")
+
+    def _aggregate_cache_overview(self, all_results: List[Dict[str, Any]]) -> Dict[str, Any]:
+        overview: Dict[str, Dict[str, Any]] = {}
+        for item in all_results:
+            method = item.get("method", "unknown")
+            cache = item.get("cache_stats")
+            if not isinstance(cache, dict):
+                continue
+
+            acc = overview.setdefault(
+                method,
+                {
+                    "runs": 0,
+                    "cache_calls": 0,
+                    "cache_hits": 0,
+                    "cache_misses": 0,
+                    "estimated_saved_evaluations": 0,
+                    "solve_time_sec_total": 0.0,
+                },
+            )
+            acc["runs"] += 1
+            acc["cache_calls"] += int(cache.get("cache_calls", 0))
+            acc["cache_hits"] += int(cache.get("cache_hits", 0))
+            acc["cache_misses"] += int(cache.get("cache_misses", 0))
+            acc["estimated_saved_evaluations"] += int(
+                cache.get("estimated_saved_evaluations", 0)
+            )
+            acc["solve_time_sec_total"] += float(item.get("solve_time_sec", 0.0))
+
+        for method, acc in overview.items():
+            calls = acc["cache_calls"]
+            acc["cache_hit_rate"] = float(acc["cache_hits"] / calls) if calls else 0.0
+            acc["estimated_saved_ratio"] = (
+                float(acc["estimated_saved_evaluations"] / calls) if calls else 0.0
+            )
+            acc["avg_solve_time_sec"] = float(acc["solve_time_sec_total"] / acc["runs"])
+
+        return overview
+
+    def _aggregate_split_metrics(
+        self,
+        all_results: List[Dict[str, Any]],
+        scenario_split_map: Dict[str, str],
+    ) -> Dict[str, Any]:
+        metrics: Dict[str, Dict[str, Dict[str, Any]]] = {}
+
+        for item in all_results:
+            split = item.get("split") or scenario_split_map.get(item.get("scenario"), "unknown")
+            method = item.get("method", "unknown")
+            split_bucket = metrics.setdefault(split, {})
+            acc = split_bucket.setdefault(
+                method,
+                {
+                    "runs": 0,
+                    "avg_satisfaction_sum": 0.0,
+                    "min_satisfaction_sum": 0.0,
+                    "solve_time_sec_sum": 0.0,
+                },
+            )
+
+            acc["runs"] += 1
+            acc["avg_satisfaction_sum"] += float(item.get("avg_satisfaction", 0.0))
+            acc["min_satisfaction_sum"] += float(item.get("min_satisfaction", 0.0))
+            acc["solve_time_sec_sum"] += float(item.get("solve_time_sec", 0.0))
+
+        for split_name, methods in metrics.items():
+            for method_name, acc in methods.items():
+                runs = acc["runs"]
+                acc["avg_satisfaction_mean"] = (
+                    float(acc["avg_satisfaction_sum"] / runs) if runs else 0.0
+                )
+                acc["min_satisfaction_mean"] = (
+                    float(acc["min_satisfaction_sum"] / runs) if runs else 0.0
+                )
+                acc["solve_time_sec_mean"] = (
+                    float(acc["solve_time_sec_sum"] / runs) if runs else 0.0
+                )
+
+        return metrics
+
+    def _format_solution(self, solution: List[float], scenario: DynamicScenario) -> str:
+        devices = scenario.get_devices()
+        parts = []
+        for i, device_name in enumerate(devices):
+            device = scenario.get_device(device_name)
+            parts.append(f"{device_name}{solution[i]:.1f}{device.unit}")
+        return ", ".join(parts)
+
+    def _format_satisfactions(self, satisfactions: Dict[str, float]) -> str:
+        return ", ".join([f"{uid}={sat:.3f}" for uid, sat in satisfactions.items()])
+
+
+def run_comprehensive_comparison():
+    runner = ScenarioRunner()
+    return runner.run_all_scenarios()

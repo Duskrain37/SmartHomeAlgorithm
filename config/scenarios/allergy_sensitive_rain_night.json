@@ -1,0 +1,49 @@
+{
+  "scenario_id": "S17",
+  "scenario_name": "雨夜过敏敏感场景",
+  "description": "夜间潮湿加重过敏，湿度控制优先，同时要兼顾休息与安静工作人群。",
+  "devices": [
+    {"name": "temperature", "range_min": 18, "range_max": 30, "unit": "°C", "priority": 0.9},
+    {"name": "light", "range_min": 0, "range_max": 100, "unit": "%", "priority": 0.6},
+    {"name": "volume", "range_min": 0, "range_max": 100, "unit": "%", "priority": 0.7},
+    {"name": "humidity", "range_min": 30, "range_max": 75, "unit": "%", "priority": 1.0}
+  ],
+  "users": [
+    {
+      "id": "allergy_patient",
+      "role": "adult",
+      "preferences": {"temperature": 24, "light": 20, "volume": 8, "humidity": 40},
+      "sensitivity": 3.0,
+      "weight": 1.4
+    },
+    {
+      "id": "sleeping_partner",
+      "role": "adult",
+      "preferences": {"temperature": 23, "light": 10, "volume": 5, "humidity": 45},
+      "sensitivity": 2.7,
+      "weight": 1.2
+    },
+    {
+      "id": "night_shift_worker",
+      "role": "adult",
+      "preferences": {"temperature": 22, "light": 35, "volume": 18, "humidity": 42},
+      "sensitivity": 2.1,
+      "weight": 1.0
+    },
+    {
+      "id": "pet_cat",
+      "role": "pet",
+      "preferences": {"temperature": 25, "light": 15, "volume": 12, "humidity": 48},
+      "sensitivity": 1.9,
+      "weight": 0.7
+    },
+    {
+      "id": "guest_room_user",
+      "role": "adult",
+      "preferences": {"temperature": 24, "light": 25, "volume": 20, "humidity": 50},
+      "sensitivity": 1.6,
+      "weight": 0.8,
+      "active": false
+    }
+  ]
+}

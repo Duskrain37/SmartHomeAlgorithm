@@ -1,0 +1,84 @@
+{
+  "scenario_id": "GS0137",
+  "scenario_name": "Synthetic family_daily 0137",
+  "description": "Auto-generated scenario #137 based on template family_daily.",
+  "template_id": "family_daily",
+  "metadata": {
+    "template_id": "family_daily",
+    "source": "synthetic_generator_v1",
+    "generation_seed": 9430347
+  },
+  "devices": [
+    {
+      "name": "temperature",
+      "range_min": 18,
+      "range_max": 30,
+      "unit": "°C",
+      "priority": 1.0
+    },
+    {
+      "name": "light",
+      "range_min": 0,
+      "range_max": 100,
+      "unit": "%",
+      "priority": 0.9
+    },
+    {
+      "name": "volume",
+      "range_min": 0,
+      "range_max": 100,
+      "unit": "%",
+      "priority": 0.8
+    }
+  ],
+  "users": [
+    {
+      "id": "u_0137_1",
+      "role": "adult",
+      "preferences": {
+        "temperature": 23.383355320872102,
+        "light": 38.947427582793466,
+        "volume": 33.06192170434945
+      },
+      "sensitivity": 1.6148169652128033,
+      "weight": 1.0867276405605921,
+      "active": true
+    },
+    {
+      "id": "u_0137_2",
+      "role": "adult",
+      "preferences": {
+        "temperature": 24.65844244249078,
+        "light": 67.93882802687308,
+        "volume": 44.526017706740014
+      },
+      "sensitivity": 2.2994328438397775,
+      "weight": 0.6855572933849742,
+      "active": true
+    },
+    {
+      "id": "u_0137_3",
+      "role": "teen",
+      "preferences": {
+        "temperature": 18.723787215489605,
+        "light": 43.64319068678331,
+        "volume": 33.151653932875014
+      },
+      "sensitivity": 2.5416703368470515,
+      "weight": 1.0726170154477064,
+      "active": true
+    },
+    {
+      "id": "u_0137_4",
+      "role": "child",
+      "preferences": {
+        "temperature": 26.467888234506518,
+        "light": 68.4723957568651,
+        "volume": 14.250512410731208
+      },
+      "sensitivity": 1.6568930429155073,
+      "weight": 1.0594106350979362,
+      "active": true
+    }
+  ]
+}

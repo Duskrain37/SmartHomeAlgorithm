@@ -1,0 +1,121 @@
+{
+  "scenario_id": "GS0283",
+  "scenario_name": "Synthetic social_event 0283",
+  "description": "Auto-generated scenario #283 based on template social_event.",
+  "template_id": "social_event",
+  "metadata": {
+    "template_id": "social_event",
+    "source": "synthetic_generator_v1",
+    "generation_seed": 9032876
+  },
+  "devices": [
+    {
+      "name": "temperature",
+      "range_min": 18,
+      "range_max": 30,
+      "unit": "°C",
+      "priority": 1.0
+    },
+    {
+      "name": "light",
+      "range_min": 0,
+      "range_max": 100,
+      "unit": "%",
+      "priority": 0.9
+    },
+    {
+      "name": "volume",
+      "range_min": 0,
+      "range_max": 100,
+      "unit": "%",
+      "priority": 0.8
+    },
+    {
+      "name": "humidity",
+      "range_min": 30,
+      "range_max": 75,
+      "unit": "%",
+      "priority": 0.85
+    }
+  ],
+  "users": [
+    {
+      "id": "u_0283_1",
+      "role": "adult",
+      "preferences": {
+        "temperature": 24.59771766328644,
+        "light": 72.14268461151214,
+        "volume": 57.01938124010669,
+        "humidity": 46.98779185970263
+      },
+      "sensitivity": 2.178662286624255,
+      "weight": 0.8926757316509266,
+      "active": true
+    },
+    {
+      "id": "u_0283_2",
+      "role": "adult",
+      "preferences": {
+        "temperature": 24.615487152761375,
+        "light": 52.83167872748398,
+        "volume": 63.867637347650735,
+        "humidity": 48.577589475913
+      },
+      "sensitivity": 1.36855389874717,
+      "weight": 0.7856357434416681,
+      "active": true
+    },
+    {
+      "id": "u_0283_3",
+      "role": "adult",
+      "preferences": {
+        "temperature": 26.19383711699269,
+        "light": 81.1226420252245,
+        "volume": 74.69878136061818,
+        "humidity": 53.74681308986735
+      },
+      "sensitivity": 1.427845081644386,
+      "weight": 0.7598279121127642,
+      "active": true
+    },
+    {
+      "id": "u_0283_4",
+      "role": "elder",
+      "preferences": {
+        "temperature": 27.791920537345902,
+        "light": 74.10386515369547,
+        "volume": 73.001071797115,
+        "humidity": 34.99568739923647
+      },
+      "sensitivity": 3.328280868629328,
+      "weight": 1.1209041861440978,
+      "active": true
+    },
+    {
+      "id": "u_0283_5",
+      "role": "adult",
+      "preferences": {
+        "temperature": 23.026243468725305,
+        "light": 56.27195272174664,
+        "volume": 61.34019424118111,
+        "humidity": 67.58687714503463
+      },
+      "sensitivity": 1.9046317258712655,
+      "weight": 0.8362369069494772,
+      "active": true
+    },
+    {
+      "id": "u_0283_6",
+      "role": "child",
+      "preferences": {
+        "temperature": 24.171154630453533,
+        "light": 61.72154095170209,
+        "volume": 64.0645424259805,
+        "humidity": 39.39125073848424
+      },
+      "sensitivity": 2.965380222675828,
+      "weight": 0.6315015013501283,
+      "active": true
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "scenario_id": "GS0042",
+  "scenario_name": "Synthetic work_study 0042",
+  "description": "Auto-generated scenario #42 based on template work_study.",
+  "template_id": "work_study",
+  "metadata": {
+    "template_id": "work_study",
+    "source": "synthetic_generator_v1",
+    "generation_seed": 8449448
+  },
+  "devices": [
+    {
+      "name": "temperature",
+      "range_min": 18,
+      "range_max": 30,
+      "unit": "°C",
+      "priority": 1.0
+    },
+    {
+      "name": "light",
+      "range_min": 0,
+      "range_max": 100,
+      "unit": "%",
+      "priority": 0.9
+    },
+    {
+      "name": "volume",
+      "range_min": 0,
+      "range_max": 100,
+      "unit": "%",
+      "priority": 0.8
+    },
+    {
+      "name": "humidity",
+      "range_min": 30,
+      "range_max": 75,
+      "unit": "%",
+      "priority": 0.85
+    }
+  ],
+  "users": [
+    {
+      "id": "u_0042_1",
+      "role": "adult",
+      "preferences": {
+        "temperature": 18.029879168361706,
+        "light": 61.87714562552266,
+        "volume": 18.738734009582085,
+        "humidity": 44.765399005344484
+      },
+      "sensitivity": 1.8785794845358592,
+      "weight": 0.8135486332984216,
+      "active": true
+    },
+    {
+      "id": "u_0042_2",
+      "role": "adult",
+      "preferences": {
+        "temperature": 24.404739546638712,
+        "light": 93.85479843439174,
+        "volume": 14.22565712277256,
+        "humidity": 43.63934500167441
+      },
+      "sensitivity": 2.2478811183684533,
+      "weight": 1.2756752875583017,
+      "active": true
+    },
+    {
+      "id": "u_0042_3",
+      "role": "teen",
+      "preferences": {
+        "temperature": 24.41060175129834,
+        "light": 61.14064788324266,
+        "volume": 14.74401482258115,
+        "humidity": 34.18913312413814
+      },
+      "sensitivity": 1.394050982395525,
+      "weight": 1.439338888228494,
+      "active": true
+    },
+    {
+      "id": "u_0042_4",
+      "role": "adult",
+      "preferences": {
+        "temperature": 20.881397428688643,
+        "light": 89.25096442754189,
+        "volume": 15.375913282303706,
+        "humidity": 34.314301659413466
+      },
+      "sensitivity": 2.115919332228565,
+      "weight": 0.6430628219118681,
+      "active": true
+    }
+  ]
+}

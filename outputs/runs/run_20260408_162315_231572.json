@@ -1,0 +1,315 @@
+{
+  "timestamp": "2026-04-08T16:23:15",
+  "seed": 2026,
+  "split": null,
+  "dataset": {
+    "dataset_id": "generated_1000",
+    "config_dir": "config\\datasets\\generated_1000\\scenarios",
+    "dataset_index_path": "config\\datasets\\generated_1000\\scenario_index.json",
+    "bundle_path": "config\\datasets\\generated_1000\\dataset_bundle.json",
+    "catalog_path": "config\\datasets\\catalog.json"
+  },
+  "scenario_names": [
+    "synthetic_away_mode_0016",
+    "synthetic_away_mode_0017",
+    "synthetic_away_mode_0023",
+    "synthetic_away_mode_0024",
+    "synthetic_away_mode_0029",
+    "synthetic_away_mode_0032",
+    "synthetic_away_mode_0040",
+    "synthetic_away_mode_0048",
+    "synthetic_away_mode_0056",
+    "synthetic_away_mode_0061",
+    "synthetic_away_mode_0064",
+    "synthetic_away_mode_0072",
+    "synthetic_away_mode_0088",
+    "synthetic_away_mode_0096",
+    "synthetic_away_mode_0112",
+    "synthetic_away_mode_0119",
+    "synthetic_away_mode_0120",
+    "synthetic_away_mode_0128",
+    "synthetic_away_mode_0136",
+    "synthetic_away_mode_0144"
+  ],
+  "scenario_split_map": {
+    "synthetic_away_mode_0016": "custom",
+    "synthetic_away_mode_0017": "custom",
+    "synthetic_away_mode_0023": "custom",
+    "synthetic_away_mode_0024": "custom",
+    "synthetic_away_mode_0029": "custom",
+    "synthetic_away_mode_0032": "custom",
+    "synthetic_away_mode_0040": "custom",
+    "synthetic_away_mode_0048": "custom",
+    "synthetic_away_mode_0056": "custom",
+    "synthetic_away_mode_0061": "custom",
+    "synthetic_away_mode_0064": "custom",
+    "synthetic_away_mode_0072": "custom",
+    "synthetic_away_mode_0088": "custom",
+    "synthetic_away_mode_0096": "custom",
+    "synthetic_away_mode_0112": "custom",
+    "synthetic_away_mode_0119": "custom",
+    "synthetic_away_mode_0120": "custom",
+    "synthetic_away_mode_0128": "custom",
+    "synthetic_away_mode_0136": "custom",
+    "synthetic_away_mode_0144": "custom"
+  },
+  "solver_names": [
+    "简单取平均"
+  ],
+  "solver_settings": {
+    "simple_average": {
+      "enabled": true
+    },
+    "priority": {
+      "enabled": true
+    },
+    "nsga2": {
+      "enabled": true,
+      "pop_size": 20,
+      "max_gen": 50
+    },
+    "nsga2_restarted": {
+      "enabled": true,
+      "pop_size": 20,
+      "max_gen": 50,
+      "restarts": 4,
+      "base_seed": 2026
+    },
+    "nsga2_v2": {
+      "enabled": true,
+      "pop_size": 24,
+      "max_gen": 60,
+      "seed_baselines": true
+    }
+  },
+  "run_settings": {
+    "global_seed": 2026,
+    "record_run": true,
+    "record_dir": "outputs/runs",
+    "dataset_mode": "generated100",
+    "dataset_catalog_path": "config/datasets/catalog.json",
+    "dataset_auto_generate_if_missing": true,
+    "generated_dataset_target_count": 100,
+    "generated_dataset_seed": 2026,
+    "visualization_sample_scenarios": 10,
+    "dataset_split": "",
+    "scenario_limit": 0
+  },
+  "result_count": 20,
+  "result_summary": [
+    {
+      "scenario": "Synthetic away_mode 0016",
+      "method": "简单取平均",
+      "avg_satisfaction": 0.8362643034232744,
+      "min_satisfaction": 0.5968523662960254,
+      "user_count": 4,
+      "solve_time_sec": 0.00039230000038514845,
+      "cache_stats": null,
+      "split": "custom"
+    },
+    {
+      "scenario": "Synthetic away_mode 0017",
+      "method": "简单取平均",
+      "avg_satisfaction": 0.9120124380619029,
+      "min_satisfaction": 0.8069799340511902,
+      "user_count": 3,
+      "solve_time_sec": 0.00019660000180010684,
+      "cache_stats": null,
+      "split": "custom"
+    },
+    {
+      "scenario": "Synthetic away_mode 0023",
+      "method": "简单取平均",
+      "avg_satisfaction": 0.7165532793792733,
+      "min_satisfaction": 0.32622700238304514,
+      "user_count": 3,
+      "solve_time_sec": 0.00020930000027874485,
+      "cache_stats": null,
+      "split": "custom"
+    },
+    {
+      "scenario": "Synthetic away_mode 0024",
+      "method": "简单取平均",
+      "avg_satisfaction": 0.8811784608804791,
+      "min_satisfaction": 0.7344657218696524,
+      "user_count": 4,
+      "solve_time_sec": 0.00021889999698032625,
+      "cache_stats": null,
+      "split": "custom"
+    },
+    {
+      "scenario": "Synthetic away_mode 0029",
+      "method": "简单取平均",
+      "avg_satisfaction": 0.5117419049678362,
+      "min_satisfaction": 0.2670875840184983,
+      "user_count": 2,
+      "solve_time_sec": 0.00014179999925545417,
+      "cache_stats": null,
+      "split": "custom"
+    },
+    {
+      "scenario": "Synthetic away_mode 0032",
+      "method": "简单取平均",
+      "avg_satisfaction": 0.9881898904965858,
+      "min_satisfaction": 0.98803597930675,
+      "user_count": 2,
+      "solve_time_sec": 0.00014549999832524918,
+      "cache_stats": null,
+      "split": "custom"
+    },
+    {
+      "scenario": "Synthetic away_mode 0040",
+      "method": "简单取平均",
+      "avg_satisfaction": 0.930354118517355,
+      "min_satisfaction": 0.8840673427806764,
+      "user_count": 3,
+      "solve_time_sec": 0.0001747999995131977,
+      "cache_stats": null,
+      "split": "custom"
+    },
+    {
+      "scenario": "Synthetic away_mode 0048",
+      "method": "简单取平均",
+      "avg_satisfaction": 0.9828620023966976,
+      "min_satisfaction": 0.9804651004372514,
+      "user_count": 2,
+      "solve_time_sec": 0.00014020000162418,
+      "cache_stats": null,
+      "split": "custom"
+    },
+    {
+      "scenario": "Synthetic away_mode 0056",
+      "method": "简单取平均",
+      "avg_satisfaction": 0.8671569220073437,
+      "min_satisfaction": 0.7369555893902703,
+      "user_count": 3,
+      "solve_time_sec": 0.0001723000023048371,
+      "cache_stats": null,
+      "split": "custom"
+    },
+    {
+      "scenario": "Synthetic away_mode 0061",
+      "method": "简单取平均",
+      "avg_satisfaction": 0.8014907468875618,
+      "min_satisfaction": 0.6372829195316394,
+      "user_count": 3,
+      "solve_time_sec": 0.0001722999986668583,
+      "cache_stats": null,
+      "split": "custom"
+    },
+    {
+      "scenario": "Synthetic away_mode 0064",
+      "method": "简单取平均",
+      "avg_satisfaction": 0.9810470399020357,
+      "min_satisfaction": 0.9656786965810105,
+      "user_count": 3,
+      "solve_time_sec": 0.00018199999976786785,
+      "cache_stats": null,
+      "split": "custom"
+    },
+    {
+      "scenario": "Synthetic away_mode 0072",
+      "method": "简单取平均",
+      "avg_satisfaction": 0.5122377992604181,
+      "min_satisfaction": 0.46644774062413197,
+      "user_count": 2,
+      "solve_time_sec": 0.0001419000000169035,
+      "cache_stats": null,
+      "split": "custom"
+    },
+    {
+      "scenario": "Synthetic away_mode 0088",
+      "method": "简单取平均",
+      "avg_satisfaction": 0.7198868703304409,
+      "min_satisfaction": 0.4754514785004172,
+      "user_count": 2,
+      "solve_time_sec": 0.00014070000179344788,
+      "cache_stats": null,
+      "split": "custom"
+    },
+    {
+      "scenario": "Synthetic away_mode 0096",
+      "method": "简单取平均",
+      "avg_satisfaction": 0.9677716685195876,
+      "min_satisfaction": 0.9464090040762589,
+      "user_count": 4,
+      "solve_time_sec": 0.00020560000120894983,
+      "cache_stats": null,
+      "split": "custom"
+    },
+    {
+      "scenario": "Synthetic away_mode 0112",
+      "method": "简单取平均",
+      "avg_satisfaction": 0.9658654435568957,
+      "min_satisfaction": 0.9228905935960642,
+      "user_count": 3,
+      "solve_time_sec": 0.00017169999773614109,
+      "cache_stats": null,
+      "split": "custom"
+    },
+    {
+      "scenario": "Synthetic away_mode 0119",
+      "method": "简单取平均",
+      "avg_satisfaction": 0.7703753321678395,
+      "min_satisfaction": 0.6346276132116306,
+      "user_count": 3,
+      "solve_time_sec": 0.00017609999849810265,
+      "cache_stats": null,
+      "split": "custom"
+    },
+    {
+      "scenario": "Synthetic away_mode 0120",
+      "method": "简单取平均",
+      "avg_satisfaction": 0.4226260353436162,
+      "min_satisfaction": 0.08601149281001089,
+      "user_count": 3,
+      "solve_time_sec": 0.00017420000222045928,
+      "cache_stats": null,
+      "split": "custom"
+    },
+    {
+      "scenario": "Synthetic away_mode 0128",
+      "method": "简单取平均",
+      "avg_satisfaction": 0.8703315805075205,
+      "min_satisfaction": 0.8679745178696111,
+      "user_count": 2,
+      "solve_time_sec": 0.00013949999993201345,
+      "cache_stats": null,
+      "split": "custom"
+    },
+    {
+      "scenario": "Synthetic away_mode 0136",
+      "method": "简单取平均",
+      "avg_satisfaction": 0.9199895631199941,
+      "min_satisfaction": 0.8175736718362784,
+      "user_count": 4,
+      "solve_time_sec": 0.00020620000213966705,
+      "cache_stats": null,
+      "split": "custom"
+    },
+    {
+      "scenario": "Synthetic away_mode 0144",
+      "method": "简单取平均",
+      "avg_satisfaction": 0.8910769261245789,
+      "min_satisfaction": 0.7956909651590351,
+      "user_count": 2,
+      "solve_time_sec": 0.00015870000061113387,
+      "cache_stats": null,
+      "split": "custom"
+    }
+  ],
+  "cache_overview_by_method": {},
+  "split_metrics": {
+    "custom": {
+      "简单取平均": {
+        "runs": 20,
+        "avg_satisfaction_sum": 16.44901232585124,
+        "min_satisfaction_sum": 13.937175314329446,
+        "solve_time_sec_sum": 0.0036606000030587893,
+        "avg_satisfaction_mean": 0.822450616292562,
+        "min_satisfaction_mean": 0.6968587657164723,
+        "solve_time_sec_mean": 0.00018303000015293947
+      }
+    }
+  }
+}

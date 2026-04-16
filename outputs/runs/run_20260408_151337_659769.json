@@ -1,0 +1,1515 @@
+{
+  "timestamp": "2026-04-08T15:13:37",
+  "seed": 2026,
+  "split": null,
+  "dataset": {
+    "dataset_id": "existing_18",
+    "config_dir": "config\\scenarios",
+    "dataset_index_path": "config\\scenario_index.json",
+    "catalog_path": "config\\datasets\\catalog.json"
+  },
+  "scenario_names": [
+    "allergy_sensitive_rain_night",
+    "baby_sleep",
+    "elderly_care",
+    "family_living",
+    "festival_guest_peak",
+    "gym_workout",
+    "heatwave_power_saving",
+    "home_office",
+    "hybrid_work_study_day",
+    "morning_rush",
+    "movie_night",
+    "multigenerational_dinner",
+    "night_scene",
+    "party_mode",
+    "rainy_day",
+    "study_focus",
+    "vacation_away",
+    "weekend_cleaning"
+  ],
+  "scenario_split_map": {
+    "allergy_sensitive_rain_night": "all",
+    "baby_sleep": "all",
+    "elderly_care": "all",
+    "family_living": "all",
+    "festival_guest_peak": "all",
+    "gym_workout": "all",
+    "heatwave_power_saving": "all",
+    "home_office": "all",
+    "hybrid_work_study_day": "all",
+    "morning_rush": "all",
+    "movie_night": "all",
+    "multigenerational_dinner": "all",
+    "night_scene": "all",
+    "party_mode": "all",
+    "rainy_day": "all",
+    "study_focus": "all",
+    "vacation_away": "all",
+    "weekend_cleaning": "all"
+  },
+  "solver_names": [
+    "简单取平均",
+    "优先级法",
+    "NSGA-II",
+    "NSGA-II(重启增强)",
+    "NSGA-II v2"
+  ],
+  "solver_settings": {
+    "simple_average": {
+      "enabled": true
+    },
+    "priority": {
+      "enabled": true
+    },
+    "nsga2": {
+      "enabled": true,
+      "pop_size": 20,
+      "max_gen": 50
+    },
+    "nsga2_restarted": {
+      "enabled": true,
+      "pop_size": 20,
+      "max_gen": 50,
+      "restarts": 4,
+      "base_seed": 2026
+    },
+    "nsga2_v2": {
+      "enabled": true,
+      "pop_size": 24,
+      "max_gen": 60,
+      "seed_baselines": true
+    }
+  },
+  "run_settings": {
+    "global_seed": 2026,
+    "record_run": true,
+    "record_dir": "outputs/runs",
+    "dataset_mode": "existing18",
+    "dataset_catalog_path": "config/datasets/catalog.json",
+    "dataset_auto_generate_if_missing": true,
+    "generated_dataset_target_count": 100,
+    "generated_dataset_seed": 2026,
+    "dataset_split": "",
+    "scenario_limit": 0
+  },
+  "result_count": 90,
+  "result_summary": [
+    {
+      "scenario": "雨夜过敏敏感场景",
+      "method": "简单取平均",
+      "avg_satisfaction": 0.9720889852372748,
+      "min_satisfaction": 0.9598455942816977,
+      "user_count": 4,
+      "solve_time_sec": 0.0003809000008914154,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "雨夜过敏敏感场景",
+      "method": "优先级法",
+      "avg_satisfaction": 0.9637228759249316,
+      "min_satisfaction": 0.9429518967975515,
+      "user_count": 4,
+      "solve_time_sec": 0.00028780000138795003,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "雨夜过敏敏感场景",
+      "method": "NSGA-II多目标优化",
+      "avg_satisfaction": 0.969928089534183,
+      "min_satisfaction": 0.9511045372334309,
+      "user_count": 4,
+      "solve_time_sec": 0.8529939000000013,
+      "cache_stats": {
+        "cache_calls": 3040,
+        "cache_hits": 2060,
+        "cache_misses": 980,
+        "unique_evaluations": 980,
+        "cache_hit_rate": 0.6776315789473685,
+        "estimated_saved_evaluations": 2060,
+        "estimated_saved_ratio": 0.6776315789473685
+      },
+      "split": "all"
+    },
+    {
+      "scenario": "雨夜过敏敏感场景",
+      "method": "NSGA-II(重启增强)",
+      "avg_satisfaction": 0.969928089534183,
+      "min_satisfaction": 0.9511045372334309,
+      "user_count": 4,
+      "solve_time_sec": 3.4664655000015046,
+      "cache_stats": {
+        "cache_calls": 3040,
+        "cache_hits": 2060,
+        "cache_misses": 980,
+        "unique_evaluations": 980,
+        "cache_hit_rate": 0.6776315789473685,
+        "estimated_saved_evaluations": 2060,
+        "estimated_saved_ratio": 0.6776315789473685
+      },
+      "split": "all"
+    },
+    {
+      "scenario": "雨夜过敏敏感场景",
+      "method": "NSGA-II v2",
+      "avg_satisfaction": 0.9725688985872367,
+      "min_satisfaction": 0.959602348759957,
+      "user_count": 4,
+      "solve_time_sec": 1.610792899999069,
+      "cache_stats": {
+        "cache_calls": 4368,
+        "cache_hits": 2976,
+        "cache_misses": 1392,
+        "unique_evaluations": 1392,
+        "cache_hit_rate": 0.6813186813186813,
+        "estimated_saved_evaluations": 2976,
+        "estimated_saved_ratio": 0.6813186813186813
+      },
+      "split": "all"
+    },
+    {
+      "scenario": "婴儿睡眠场景",
+      "method": "简单取平均",
+      "avg_satisfaction": 0.9784714228132562,
+      "min_satisfaction": 0.9578767912480324,
+      "user_count": 3,
+      "solve_time_sec": 0.00030419999893638305,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "婴儿睡眠场景",
+      "method": "优先级法",
+      "avg_satisfaction": 0.9678058955836373,
+      "min_satisfaction": 0.9480642571652536,
+      "user_count": 3,
+      "solve_time_sec": 0.00032110000029206276,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "婴儿睡眠场景",
+      "method": "NSGA-II多目标优化",
+      "avg_satisfaction": 0.9789009152650893,
+      "min_satisfaction": 0.9755850480333282,
+      "user_count": 3,
+      "solve_time_sec": 0.8590973000027589,
+      "cache_stats": {
+        "cache_calls": 3040,
+        "cache_hits": 2079,
+        "cache_misses": 961,
+        "unique_evaluations": 961,
+        "cache_hit_rate": 0.6838815789473685,
+        "estimated_saved_evaluations": 2079,
+        "estimated_saved_ratio": 0.6838815789473685
+      },
+      "split": "all"
+    },
+    {
+      "scenario": "婴儿睡眠场景",
+      "method": "NSGA-II(重启增强)",
+      "avg_satisfaction": 0.9780710435645918,
+      "min_satisfaction": 0.9775137892613863,
+      "user_count": 3,
+      "solve_time_sec": 3.509498999999778,
+      "cache_stats": {
+        "cache_calls": 3040,
+        "cache_hits": 2069,
+        "cache_misses": 971,
+        "unique_evaluations": 971,
+        "cache_hit_rate": 0.6805921052631579,
+        "estimated_saved_evaluations": 2069,
+        "estimated_saved_ratio": 0.6805921052631579
+      },
+      "split": "all"
+    },
+    {
+      "scenario": "婴儿睡眠场景",
+      "method": "NSGA-II v2",
+      "avg_satisfaction": 0.9802604767314236,
+      "min_satisfaction": 0.9780824708663781,
+      "user_count": 3,
+      "solve_time_sec": 1.5890128999999433,
+      "cache_stats": {
+        "cache_calls": 4368,
+        "cache_hits": 2954,
+        "cache_misses": 1414,
+        "unique_evaluations": 1414,
+        "cache_hit_rate": 0.6762820512820513,
+        "estimated_saved_evaluations": 2954,
+        "estimated_saved_ratio": 0.6762820512820513
+      },
+      "split": "all"
+    },
+    {
+      "scenario": "老人照护场景",
+      "method": "简单取平均",
+      "avg_satisfaction": 0.9430746718995202,
+      "min_satisfaction": 0.8582838184985985,
+      "user_count": 3,
+      "solve_time_sec": 0.00026309999884688295,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "老人照护场景",
+      "method": "优先级法",
+      "avg_satisfaction": 0.8611956883965665,
+      "min_satisfaction": 0.6621959431759661,
+      "user_count": 3,
+      "solve_time_sec": 0.0002241000001959037,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "老人照护场景",
+      "method": "NSGA-II多目标优化",
+      "avg_satisfaction": 0.9586608189433962,
+      "min_satisfaction": 0.9315690622369313,
+      "user_count": 3,
+      "solve_time_sec": 0.8409543999987363,
+      "cache_stats": {
+        "cache_calls": 3040,
+        "cache_hits": 2063,
+        "cache_misses": 977,
+        "unique_evaluations": 977,
+        "cache_hit_rate": 0.6786184210526316,
+        "estimated_saved_evaluations": 2063,
+        "estimated_saved_ratio": 0.6786184210526316
+      },
+      "split": "all"
+    },
+    {
+      "scenario": "老人照护场景",
+      "method": "NSGA-II(重启增强)",
+      "avg_satisfaction": 0.9614455817394744,
+      "min_satisfaction": 0.9449969639830924,
+      "user_count": 3,
+      "solve_time_sec": 3.2755234999967797,
+      "cache_stats": {
+        "cache_calls": 3040,
+        "cache_hits": 2069,
+        "cache_misses": 971,
+        "unique_evaluations": 971,
+        "cache_hit_rate": 0.6805921052631579,
+        "estimated_saved_evaluations": 2069,
+        "estimated_saved_ratio": 0.6805921052631579
+      },
+      "split": "all"
+    },
+    {
+      "scenario": "老人照护场景",
+      "method": "NSGA-II v2",
+      "avg_satisfaction": 0.96286510940323,
+      "min_satisfaction": 0.950973575410117,
+      "user_count": 3,
+      "solve_time_sec": 1.5504600000022037,
+      "cache_stats": {
+        "cache_calls": 4368,
+        "cache_hits": 2949,
+        "cache_misses": 1419,
+        "unique_evaluations": 1419,
+        "cache_hit_rate": 0.6751373626373627,
+        "estimated_saved_evaluations": 2949,
+        "estimated_saved_ratio": 0.6751373626373627
+      },
+      "split": "all"
+    },
+    {
+      "scenario": "家庭客厅场景",
+      "method": "简单取平均",
+      "avg_satisfaction": 0.7999672907946284,
+      "min_satisfaction": 0.6027588594181663,
+      "user_count": 3,
+      "solve_time_sec": 0.0003591999993659556,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "家庭客厅场景",
+      "method": "优先级法",
+      "avg_satisfaction": 0.6485331404158375,
+      "min_satisfaction": 0.007651299729638176,
+      "user_count": 3,
+      "solve_time_sec": 0.00025520000053802505,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "家庭客厅场景",
+      "method": "NSGA-II多目标优化",
+      "avg_satisfaction": 0.8031882274867174,
+      "min_satisfaction": 0.6227919892273698,
+      "user_count": 3,
+      "solve_time_sec": 0.7774441000001389,
+      "cache_stats": {
+        "cache_calls": 3040,
+        "cache_hits": 2072,
+        "cache_misses": 968,
+        "unique_evaluations": 968,
+        "cache_hit_rate": 0.6815789473684211,
+        "estimated_saved_evaluations": 2072,
+        "estimated_saved_ratio": 0.6815789473684211
+      },
+      "split": "all"
+    },
+    {
+      "scenario": "家庭客厅场景",
+      "method": "NSGA-II(重启增强)",
+      "avg_satisfaction": 0.7784084692690465,
+      "min_satisfaction": 0.6654847915986094,
+      "user_count": 3,
+      "solve_time_sec": 3.154351000001043,
+      "cache_stats": {
+        "cache_calls": 3040,
+        "cache_hits": 2073,
+        "cache_misses": 967,
+        "unique_evaluations": 967,
+        "cache_hit_rate": 0.6819078947368421,
+        "estimated_saved_evaluations": 2073,
+        "estimated_saved_ratio": 0.6819078947368421
+      },
+      "split": "all"
+    },
+    {
+      "scenario": "家庭客厅场景",
+      "method": "NSGA-II v2",
+      "avg_satisfaction": 0.8193521602438368,
+      "min_satisfaction": 0.7053938734236213,
+      "user_count": 3,
+      "solve_time_sec": 1.5402785000005679,
+      "cache_stats": {
+        "cache_calls": 4368,
+        "cache_hits": 2972,
+        "cache_misses": 1396,
+        "unique_evaluations": 1396,
+        "cache_hit_rate": 0.6804029304029304,
+        "estimated_saved_evaluations": 2972,
+        "estimated_saved_ratio": 0.6804029304029304
+      },
+      "split": "all"
+    },
+    {
+      "scenario": "节庆来客高峰场景",
+      "method": "简单取平均",
+      "avg_satisfaction": 0.8524881429982917,
+      "min_satisfaction": 0.17268326251901714,
+      "user_count": 7,
+      "solve_time_sec": 0.00039939999987836927,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "节庆来客高峰场景",
+      "method": "优先级法",
+      "avg_satisfaction": 0.3842133430138728,
+      "min_satisfaction": 0.013056009587187955,
+      "user_count": 7,
+      "solve_time_sec": 0.00038440000207629055,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "节庆来客高峰场景",
+      "method": "NSGA-II多目标优化",
+      "avg_satisfaction": 0.8368482450841803,
+      "min_satisfaction": 0.48920123155230966,
+      "user_count": 7,
+      "solve_time_sec": 0.9510338000000047,
+      "cache_stats": {
+        "cache_calls": 3040,
+        "cache_hits": 2056,
+        "cache_misses": 984,
+        "unique_evaluations": 984,
+        "cache_hit_rate": 0.6763157894736842,
+        "estimated_saved_evaluations": 2056,
+        "estimated_saved_ratio": 0.6763157894736842
+      },
+      "split": "all"
+    },
+    {
+      "scenario": "节庆来客高峰场景",
+      "method": "NSGA-II(重启增强)",
+      "avg_satisfaction": 0.8520110672260116,
+      "min_satisfaction": 0.6269521434310243,
+      "user_count": 7,
+      "solve_time_sec": 3.8533963000008953,
+      "cache_stats": {
+        "cache_calls": 3040,
+        "cache_hits": 2062,
+        "cache_misses": 978,
+        "unique_evaluations": 978,
+        "cache_hit_rate": 0.6782894736842106,
+        "estimated_saved_evaluations": 2062,
+        "estimated_saved_ratio": 0.6782894736842106
+      },
+      "split": "all"
+    },
+    {
+      "scenario": "节庆来客高峰场景",
+      "method": "NSGA-II v2",
+      "avg_satisfaction": 0.8602722680547901,
+      "min_satisfaction": 0.5444317510544988,
+      "user_count": 7,
+      "solve_time_sec": 1.7657589000009466,
+      "cache_stats": {
+        "cache_calls": 4368,
+        "cache_hits": 2949,
+        "cache_misses": 1419,
+        "unique_evaluations": 1419,
+        "cache_hit_rate": 0.6751373626373627,
+        "estimated_saved_evaluations": 2949,
+        "estimated_saved_ratio": 0.6751373626373627
+      },
+      "split": "all"
+    },
+    {
+      "scenario": "家庭健身场景",
+      "method": "简单取平均",
+      "avg_satisfaction": 0.9676918701307887,
+      "min_satisfaction": 0.9333318139050959,
+      "user_count": 3,
+      "solve_time_sec": 0.0002721999990171753,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "家庭健身场景",
+      "method": "优先级法",
+      "avg_satisfaction": 0.7842267319909064,
+      "min_satisfaction": 0.3736066952069072,
+      "user_count": 3,
+      "solve_time_sec": 0.00022620000163442455,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "家庭健身场景",
+      "method": "NSGA-II多目标优化",
+      "avg_satisfaction": 0.9629010072285423,
+      "min_satisfaction": 0.9389960650250463,
+      "user_count": 3,
+      "solve_time_sec": 0.8247916999971494,
+      "cache_stats": {
+        "cache_calls": 3040,
+        "cache_hits": 2055,
+        "cache_misses": 985,
+        "unique_evaluations": 985,
+        "cache_hit_rate": 0.6759868421052632,
+        "estimated_saved_evaluations": 2055,
+        "estimated_saved_ratio": 0.6759868421052632
+      },
+      "split": "all"
+    },
+    {
+      "scenario": "家庭健身场景",
+      "method": "NSGA-II(重启增强)",
+      "avg_satisfaction": 0.97017895995939,
+      "min_satisfaction": 0.958453543200364,
+      "user_count": 3,
+      "solve_time_sec": 3.3635097999977006,
+      "cache_stats": {
+        "cache_calls": 3040,
+        "cache_hits": 2058,
+        "cache_misses": 982,
+        "unique_evaluations": 982,
+        "cache_hit_rate": 0.6769736842105263,
+        "estimated_saved_evaluations": 2058,
+        "estimated_saved_ratio": 0.6769736842105263
+      },
+      "split": "all"
+    },
+    {
+      "scenario": "家庭健身场景",
+      "method": "NSGA-II v2",
+      "avg_satisfaction": 0.971440732604196,
+      "min_satisfaction": 0.960474761279702,
+      "user_count": 3,
+      "solve_time_sec": 1.5780008999972779,
+      "cache_stats": {
+        "cache_calls": 4368,
+        "cache_hits": 2968,
+        "cache_misses": 1400,
+        "unique_evaluations": 1400,
+        "cache_hit_rate": 0.6794871794871795,
+        "estimated_saved_evaluations": 2968,
+        "estimated_saved_ratio": 0.6794871794871795
+      },
+      "split": "all"
+    },
+    {
+      "scenario": "极端高温节能场景",
+      "method": "简单取平均",
+      "avg_satisfaction": 0.9231770110554802,
+      "min_satisfaction": 0.8540647144878669,
+      "user_count": 4,
+      "solve_time_sec": 0.00038829999903100543,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "极端高温节能场景",
+      "method": "优先级法",
+      "avg_satisfaction": 0.37899901320612445,
+      "min_satisfaction": 0.008255804267863723,
+      "user_count": 4,
+      "solve_time_sec": 0.00027180000324733555,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "极端高温节能场景",
+      "method": "NSGA-II多目标优化",
+      "avg_satisfaction": 0.9085161449827801,
+      "min_satisfaction": 0.8265957394402664,
+      "user_count": 4,
+      "solve_time_sec": 0.8483366000000387,
+      "cache_stats": {
+        "cache_calls": 3040,
+        "cache_hits": 2072,
+        "cache_misses": 968,
+        "unique_evaluations": 968,
+        "cache_hit_rate": 0.6815789473684211,
+        "estimated_saved_evaluations": 2072,
+        "estimated_saved_ratio": 0.6815789473684211
+      },
+      "split": "all"
+    },
+    {
+      "scenario": "极端高温节能场景",
+      "method": "NSGA-II(重启增强)",
+      "avg_satisfaction": 0.9133003813526517,
+      "min_satisfaction": 0.8552977822238657,
+      "user_count": 4,
+      "solve_time_sec": 3.4212496999971336,
+      "cache_stats": {
+        "cache_calls": 3040,
+        "cache_hits": 2055,
+        "cache_misses": 985,
+        "unique_evaluations": 985,
+        "cache_hit_rate": 0.6759868421052632,
+        "estimated_saved_evaluations": 2055,
+        "estimated_saved_ratio": 0.6759868421052632
+      },
+      "split": "all"
+    },
+    {
+      "scenario": "极端高温节能场景",
+      "method": "NSGA-II v2",
+      "avg_satisfaction": 0.9267572848828023,
+      "min_satisfaction": 0.8725945210977475,
+      "user_count": 4,
+      "solve_time_sec": 1.6206784999994852,
+      "cache_stats": {
+        "cache_calls": 4368,
+        "cache_hits": 2966,
+        "cache_misses": 1402,
+        "unique_evaluations": 1402,
+        "cache_hit_rate": 0.6790293040293041,
+        "estimated_saved_evaluations": 2966,
+        "estimated_saved_ratio": 0.6790293040293041
+      },
+      "split": "all"
+    },
+    {
+      "scenario": "家庭办公室场景",
+      "method": "简单取平均",
+      "avg_satisfaction": 0.9477195811859251,
+      "min_satisfaction": 0.9071346588045275,
+      "user_count": 4,
+      "solve_time_sec": 0.0002920000006270129,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "家庭办公室场景",
+      "method": "优先级法",
+      "avg_satisfaction": 0.908302584026662,
+      "min_satisfaction": 0.7190310280842902,
+      "user_count": 4,
+      "solve_time_sec": 0.0002638000005390495,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "家庭办公室场景",
+      "method": "NSGA-II多目标优化",
+      "avg_satisfaction": 0.9273162543957044,
+      "min_satisfaction": 0.8602348494952746,
+      "user_count": 4,
+      "solve_time_sec": 0.8541971999984526,
+      "cache_stats": {
+        "cache_calls": 3040,
+        "cache_hits": 2051,
+        "cache_misses": 989,
+        "unique_evaluations": 989,
+        "cache_hit_rate": 0.6746710526315789,
+        "estimated_saved_evaluations": 2051,
+        "estimated_saved_ratio": 0.6746710526315789
+      },
+      "split": "all"
+    },
+    {
+      "scenario": "家庭办公室场景",
+      "method": "NSGA-II(重启增强)",
+      "avg_satisfaction": 0.946404030809152,
+      "min_satisfaction": 0.9080147443689508,
+      "user_count": 4,
+      "solve_time_sec": 3.4524407999997493,
+      "cache_stats": {
+        "cache_calls": 3040,
+        "cache_hits": 2071,
+        "cache_misses": 969,
+        "unique_evaluations": 969,
+        "cache_hit_rate": 0.68125,
+        "estimated_saved_evaluations": 2071,
+        "estimated_saved_ratio": 0.68125
+      },
+      "split": "all"
+    },
+    {
+      "scenario": "家庭办公室场景",
+      "method": "NSGA-II v2",
+      "avg_satisfaction": 0.9485989995657941,
+      "min_satisfaction": 0.9147869167732645,
+      "user_count": 4,
+      "solve_time_sec": 1.6110226999990118,
+      "cache_stats": {
+        "cache_calls": 4368,
+        "cache_hits": 2974,
+        "cache_misses": 1394,
+        "unique_evaluations": 1394,
+        "cache_hit_rate": 0.6808608058608059,
+        "estimated_saved_evaluations": 2974,
+        "estimated_saved_ratio": 0.6808608058608059
+      },
+      "split": "all"
+    },
+    {
+      "scenario": "混合办公学习日场景",
+      "method": "简单取平均",
+      "avg_satisfaction": 0.80116702193068,
+      "min_satisfaction": 0.05689770260910856,
+      "user_count": 6,
+      "solve_time_sec": 0.0005395000007410999,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "混合办公学习日场景",
+      "method": "优先级法",
+      "avg_satisfaction": 0.44550393433308627,
+      "min_satisfaction": 0.03698502940636507,
+      "user_count": 6,
+      "solve_time_sec": 0.00037940000038361177,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "混合办公学习日场景",
+      "method": "NSGA-II多目标优化",
+      "avg_satisfaction": 0.657246349439135,
+      "min_satisfaction": 0.27672793090926284,
+      "user_count": 6,
+      "solve_time_sec": 0.9497977999999421,
+      "cache_stats": {
+        "cache_calls": 3040,
+        "cache_hits": 2052,
+        "cache_misses": 988,
+        "unique_evaluations": 988,
+        "cache_hit_rate": 0.675,
+        "estimated_saved_evaluations": 2052,
+        "estimated_saved_ratio": 0.675
+      },
+      "split": "all"
+    },
+    {
+      "scenario": "混合办公学习日场景",
+      "method": "NSGA-II(重启增强)",
+      "avg_satisfaction": 0.6653003600174001,
+      "min_satisfaction": 0.2899680309591432,
+      "user_count": 6,
+      "solve_time_sec": 3.8840815000003204,
+      "cache_stats": {
+        "cache_calls": 3040,
+        "cache_hits": 2052,
+        "cache_misses": 988,
+        "unique_evaluations": 988,
+        "cache_hit_rate": 0.675,
+        "estimated_saved_evaluations": 2052,
+        "estimated_saved_ratio": 0.675
+      },
+      "split": "all"
+    },
+    {
+      "scenario": "混合办公学习日场景",
+      "method": "NSGA-II v2",
+      "avg_satisfaction": 0.8138566155655423,
+      "min_satisfaction": 0.052818033194684116,
+      "user_count": 6,
+      "solve_time_sec": 1.7192971000004036,
+      "cache_stats": {
+        "cache_calls": 4368,
+        "cache_hits": 2952,
+        "cache_misses": 1416,
+        "unique_evaluations": 1416,
+        "cache_hit_rate": 0.6758241758241759,
+        "estimated_saved_evaluations": 2952,
+        "estimated_saved_ratio": 0.6758241758241759
+      },
+      "split": "all"
+    },
+    {
+      "scenario": "晨间赶时间场景",
+      "method": "简单取平均",
+      "avg_satisfaction": 0.9807966377375058,
+      "min_satisfaction": 0.9644988653745343,
+      "user_count": 3,
+      "solve_time_sec": 0.0002734000008786097,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "晨间赶时间场景",
+      "method": "优先级法",
+      "avg_satisfaction": 0.9790435428971037,
+      "min_satisfaction": 0.9568300595415525,
+      "user_count": 3,
+      "solve_time_sec": 0.00020309999672463164,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "晨间赶时间场景",
+      "method": "NSGA-II多目标优化",
+      "avg_satisfaction": 0.9814936851625328,
+      "min_satisfaction": 0.975855344325355,
+      "user_count": 3,
+      "solve_time_sec": 0.8283267999977397,
+      "cache_stats": {
+        "cache_calls": 3040,
+        "cache_hits": 2066,
+        "cache_misses": 974,
+        "unique_evaluations": 974,
+        "cache_hit_rate": 0.6796052631578947,
+        "estimated_saved_evaluations": 2066,
+        "estimated_saved_ratio": 0.6796052631578947
+      },
+      "split": "all"
+    },
+    {
+      "scenario": "晨间赶时间场景",
+      "method": "NSGA-II(重启增强)",
+      "avg_satisfaction": 0.9814528473649092,
+      "min_satisfaction": 0.9759030406788501,
+      "user_count": 3,
+      "solve_time_sec": 3.332863300001918,
+      "cache_stats": {
+        "cache_calls": 3040,
+        "cache_hits": 2084,
+        "cache_misses": 956,
+        "unique_evaluations": 956,
+        "cache_hit_rate": 0.6855263157894737,
+        "estimated_saved_evaluations": 2084,
+        "estimated_saved_ratio": 0.6855263157894737
+      },
+      "split": "all"
+    },
+    {
+      "scenario": "晨间赶时间场景",
+      "method": "NSGA-II v2",
+      "avg_satisfaction": 0.981859643932427,
+      "min_satisfaction": 0.9765042716013985,
+      "user_count": 3,
+      "solve_time_sec": 1.5169376000012562,
+      "cache_stats": {
+        "cache_calls": 4368,
+        "cache_hits": 2970,
+        "cache_misses": 1398,
+        "unique_evaluations": 1398,
+        "cache_hit_rate": 0.679945054945055,
+        "estimated_saved_evaluations": 2970,
+        "estimated_saved_ratio": 0.679945054945055
+      },
+      "split": "all"
+    },
+    {
+      "scenario": "家庭观影场景",
+      "method": "简单取平均",
+      "avg_satisfaction": 0.9810732898570068,
+      "min_satisfaction": 0.9674647379387138,
+      "user_count": 3,
+      "solve_time_sec": 0.0003775000004679896,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "家庭观影场景",
+      "method": "优先级法",
+      "avg_satisfaction": 0.9640255496502443,
+      "min_satisfaction": 0.9137917687090283,
+      "user_count": 3,
+      "solve_time_sec": 0.00022120000357972458,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "家庭观影场景",
+      "method": "NSGA-II多目标优化",
+      "avg_satisfaction": 0.97544046084264,
+      "min_satisfaction": 0.9713749156182285,
+      "user_count": 3,
+      "solve_time_sec": 0.8087835000005725,
+      "cache_stats": {
+        "cache_calls": 3040,
+        "cache_hits": 2078,
+        "cache_misses": 962,
+        "unique_evaluations": 962,
+        "cache_hit_rate": 0.6835526315789474,
+        "estimated_saved_evaluations": 2078,
+        "estimated_saved_ratio": 0.6835526315789474
+      },
+      "split": "all"
+    },
+    {
+      "scenario": "家庭观影场景",
+      "method": "NSGA-II(重启增强)",
+      "avg_satisfaction": 0.9798665800839018,
+      "min_satisfaction": 0.9781630035174843,
+      "user_count": 3,
+      "solve_time_sec": 3.348599799999647,
+      "cache_stats": {
+        "cache_calls": 3040,
+        "cache_hits": 2075,
+        "cache_misses": 965,
+        "unique_evaluations": 965,
+        "cache_hit_rate": 0.6825657894736842,
+        "estimated_saved_evaluations": 2075,
+        "estimated_saved_ratio": 0.6825657894736842
+      },
+      "split": "all"
+    },
+    {
+      "scenario": "家庭观影场景",
+      "method": "NSGA-II v2",
+      "avg_satisfaction": 0.9815938205477622,
+      "min_satisfaction": 0.9744999108031314,
+      "user_count": 3,
+      "solve_time_sec": 1.5230540000011388,
+      "cache_stats": {
+        "cache_calls": 4368,
+        "cache_hits": 2969,
+        "cache_misses": 1399,
+        "unique_evaluations": 1399,
+        "cache_hit_rate": 0.6797161172161172,
+        "estimated_saved_evaluations": 2969,
+        "estimated_saved_ratio": 0.6797161172161172
+      },
+      "split": "all"
+    },
+    {
+      "scenario": "三代同堂晚餐场景",
+      "method": "简单取平均",
+      "avg_satisfaction": 0.8840780874161016,
+      "min_satisfaction": 0.6918067613819585,
+      "user_count": 6,
+      "solve_time_sec": 0.0004850000004807953,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "三代同堂晚餐场景",
+      "method": "优先级法",
+      "avg_satisfaction": 0.7003034872705068,
+      "min_satisfaction": 0.018530481850321946,
+      "user_count": 6,
+      "solve_time_sec": 0.0003637000008893665,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "三代同堂晚餐场景",
+      "method": "NSGA-II多目标优化",
+      "avg_satisfaction": 0.839408217756454,
+      "min_satisfaction": 0.6171275068714278,
+      "user_count": 6,
+      "solve_time_sec": 0.920329299999139,
+      "cache_stats": {
+        "cache_calls": 3040,
+        "cache_hits": 2074,
+        "cache_misses": 966,
+        "unique_evaluations": 966,
+        "cache_hit_rate": 0.6822368421052631,
+        "estimated_saved_evaluations": 2074,
+        "estimated_saved_ratio": 0.6822368421052631
+      },
+      "split": "all"
+    },
+    {
+      "scenario": "三代同堂晚餐场景",
+      "method": "NSGA-II(重启增强)",
+      "avg_satisfaction": 0.854148577178536,
+      "min_satisfaction": 0.698341754076841,
+      "user_count": 6,
+      "solve_time_sec": 3.7151650999985577,
+      "cache_stats": {
+        "cache_calls": 3040,
+        "cache_hits": 2072,
+        "cache_misses": 968,
+        "unique_evaluations": 968,
+        "cache_hit_rate": 0.6815789473684211,
+        "estimated_saved_evaluations": 2072,
+        "estimated_saved_ratio": 0.6815789473684211
+      },
+      "split": "all"
+    },
+    {
+      "scenario": "三代同堂晚餐场景",
+      "method": "NSGA-II v2",
+      "avg_satisfaction": 0.8865266219279304,
+      "min_satisfaction": 0.7750223732284743,
+      "user_count": 6,
+      "solve_time_sec": 1.7311837000015657,
+      "cache_stats": {
+        "cache_calls": 4368,
+        "cache_hits": 2960,
+        "cache_misses": 1408,
+        "unique_evaluations": 1408,
+        "cache_hit_rate": 0.6776556776556777,
+        "estimated_saved_evaluations": 2960,
+        "estimated_saved_ratio": 0.6776556776556777
+      },
+      "split": "all"
+    },
+    {
+      "scenario": "深夜场景",
+      "method": "简单取平均",
+      "avg_satisfaction": 0.9958500531353638,
+      "min_satisfaction": 0.9958500531353638,
+      "user_count": 1,
+      "solve_time_sec": 0.00021860000197193585,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "深夜场景",
+      "method": "优先级法",
+      "avg_satisfaction": 0.9958500531353638,
+      "min_satisfaction": 0.9958500531353638,
+      "user_count": 1,
+      "solve_time_sec": 0.00016029999824240804,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "深夜场景",
+      "method": "NSGA-II多目标优化",
+      "avg_satisfaction": 0.9958008996615962,
+      "min_satisfaction": 0.9958008996615962,
+      "user_count": 1,
+      "solve_time_sec": 1.0546771999979683,
+      "cache_stats": {
+        "cache_calls": 3021,
+        "cache_hits": 2090,
+        "cache_misses": 931,
+        "unique_evaluations": 931,
+        "cache_hit_rate": 0.6918238993710691,
+        "estimated_saved_evaluations": 2090,
+        "estimated_saved_ratio": 0.6918238993710691
+      },
+      "split": "all"
+    },
+    {
+      "scenario": "深夜场景",
+      "method": "NSGA-II(重启增强)",
+      "avg_satisfaction": 0.9958418324108472,
+      "min_satisfaction": 0.9958418324108472,
+      "user_count": 1,
+      "solve_time_sec": 4.327948300000571,
+      "cache_stats": {
+        "cache_calls": 3021,
+        "cache_hits": 2092,
+        "cache_misses": 929,
+        "unique_evaluations": 929,
+        "cache_hit_rate": 0.6924859318106588,
+        "estimated_saved_evaluations": 2092,
+        "estimated_saved_ratio": 0.6924859318106588
+      },
+      "split": "all"
+    },
+    {
+      "scenario": "深夜场景",
+      "method": "NSGA-II v2",
+      "avg_satisfaction": 0.9958500531353638,
+      "min_satisfaction": 0.9958500531353638,
+      "user_count": 1,
+      "solve_time_sec": 2.349403899999743,
+      "cache_stats": {
+        "cache_calls": 4368,
+        "cache_hits": 3793,
+        "cache_misses": 575,
+        "unique_evaluations": 575,
+        "cache_hit_rate": 0.8683608058608059,
+        "estimated_saved_evaluations": 3793,
+        "estimated_saved_ratio": 0.8683608058608059
+      },
+      "split": "all"
+    },
+    {
+      "scenario": "家庭聚会场景",
+      "method": "简单取平均",
+      "avg_satisfaction": 0.8122012513146746,
+      "min_satisfaction": 0.31424075715058103,
+      "user_count": 4,
+      "solve_time_sec": 0.0003274000009696465,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "家庭聚会场景",
+      "method": "优先级法",
+      "avg_satisfaction": 0.7823034370281379,
+      "min_satisfaction": 0.19911619911705603,
+      "user_count": 4,
+      "solve_time_sec": 0.00026649999927030876,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "家庭聚会场景",
+      "method": "NSGA-II多目标优化",
+      "avg_satisfaction": 0.8659087867280758,
+      "min_satisfaction": 0.7889110614276645,
+      "user_count": 4,
+      "solve_time_sec": 0.8716117000003578,
+      "cache_stats": {
+        "cache_calls": 3040,
+        "cache_hits": 2063,
+        "cache_misses": 977,
+        "unique_evaluations": 977,
+        "cache_hit_rate": 0.6786184210526316,
+        "estimated_saved_evaluations": 2063,
+        "estimated_saved_ratio": 0.6786184210526316
+      },
+      "split": "all"
+    },
+    {
+      "scenario": "家庭聚会场景",
+      "method": "NSGA-II(重启增强)",
+      "avg_satisfaction": 0.8840230659506952,
+      "min_satisfaction": 0.7617594968527829,
+      "user_count": 4,
+      "solve_time_sec": 3.459729199999856,
+      "cache_stats": {
+        "cache_calls": 3040,
+        "cache_hits": 2073,
+        "cache_misses": 967,
+        "unique_evaluations": 967,
+        "cache_hit_rate": 0.6819078947368421,
+        "estimated_saved_evaluations": 2073,
+        "estimated_saved_ratio": 0.6819078947368421
+      },
+      "split": "all"
+    },
+    {
+      "scenario": "家庭聚会场景",
+      "method": "NSGA-II v2",
+      "avg_satisfaction": 0.9102618771673051,
+      "min_satisfaction": 0.8484266547672498,
+      "user_count": 4,
+      "solve_time_sec": 1.617713300001924,
+      "cache_stats": {
+        "cache_calls": 4368,
+        "cache_hits": 2960,
+        "cache_misses": 1408,
+        "unique_evaluations": 1408,
+        "cache_hit_rate": 0.6776556776556777,
+        "estimated_saved_evaluations": 2960,
+        "estimated_saved_ratio": 0.6776556776556777
+      },
+      "split": "all"
+    },
+    {
+      "scenario": "雨天宅家场景",
+      "method": "简单取平均",
+      "avg_satisfaction": 0.9884131613145591,
+      "min_satisfaction": 0.9863782697863238,
+      "user_count": 3,
+      "solve_time_sec": 0.0002886000002035871,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "雨天宅家场景",
+      "method": "优先级法",
+      "avg_satisfaction": 0.9852174145503415,
+      "min_satisfaction": 0.9752470331963853,
+      "user_count": 3,
+      "solve_time_sec": 0.00022760000138077885,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "雨天宅家场景",
+      "method": "NSGA-II多目标优化",
+      "avg_satisfaction": 0.9852081356393656,
+      "min_satisfaction": 0.9839688442083558,
+      "user_count": 3,
+      "solve_time_sec": 0.8345246999997471,
+      "cache_stats": {
+        "cache_calls": 3040,
+        "cache_hits": 2071,
+        "cache_misses": 969,
+        "unique_evaluations": 969,
+        "cache_hit_rate": 0.68125,
+        "estimated_saved_evaluations": 2071,
+        "estimated_saved_ratio": 0.68125
+      },
+      "split": "all"
+    },
+    {
+      "scenario": "雨天宅家场景",
+      "method": "NSGA-II(重启增强)",
+      "avg_satisfaction": 0.9880868963446926,
+      "min_satisfaction": 0.9862140167302522,
+      "user_count": 3,
+      "solve_time_sec": 3.4522600999989663,
+      "cache_stats": {
+        "cache_calls": 3040,
+        "cache_hits": 2061,
+        "cache_misses": 979,
+        "unique_evaluations": 979,
+        "cache_hit_rate": 0.6779605263157895,
+        "estimated_saved_evaluations": 2061,
+        "estimated_saved_ratio": 0.6779605263157895
+      },
+      "split": "all"
+    },
+    {
+      "scenario": "雨天宅家场景",
+      "method": "NSGA-II v2",
+      "avg_satisfaction": 0.9885252934088298,
+      "min_satisfaction": 0.9850284585479604,
+      "user_count": 3,
+      "solve_time_sec": 1.5773205000004964,
+      "cache_stats": {
+        "cache_calls": 4368,
+        "cache_hits": 2967,
+        "cache_misses": 1401,
+        "unique_evaluations": 1401,
+        "cache_hit_rate": 0.6792582417582418,
+        "estimated_saved_evaluations": 2967,
+        "estimated_saved_ratio": 0.6792582417582418
+      },
+      "split": "all"
+    },
+    {
+      "scenario": "学习专注场景",
+      "method": "简单取平均",
+      "avg_satisfaction": 0.9848623054905455,
+      "min_satisfaction": 0.9751163605699553,
+      "user_count": 3,
+      "solve_time_sec": 0.00023579999833600596,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "学习专注场景",
+      "method": "优先级法",
+      "avg_satisfaction": 0.9762747212139047,
+      "min_satisfaction": 0.9549605011848957,
+      "user_count": 3,
+      "solve_time_sec": 0.0002082999999402091,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "学习专注场景",
+      "method": "NSGA-II多目标优化",
+      "avg_satisfaction": 0.9840281211379253,
+      "min_satisfaction": 0.9799810726460703,
+      "user_count": 3,
+      "solve_time_sec": 0.8165785999990476,
+      "cache_stats": {
+        "cache_calls": 3040,
+        "cache_hits": 2073,
+        "cache_misses": 967,
+        "unique_evaluations": 967,
+        "cache_hit_rate": 0.6819078947368421,
+        "estimated_saved_evaluations": 2073,
+        "estimated_saved_ratio": 0.6819078947368421
+      },
+      "split": "all"
+    },
+    {
+      "scenario": "学习专注场景",
+      "method": "NSGA-II(重启增强)",
+      "avg_satisfaction": 0.9847252945001054,
+      "min_satisfaction": 0.9807022417856169,
+      "user_count": 3,
+      "solve_time_sec": 3.348452800000814,
+      "cache_stats": {
+        "cache_calls": 3040,
+        "cache_hits": 2085,
+        "cache_misses": 955,
+        "unique_evaluations": 955,
+        "cache_hit_rate": 0.6858552631578947,
+        "estimated_saved_evaluations": 2085,
+        "estimated_saved_ratio": 0.6858552631578947
+      },
+      "split": "all"
+    },
+    {
+      "scenario": "学习专注场景",
+      "method": "NSGA-II v2",
+      "avg_satisfaction": 0.9850930925100068,
+      "min_satisfaction": 0.9814326995498114,
+      "user_count": 3,
+      "solve_time_sec": 1.5316714000000502,
+      "cache_stats": {
+        "cache_calls": 4368,
+        "cache_hits": 2966,
+        "cache_misses": 1402,
+        "unique_evaluations": 1402,
+        "cache_hit_rate": 0.6790293040293041,
+        "estimated_saved_evaluations": 2966,
+        "estimated_saved_ratio": 0.6790293040293041
+      },
+      "split": "all"
+    },
+    {
+      "scenario": "外出度假场景",
+      "method": "简单取平均",
+      "avg_satisfaction": 0.9958500531353638,
+      "min_satisfaction": 0.9958500531353638,
+      "user_count": 1,
+      "solve_time_sec": 0.00019270000120741315,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "外出度假场景",
+      "method": "优先级法",
+      "avg_satisfaction": 0.9958500531353638,
+      "min_satisfaction": 0.9958500531353638,
+      "user_count": 1,
+      "solve_time_sec": 0.00013519999993150122,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "外出度假场景",
+      "method": "NSGA-II多目标优化",
+      "avg_satisfaction": 0.9955945772935614,
+      "min_satisfaction": 0.9955945772935614,
+      "user_count": 1,
+      "solve_time_sec": 1.1043924999976298,
+      "cache_stats": {
+        "cache_calls": 3021,
+        "cache_hits": 2053,
+        "cache_misses": 968,
+        "unique_evaluations": 968,
+        "cache_hit_rate": 0.6795762992386627,
+        "estimated_saved_evaluations": 2053,
+        "estimated_saved_ratio": 0.6795762992386627
+      },
+      "split": "all"
+    },
+    {
+      "scenario": "外出度假场景",
+      "method": "NSGA-II(重启增强)",
+      "avg_satisfaction": 0.995821638365353,
+      "min_satisfaction": 0.995821638365353,
+      "user_count": 1,
+      "solve_time_sec": 4.42575990000114,
+      "cache_stats": {
+        "cache_calls": 3021,
+        "cache_hits": 2067,
+        "cache_misses": 954,
+        "unique_evaluations": 954,
+        "cache_hit_rate": 0.6842105263157895,
+        "estimated_saved_evaluations": 2067,
+        "estimated_saved_ratio": 0.6842105263157895
+      },
+      "split": "all"
+    },
+    {
+      "scenario": "外出度假场景",
+      "method": "NSGA-II v2",
+      "avg_satisfaction": 0.9958500531353638,
+      "min_satisfaction": 0.9958500531353638,
+      "user_count": 1,
+      "solve_time_sec": 2.3153744000010192,
+      "cache_stats": {
+        "cache_calls": 4368,
+        "cache_hits": 3760,
+        "cache_misses": 608,
+        "unique_evaluations": 608,
+        "cache_hit_rate": 0.8608058608058609,
+        "estimated_saved_evaluations": 3760,
+        "estimated_saved_ratio": 0.8608058608058609
+      },
+      "split": "all"
+    },
+    {
+      "scenario": "周末大扫除场景",
+      "method": "简单取平均",
+      "avg_satisfaction": 0.9873699941265998,
+      "min_satisfaction": 0.9784996206165256,
+      "user_count": 3,
+      "solve_time_sec": 0.0002548000011302065,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "周末大扫除场景",
+      "method": "优先级法",
+      "avg_satisfaction": 0.9814302782344687,
+      "min_satisfaction": 0.9610093592805528,
+      "user_count": 3,
+      "solve_time_sec": 0.00021239999841782264,
+      "cache_stats": null,
+      "split": "all"
+    },
+    {
+      "scenario": "周末大扫除场景",
+      "method": "NSGA-II多目标优化",
+      "avg_satisfaction": 0.9863953479320805,
+      "min_satisfaction": 0.9829336005306628,
+      "user_count": 3,
+      "solve_time_sec": 0.812608200001705,
+      "cache_stats": {
+        "cache_calls": 3040,
+        "cache_hits": 2074,
+        "cache_misses": 966,
+        "unique_evaluations": 966,
+        "cache_hit_rate": 0.6822368421052631,
+        "estimated_saved_evaluations": 2074,
+        "estimated_saved_ratio": 0.6822368421052631
+      },
+      "split": "all"
+    },
+    {
+      "scenario": "周末大扫除场景",
+      "method": "NSGA-II(重启增强)",
+      "avg_satisfaction": 0.9870391685458276,
+      "min_satisfaction": 0.986240097284568,
+      "user_count": 3,
+      "solve_time_sec": 3.4101198999996996,
+      "cache_stats": {
+        "cache_calls": 3040,
+        "cache_hits": 2085,
+        "cache_misses": 955,
+        "unique_evaluations": 955,
+        "cache_hit_rate": 0.6858552631578947,
+        "estimated_saved_evaluations": 2085,
+        "estimated_saved_ratio": 0.6858552631578947
+      },
+      "split": "all"
+    },
+    {
+      "scenario": "周末大扫除场景",
+      "method": "NSGA-II v2",
+      "avg_satisfaction": 0.9877440123436442,
+      "min_satisfaction": 0.9836125981413179,
+      "user_count": 3,
+      "solve_time_sec": 1.5680723000004946,
+      "cache_stats": {
+        "cache_calls": 4368,
+        "cache_hits": 2965,
+        "cache_misses": 1403,
+        "unique_evaluations": 1403,
+        "cache_hit_rate": 0.6788003663003663,
+        "estimated_saved_evaluations": 2965,
+        "estimated_saved_ratio": 0.6788003663003663
+      },
+      "split": "all"
+    }
+  ],
+  "cache_overview_by_method": {
+    "NSGA-II多目标优化": {
+      "runs": 18,
+      "cache_calls": 54682,
+      "cache_hits": 37202,
+      "cache_misses": 17480,
+      "estimated_saved_evaluations": 37202,
+      "solve_time_sec_total": 15.81047929999113,
+      "cache_hit_rate": 0.6803335649756775,
+      "estimated_saved_ratio": 0.6803335649756775,
+      "avg_solve_time_sec": 0.8783599611106183
+    },
+    "NSGA-II(重启增强)": {
+      "runs": 18,
+      "cache_calls": 54682,
+      "cache_hits": 37263,
+      "cache_misses": 17419,
+      "estimated_saved_evaluations": 37263,
+      "solve_time_sec_total": 64.20141549999607,
+      "cache_hit_rate": 0.6814491057386343,
+      "estimated_saved_ratio": 0.6814491057386343,
+      "avg_solve_time_sec": 3.5667453055553375
+    },
+    "NSGA-II v2": {
+      "runs": 18,
+      "cache_calls": 78624,
+      "cache_hits": 54970,
+      "cache_misses": 23654,
+      "estimated_saved_evaluations": 54970,
+      "solve_time_sec_total": 30.316033500006597,
+      "cache_hit_rate": 0.6991503866503866,
+      "estimated_saved_ratio": 0.6991503866503866,
+      "avg_solve_time_sec": 1.6842240833336999
+    }
+  },
+  "split_metrics": {
+    "all": {
+      "简单取平均": {
+        "runs": 18,
+        "avg_satisfaction_sum": 16.796340831573566,
+        "min_satisfaction_sum": 14.17258269486143,
+        "solve_time_sec_sum": 0.0058526000029814895,
+        "avg_satisfaction_mean": 0.9331300461985315,
+        "min_satisfaction_mean": 0.7873657052700795,
+        "solve_time_sec_mean": 0.0003251444446100828
+      },
+      "优先级法": {
+        "runs": 18,
+        "avg_satisfaction_sum": 14.702801744007056,
+        "min_satisfaction_sum": 10.682983472571543,
+        "solve_time_sec_sum": 0.004612100008671405,
+        "avg_satisfaction_mean": 0.8168223191115032,
+        "min_satisfaction_mean": 0.5934990818095301,
+        "solve_time_sec_mean": 0.0002562277782595225
+      },
+      "NSGA-II多目标优化": {
+        "runs": 18,
+        "avg_satisfaction_sum": 16.612784284513957,
+        "min_satisfaction_sum": 15.164354275736143,
+        "solve_time_sec_sum": 15.81047929999113,
+        "avg_satisfaction_mean": 0.9229324602507754,
+        "min_satisfaction_mean": 0.8424641264297857,
+        "solve_time_sec_mean": 0.8783599611106183
+      },
+      "NSGA-II(重启增强)": {
+        "runs": 18,
+        "avg_satisfaction_sum": 16.68605388421677,
+        "min_satisfaction_sum": 15.536773447962458,
+        "solve_time_sec_sum": 64.20141549999607,
+        "avg_satisfaction_mean": 0.9270029935675983,
+        "min_satisfaction_mean": 0.8631540804423588,
+        "solve_time_sec_mean": 3.5667453055553375
+      },
+      "NSGA-II v2": {
+        "runs": 18,
+        "avg_satisfaction_sum": 16.969277013747483,
+        "min_satisfaction_sum": 15.455385324770042,
+        "solve_time_sec_sum": 30.316033500006597,
+        "avg_satisfaction_mean": 0.9427376118748602,
+        "min_satisfaction_mean": 0.8586325180427801,
+        "solve_time_sec_mean": 1.6842240833336999
+      }
+    }
+  }
+}

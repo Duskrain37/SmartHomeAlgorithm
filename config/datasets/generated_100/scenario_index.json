@@ -1,0 +1,707 @@
+{
+  "version": 1,
+  "description": "Scenario index for dataset split management.",
+  "seed": 2026,
+  "scenarios": [
+    {
+      "sample_id": "scene-0001",
+      "scenario_name": "synthetic_baby_care_0085",
+      "split": "train",
+      "template_id": "baby_care",
+      "source": "D:/一些资料/智能家居/code/project/config/datasets/generated_100/scenarios/synthetic_baby_care_0085.json"
+    },
+    {
+      "sample_id": "scene-0002",
+      "scenario_name": "synthetic_family_daily_0008",
+      "split": "train",
+      "template_id": "family_daily",
+      "source": "D:/一些资料/智能家居/code/project/config/datasets/generated_100/scenarios/synthetic_family_daily_0008.json"
+    },
+    {
+      "sample_id": "scene-0003",
+      "scenario_name": "synthetic_away_mode_0040",
+      "split": "train",
+      "template_id": "away_mode",
+      "source": "D:/一些资料/智能家居/code/project/config/datasets/generated_100/scenarios/synthetic_away_mode_0040.json"
+    },
+    {
+      "sample_id": "scene-0004",
+      "scenario_name": "synthetic_elderly_support_0094",
+      "split": "test",
+      "template_id": "elderly_support",
+      "source": "D:/一些资料/智能家居/code/project/config/datasets/generated_100/scenarios/synthetic_elderly_support_0094.json"
+    },
+    {
+      "sample_id": "scene-0005",
+      "scenario_name": "synthetic_baby_care_0021",
+      "split": "train",
+      "template_id": "baby_care",
+      "source": "D:/一些资料/智能家居/code/project/config/datasets/generated_100/scenarios/synthetic_baby_care_0021.json"
+    },
+    {
+      "sample_id": "scene-0006",
+      "scenario_name": "synthetic_weather_energy_0044",
+      "split": "train",
+      "template_id": "weather_energy",
+      "source": "D:/一些资料/智能家居/code/project/config/datasets/generated_100/scenarios/synthetic_weather_energy_0044.json"
+    },
+    {
+      "sample_id": "scene-0007",
+      "scenario_name": "synthetic_away_mode_0017",
+      "split": "train",
+      "template_id": "away_mode",
+      "source": "D:/一些资料/智能家居/code/project/config/datasets/generated_100/scenarios/synthetic_away_mode_0017.json"
+    },
+    {
+      "sample_id": "scene-0008",
+      "scenario_name": "synthetic_baby_care_0080",
+      "split": "train",
+      "template_id": "baby_care",
+      "source": "D:/一些资料/智能家居/code/project/config/datasets/generated_100/scenarios/synthetic_baby_care_0080.json"
+    },
+    {
+      "sample_id": "scene-0009",
+      "scenario_name": "synthetic_away_mode_0032",
+      "split": "train",
+      "template_id": "away_mode",
+      "source": "D:/一些资料/智能家居/code/project/config/datasets/generated_100/scenarios/synthetic_away_mode_0032.json"
+    },
+    {
+      "sample_id": "scene-0010",
+      "scenario_name": "synthetic_baby_care_0045",
+      "split": "val",
+      "template_id": "baby_care",
+      "source": "D:/一些资料/智能家居/code/project/config/datasets/generated_100/scenarios/synthetic_baby_care_0045.json"
+    },
+    {
+      "sample_id": "scene-0011",
+      "scenario_name": "synthetic_elderly_support_0099",
+      "split": "train",
+      "template_id": "elderly_support",
+      "source": "D:/一些资料/智能家居/code/project/config/datasets/generated_100/scenarios/synthetic_elderly_support_0099.json"
+    },
+    {
+      "sample_id": "scene-0012",
+      "scenario_name": "synthetic_elderly_support_0006",
+      "split": "train",
+      "template_id": "elderly_support",
+      "source": "D:/一些资料/智能家居/code/project/config/datasets/generated_100/scenarios/synthetic_elderly_support_0006.json"
+    },
+    {
+      "sample_id": "scene-0013",
+      "scenario_name": "synthetic_social_event_0075",
+      "split": "train",
+      "template_id": "social_event",
+      "source": "D:/一些资料/智能家居/code/project/config/datasets/generated_100/scenarios/synthetic_social_event_0075.json"
+    },
+    {
+      "sample_id": "scene-0014",
+      "scenario_name": "synthetic_family_daily_0034",
+      "split": "val",
+      "template_id": "family_daily",
+      "source": "D:/一些资料/智能家居/code/project/config/datasets/generated_100/scenarios/synthetic_family_daily_0034.json"
+    },
+    {
+      "sample_id": "scene-0015",
+      "scenario_name": "synthetic_weather_energy_0084",
+      "split": "train",
+      "template_id": "weather_energy",
+      "source": "D:/一些资料/智能家居/code/project/config/datasets/generated_100/scenarios/synthetic_weather_energy_0084.json"
+    },
+    {
+      "sample_id": "scene-0016",
+      "scenario_name": "synthetic_elderly_support_0014",
+      "split": "val",
+      "template_id": "elderly_support",
+      "source": "D:/一些资料/智能家居/code/project/config/datasets/generated_100/scenarios/synthetic_elderly_support_0014.json"
+    },
+    {
+      "sample_id": "scene-0017",
+      "scenario_name": "synthetic_elderly_support_0030",
+      "split": "train",
+      "template_id": "elderly_support",
+      "source": "D:/一些资料/智能家居/code/project/config/datasets/generated_100/scenarios/synthetic_elderly_support_0030.json"
+    },
+    {
+      "sample_id": "scene-0018",
+      "scenario_name": "synthetic_fitness_0071",
+      "split": "val",
+      "template_id": "fitness",
+      "source": "D:/一些资料/智能家居/code/project/config/datasets/generated_100/scenarios/synthetic_fitness_0071.json"
+    },
+    {
+      "sample_id": "scene-0019",
+      "scenario_name": "synthetic_fitness_0018",
+      "split": "val",
+      "template_id": "fitness",
+      "source": "D:/一些资料/智能家居/code/project/config/datasets/generated_100/scenarios/synthetic_fitness_0018.json"
+    },
+    {
+      "sample_id": "scene-0020",
+      "scenario_name": "synthetic_weather_energy_0092",
+      "split": "val",
+      "template_id": "weather_energy",
+      "source": "D:/一些资料/智能家居/code/project/config/datasets/generated_100/scenarios/synthetic_weather_energy_0092.json"
+    },
+    {
+      "sample_id": "scene-0021",
+      "scenario_name": "synthetic_work_study_0050",
+      "split": "train",
+      "template_id": "work_study",
+      "source": "D:/一些资料/智能家居/code/project/config/datasets/generated_100/scenarios/synthetic_work_study_0050.json"
+    },
+    {
+      "sample_id": "scene-0022",
+      "scenario_name": "synthetic_elderly_support_0027",
+      "split": "test",
+      "template_id": "elderly_support",
+      "source": "D:/一些资料/智能家居/code/project/config/datasets/generated_100/scenarios/synthetic_elderly_support_0027.json"
+    },
+    {
+      "sample_id": "scene-0023",
+      "scenario_name": "synthetic_family_daily_0049",
+      "split": "train",
+      "template_id": "family_daily",
+      "source": "D:/一些资料/智能家居/code/project/config/datasets/generated_100/scenarios/synthetic_family_daily_0049.json"
+    },
+    {
+      "sample_id": "scene-0024",
+      "scenario_name": "synthetic_baby_care_0093",
+      "split": "val",
+      "template_id": "baby_care",
+      "source": "D:/一些资料/智能家居/code/project/config/datasets/generated_100/scenarios/synthetic_baby_care_0093.json"
+    },
+    {
+      "sample_id": "scene-0025",
+      "scenario_name": "synthetic_away_mode_0048",
+      "split": "train",
+      "template_id": "away_mode",
+      "source": "D:/一些资料/智能家居/code/project/config/datasets/generated_100/scenarios/synthetic_away_mode_0048.json"
+    },
+    {
+      "sample_id": "scene-0026",
+      "scenario_name": "synthetic_social_event_0019",
+      "split": "val",
+      "template_id": "social_event",
+      "source": "D:/一些资料/智能家居/code/project/config/datasets/generated_100/scenarios/synthetic_social_event_0019.json"
+    },
+    {
+      "sample_id": "scene-0027",
+      "scenario_name": "synthetic_social_event_0043",
+      "split": "train",
+      "template_id": "social_event",
+      "source": "D:/一些资料/智能家居/code/project/config/datasets/generated_100/scenarios/synthetic_social_event_0043.json"
+    },
+    {
+      "sample_id": "scene-0028",
+      "scenario_name": "synthetic_work_study_0074",
+      "split": "train",
+      "template_id": "work_study",
+      "source": "D:/一些资料/智能家居/code/project/config/datasets/generated_100/scenarios/synthetic_work_study_0074.json"
+    },
+    {
+      "sample_id": "scene-0029",
+      "scenario_name": "synthetic_family_daily_0041",
+      "split": "train",
+      "template_id": "family_daily",
+      "source": "D:/一些资料/智能家居/code/project/config/datasets/generated_100/scenarios/synthetic_family_daily_0041.json"
+    },
+    {
+      "sample_id": "scene-0030",
+      "scenario_name": "synthetic_family_daily_0100",
+      "split": "test",
+      "template_id": "family_daily",
+      "source": "D:/一些资料/智能家居/code/project/config/datasets/generated_100/scenarios/synthetic_family_daily_0100.json"
+    },
+    {
+      "sample_id": "scene-0031",
+      "scenario_name": "synthetic_away_mode_0023",
+      "split": "test",
+      "template_id": "away_mode",
+      "source": "D:/一些资料/智能家居/code/project/config/datasets/generated_100/scenarios/synthetic_away_mode_0023.json"
+    },
+    {
+      "sample_id": "scene-0032",
+      "scenario_name": "synthetic_fitness_0079",
+      "split": "test",
+      "template_id": "fitness",
+      "source": "D:/一些资料/智能家居/code/project/config/datasets/generated_100/scenarios/synthetic_fitness_0079.json"
+    },
+    {
+      "sample_id": "scene-0033",
+      "scenario_name": "synthetic_fitness_0047",
+      "split": "train",
+      "template_id": "fitness",
+      "source": "D:/一些资料/智能家居/code/project/config/datasets/generated_100/scenarios/synthetic_fitness_0047.json"
+    },
+    {
+      "sample_id": "scene-0034",
+      "scenario_name": "synthetic_work_study_0020",
+      "split": "train",
+      "template_id": "work_study",
+      "source": "D:/一些资料/智能家居/code/project/config/datasets/generated_100/scenarios/synthetic_work_study_0020.json"
+    },
+    {
+      "sample_id": "scene-0035",
+      "scenario_name": "synthetic_weather_energy_0068",
+      "split": "train",
+      "template_id": "weather_energy",
+      "source": "D:/一些资料/智能家居/code/project/config/datasets/generated_100/scenarios/synthetic_weather_energy_0068.json"
+    },
+    {
+      "sample_id": "scene-0036",
+      "scenario_name": "synthetic_fitness_0039",
+      "split": "train",
+      "template_id": "fitness",
+      "source": "D:/一些资料/智能家居/code/project/config/datasets/generated_100/scenarios/synthetic_fitness_0039.json"
+    },
+    {
+      "sample_id": "scene-0037",
+      "scenario_name": "synthetic_family_daily_0097",
+      "split": "val",
+      "template_id": "family_daily",
+      "source": "D:/一些资料/智能家居/code/project/config/datasets/generated_100/scenarios/synthetic_family_daily_0097.json"
+    },
+    {
+      "sample_id": "scene-0038",
+      "scenario_name": "synthetic_baby_care_0004",
+      "split": "test",
+      "template_id": "baby_care",
+      "source": "D:/一些资料/智能家居/code/project/config/datasets/generated_100/scenarios/synthetic_baby_care_0004.json"
+    },
+    {
+      "sample_id": "scene-0039",
+      "scenario_name": "synthetic_work_study_0066",
+      "split": "val",
+      "template_id": "work_study",
+      "source": "D:/一些资料/智能家居/code/project/config/datasets/generated_100/scenarios/synthetic_work_study_0066.json"
+    },
+    {
+      "sample_id": "scene-0040",
+      "scenario_name": "synthetic_elderly_support_0086",
+      "split": "train",
+      "template_id": "elderly_support",
+      "source": "D:/一些资料/智能家居/code/project/config/datasets/generated_100/scenarios/synthetic_elderly_support_0086.json"
+    },
+    {
+      "sample_id": "scene-0041",
+      "scenario_name": "synthetic_baby_care_0053",
+      "split": "train",
+      "template_id": "baby_care",
+      "source": "D:/一些资料/智能家居/code/project/config/datasets/generated_100/scenarios/synthetic_baby_care_0053.json"
+    },
+    {
+      "sample_id": "scene-0042",
+      "scenario_name": "synthetic_elderly_support_0037",
+      "split": "train",
+      "template_id": "elderly_support",
+      "source": "D:/一些资料/智能家居/code/project/config/datasets/generated_100/scenarios/synthetic_elderly_support_0037.json"
+    },
+    {
+      "sample_id": "scene-0043",
+      "scenario_name": "synthetic_weather_energy_0076",
+      "split": "train",
+      "template_id": "weather_energy",
+      "source": "D:/一些资料/智能家居/code/project/config/datasets/generated_100/scenarios/synthetic_weather_energy_0076.json"
+    },
+    {
+      "sample_id": "scene-0044",
+      "scenario_name": "synthetic_fitness_0095",
+      "split": "train",
+      "template_id": "fitness",
+      "source": "D:/一些资料/智能家居/code/project/config/datasets/generated_100/scenarios/synthetic_fitness_0095.json"
+    },
+    {
+      "sample_id": "scene-0045",
+      "scenario_name": "synthetic_weather_energy_0060",
+      "split": "val",
+      "template_id": "weather_energy",
+      "source": "D:/一些资料/智能家居/code/project/config/datasets/generated_100/scenarios/synthetic_weather_energy_0060.json"
+    },
+    {
+      "sample_id": "scene-0046",
+      "scenario_name": "synthetic_weather_energy_0090",
+      "split": "train",
+      "template_id": "weather_energy",
+      "source": "D:/一些资料/智能家居/code/project/config/datasets/generated_100/scenarios/synthetic_weather_energy_0090.json"
+    },
+    {
+      "sample_id": "scene-0047",
+      "scenario_name": "synthetic_baby_care_0077",
+      "split": "test",
+      "template_id": "baby_care",
+      "source": "D:/一些资料/智能家居/code/project/config/datasets/generated_100/scenarios/synthetic_baby_care_0077.json"
+    },
+    {
+      "sample_id": "scene-0048",
+      "scenario_name": "synthetic_elderly_support_0054",
+      "split": "train",
+      "template_id": "elderly_support",
+      "source": "D:/一些资料/智能家居/code/project/config/datasets/generated_100/scenarios/synthetic_elderly_support_0054.json"
+    },
+    {
+      "sample_id": "scene-0049",
+      "scenario_name": "synthetic_social_event_0046",
+      "split": "train",
+      "template_id": "social_event",
+      "source": "D:/一些资料/智能家居/code/project/config/datasets/generated_100/scenarios/synthetic_social_event_0046.json"
+    },
+    {
+      "sample_id": "scene-0050",
+      "scenario_name": "synthetic_fitness_0015",
+      "split": "train",
+      "template_id": "fitness",
+      "source": "D:/一些资料/智能家居/code/project/config/datasets/generated_100/scenarios/synthetic_fitness_0015.json"
+    },
+    {
+      "sample_id": "scene-0051",
+      "scenario_name": "synthetic_fitness_0087",
+      "split": "train",
+      "template_id": "fitness",
+      "source": "D:/一些资料/智能家居/code/project/config/datasets/generated_100/scenarios/synthetic_fitness_0087.json"
+    },
+    {
+      "sample_id": "scene-0052",
+      "scenario_name": "synthetic_elderly_support_0038",
+      "split": "val",
+      "template_id": "elderly_support",
+      "source": "D:/一些资料/智能家居/code/project/config/datasets/generated_100/scenarios/synthetic_elderly_support_0038.json"
+    },
+    {
+      "sample_id": "scene-0053",
+      "scenario_name": "synthetic_social_event_0062",
+      "split": "train",
+      "template_id": "social_event",
+      "source": "D:/一些资料/智能家居/code/project/config/datasets/generated_100/scenarios/synthetic_social_event_0062.json"
+    },
+    {
+      "sample_id": "scene-0054",
+      "scenario_name": "synthetic_work_study_0026",
+      "split": "test",
+      "template_id": "work_study",
+      "source": "D:/一些资料/智能家居/code/project/config/datasets/generated_100/scenarios/synthetic_work_study_0026.json"
+    },
+    {
+      "sample_id": "scene-0055",
+      "scenario_name": "synthetic_family_daily_0001",
+      "split": "train",
+      "template_id": "family_daily",
+      "source": "D:/一些资料/智能家居/code/project/config/datasets/generated_100/scenarios/synthetic_family_daily_0001.json"
+    },
+    {
+      "sample_id": "scene-0056",
+      "scenario_name": "synthetic_work_study_0058",
+      "split": "train",
+      "template_id": "work_study",
+      "source": "D:/一些资料/智能家居/code/project/config/datasets/generated_100/scenarios/synthetic_work_study_0058.json"
+    },
+    {
+      "sample_id": "scene-0057",
+      "scenario_name": "synthetic_fitness_0007",
+      "split": "test",
+      "template_id": "fitness",
+      "source": "D:/一些资料/智能家居/code/project/config/datasets/generated_100/scenarios/synthetic_fitness_0007.json"
+    },
+    {
+      "sample_id": "scene-0058",
+      "scenario_name": "synthetic_family_daily_0033",
+      "split": "train",
+      "template_id": "family_daily",
+      "source": "D:/一些资料/智能家居/code/project/config/datasets/generated_100/scenarios/synthetic_family_daily_0033.json"
+    },
+    {
+      "sample_id": "scene-0059",
+      "scenario_name": "synthetic_away_mode_0096",
+      "split": "train",
+      "template_id": "away_mode",
+      "source": "D:/一些资料/智能家居/code/project/config/datasets/generated_100/scenarios/synthetic_away_mode_0096.json"
+    },
+    {
+      "sample_id": "scene-0060",
+      "scenario_name": "synthetic_social_event_0059",
+      "split": "train",
+      "template_id": "social_event",
+      "source": "D:/一些资料/智能家居/code/project/config/datasets/generated_100/scenarios/synthetic_social_event_0059.json"
+    },
+    {
+      "sample_id": "scene-0061",
+      "scenario_name": "synthetic_family_daily_0065",
+      "split": "train",
+      "template_id": "family_daily",
+      "source": "D:/一些资料/智能家居/code/project/config/datasets/generated_100/scenarios/synthetic_family_daily_0065.json"
+    },
+    {
+      "sample_id": "scene-0062",
+      "scenario_name": "synthetic_work_study_0082",
+      "split": "train",
+      "template_id": "work_study",
+      "source": "D:/一些资料/智能家居/code/project/config/datasets/generated_100/scenarios/synthetic_work_study_0082.json"
+    },
+    {
+      "sample_id": "scene-0063",
+      "scenario_name": "synthetic_work_study_0042",
+      "split": "train",
+      "template_id": "work_study",
+      "source": "D:/一些资料/智能家居/code/project/config/datasets/generated_100/scenarios/synthetic_work_study_0042.json"
+    },
+    {
+      "sample_id": "scene-0064",
+      "scenario_name": "synthetic_away_mode_0029",
+      "split": "train",
+      "template_id": "away_mode",
+      "source": "D:/一些资料/智能家居/code/project/config/datasets/generated_100/scenarios/synthetic_away_mode_0029.json"
+    },
+    {
+      "sample_id": "scene-0065",
+      "scenario_name": "synthetic_weather_energy_0051",
+      "split": "test",
+      "template_id": "weather_energy",
+      "source": "D:/一些资料/智能家居/code/project/config/datasets/generated_100/scenarios/synthetic_weather_energy_0051.json"
+    },
+    {
+      "sample_id": "scene-0066",
+      "scenario_name": "synthetic_elderly_support_0022",
+      "split": "train",
+      "template_id": "elderly_support",
+      "source": "D:/一些资料/智能家居/code/project/config/datasets/generated_100/scenarios/synthetic_elderly_support_0022.json"
+    },
+    {
+      "sample_id": "scene-0067",
+      "scenario_name": "synthetic_away_mode_0072",
+      "split": "val",
+      "template_id": "away_mode",
+      "source": "D:/一些资料/智能家居/code/project/config/datasets/generated_100/scenarios/synthetic_away_mode_0072.json"
+    },
+    {
+      "sample_id": "scene-0068",
+      "scenario_name": "synthetic_baby_care_0070",
+      "split": "train",
+      "template_id": "baby_care",
+      "source": "D:/一些资料/智能家居/code/project/config/datasets/generated_100/scenarios/synthetic_baby_care_0070.json"
+    },
+    {
+      "sample_id": "scene-0069",
+      "scenario_name": "synthetic_away_mode_0061",
+      "split": "train",
+      "template_id": "away_mode",
+      "source": "D:/一些资料/智能家居/code/project/config/datasets/generated_100/scenarios/synthetic_away_mode_0061.json"
+    },
+    {
+      "sample_id": "scene-0070",
+      "scenario_name": "synthetic_social_event_0003",
+      "split": "train",
+      "template_id": "social_event",
+      "source": "D:/一些资料/智能家居/code/project/config/datasets/generated_100/scenarios/synthetic_social_event_0003.json"
+    },
+    {
+      "sample_id": "scene-0071",
+      "scenario_name": "synthetic_family_daily_0028",
+      "split": "train",
+      "template_id": "family_daily",
+      "source": "D:/一些资料/智能家居/code/project/config/datasets/generated_100/scenarios/synthetic_family_daily_0028.json"
+    },
+    {
+      "sample_id": "scene-0072",
+      "scenario_name": "synthetic_family_daily_0057",
+      "split": "train",
+      "template_id": "family_daily",
+      "source": "D:/一些资料/智能家居/code/project/config/datasets/generated_100/scenarios/synthetic_family_daily_0057.json"
+    },
+    {
+      "sample_id": "scene-0073",
+      "scenario_name": "synthetic_weather_energy_0036",
+      "split": "train",
+      "template_id": "weather_energy",
+      "source": "D:/一些资料/智能家居/code/project/config/datasets/generated_100/scenarios/synthetic_weather_energy_0036.json"
+    },
+    {
+      "sample_id": "scene-0074",
+      "scenario_name": "synthetic_social_event_0083",
+      "split": "train",
+      "template_id": "social_event",
+      "source": "D:/一些资料/智能家居/code/project/config/datasets/generated_100/scenarios/synthetic_social_event_0083.json"
+    },
+    {
+      "sample_id": "scene-0075",
+      "scenario_name": "synthetic_away_mode_0088",
+      "split": "test",
+      "template_id": "away_mode",
+      "source": "D:/一些资料/智能家居/code/project/config/datasets/generated_100/scenarios/synthetic_away_mode_0088.json"
+    },
+    {
+      "sample_id": "scene-0076",
+      "scenario_name": "synthetic_family_daily_0025",
+      "split": "val",
+      "template_id": "family_daily",
+      "source": "D:/一些资料/智能家居/code/project/config/datasets/generated_100/scenarios/synthetic_family_daily_0025.json"
+    },
+    {
+      "sample_id": "scene-0077",
+      "scenario_name": "synthetic_work_study_0010",
+      "split": "val",
+      "template_id": "work_study",
+      "source": "D:/一些资料/智能家居/code/project/config/datasets/generated_100/scenarios/synthetic_work_study_0010.json"
+    },
+    {
+      "sample_id": "scene-0078",
+      "scenario_name": "synthetic_away_mode_0064",
+      "split": "train",
+      "template_id": "away_mode",
+      "source": "D:/一些资料/智能家居/code/project/config/datasets/generated_100/scenarios/synthetic_away_mode_0064.json"
+    },
+    {
+      "sample_id": "scene-0079",
+      "scenario_name": "synthetic_work_study_0098",
+      "split": "test",
+      "template_id": "work_study",
+      "source": "D:/一些资料/智能家居/code/project/config/datasets/generated_100/scenarios/synthetic_work_study_0098.json"
+    },
+    {
+      "sample_id": "scene-0080",
+      "scenario_name": "synthetic_away_mode_0016",
+      "split": "train",
+      "template_id": "away_mode",
+      "source": "D:/一些资料/智能家居/code/project/config/datasets/generated_100/scenarios/synthetic_away_mode_0016.json"
+    },
+    {
+      "sample_id": "scene-0081",
+      "scenario_name": "synthetic_elderly_support_0091",
+      "split": "train",
+      "template_id": "elderly_support",
+      "source": "D:/一些资料/智能家居/code/project/config/datasets/generated_100/scenarios/synthetic_elderly_support_0091.json"
+    },
+    {
+      "sample_id": "scene-0082",
+      "scenario_name": "synthetic_fitness_0067",
+      "split": "train",
+      "template_id": "fitness",
+      "source": "D:/一些资料/智能家居/code/project/config/datasets/generated_100/scenarios/synthetic_fitness_0067.json"
+    },
+    {
+      "sample_id": "scene-0083",
+      "scenario_name": "synthetic_away_mode_0024",
+      "split": "val",
+      "template_id": "away_mode",
+      "source": "D:/一些资料/智能家居/code/project/config/datasets/generated_100/scenarios/synthetic_away_mode_0024.json"
+    },
+    {
+      "sample_id": "scene-0084",
+      "scenario_name": "synthetic_social_event_0011",
+      "split": "val",
+      "template_id": "social_event",
+      "source": "D:/一些资料/智能家居/code/project/config/datasets/generated_100/scenarios/synthetic_social_event_0011.json"
+    },
+    {
+      "sample_id": "scene-0085",
+      "scenario_name": "synthetic_work_study_0078",
+      "split": "train",
+      "template_id": "work_study",
+      "source": "D:/一些资料/智能家居/code/project/config/datasets/generated_100/scenarios/synthetic_work_study_0078.json"
+    },
+    {
+      "sample_id": "scene-0086",
+      "scenario_name": "synthetic_family_daily_0081",
+      "split": "train",
+      "template_id": "family_daily",
+      "source": "D:/一些资料/智能家居/code/project/config/datasets/generated_100/scenarios/synthetic_family_daily_0081.json"
+    },
+    {
+      "sample_id": "scene-0087",
+      "scenario_name": "synthetic_fitness_0063",
+      "split": "train",
+      "template_id": "fitness",
+      "source": "D:/一些资料/智能家居/code/project/config/datasets/generated_100/scenarios/synthetic_fitness_0063.json"
+    },
+    {
+      "sample_id": "scene-0088",
+      "scenario_name": "synthetic_social_event_0035",
+      "split": "test",
+      "template_id": "social_event",
+      "source": "D:/一些资料/智能家居/code/project/config/datasets/generated_100/scenarios/synthetic_social_event_0035.json"
+    },
+    {
+      "sample_id": "scene-0089",
+      "scenario_name": "synthetic_baby_care_0069",
+      "split": "train",
+      "template_id": "baby_care",
+      "source": "D:/一些资料/智能家居/code/project/config/datasets/generated_100/scenarios/synthetic_baby_care_0069.json"
+    },
+    {
+      "sample_id": "scene-0090",
+      "scenario_name": "synthetic_baby_care_0005",
+      "split": "train",
+      "template_id": "baby_care",
+      "source": "D:/一些资料/智能家居/code/project/config/datasets/generated_100/scenarios/synthetic_baby_care_0005.json"
+    },
+    {
+      "sample_id": "scene-0091",
+      "scenario_name": "synthetic_weather_energy_0012",
+      "split": "train",
+      "template_id": "weather_energy",
+      "source": "D:/一些资料/智能家居/code/project/config/datasets/generated_100/scenarios/synthetic_weather_energy_0012.json"
+    },
+    {
+      "sample_id": "scene-0092",
+      "scenario_name": "synthetic_baby_care_0013",
+      "split": "train",
+      "template_id": "baby_care",
+      "source": "D:/一些资料/智能家居/code/project/config/datasets/generated_100/scenarios/synthetic_baby_care_0013.json"
+    },
+    {
+      "sample_id": "scene-0093",
+      "scenario_name": "synthetic_family_daily_0073",
+      "split": "train",
+      "template_id": "family_daily",
+      "source": "D:/一些资料/智能家居/code/project/config/datasets/generated_100/scenarios/synthetic_family_daily_0073.json"
+    },
+    {
+      "sample_id": "scene-0094",
+      "scenario_name": "synthetic_baby_care_0052",
+      "split": "train",
+      "template_id": "baby_care",
+      "source": "D:/一些资料/智能家居/code/project/config/datasets/generated_100/scenarios/synthetic_baby_care_0052.json"
+    },
+    {
+      "sample_id": "scene-0095",
+      "scenario_name": "synthetic_family_daily_0089",
+      "split": "train",
+      "template_id": "family_daily",
+      "source": "D:/一些资料/智能家居/code/project/config/datasets/generated_100/scenarios/synthetic_family_daily_0089.json"
+    },
+    {
+      "sample_id": "scene-0096",
+      "scenario_name": "synthetic_family_daily_0055",
+      "split": "test",
+      "template_id": "family_daily",
+      "source": "D:/一些资料/智能家居/code/project/config/datasets/generated_100/scenarios/synthetic_family_daily_0055.json"
+    },
+    {
+      "sample_id": "scene-0097",
+      "scenario_name": "synthetic_fitness_0031",
+      "split": "train",
+      "template_id": "fitness",
+      "source": "D:/一些资料/智能家居/code/project/config/datasets/generated_100/scenarios/synthetic_fitness_0031.json"
+    },
+    {
+      "sample_id": "scene-0098",
+      "scenario_name": "synthetic_away_mode_0056",
+      "split": "train",
+      "template_id": "away_mode",
+      "source": "D:/一些资料/智能家居/code/project/config/datasets/generated_100/scenarios/synthetic_away_mode_0056.json"
+    },
+    {
+      "sample_id": "scene-0099",
+      "scenario_name": "synthetic_work_study_0002",
+      "split": "train",
+      "template_id": "work_study",
+      "source": "D:/一些资料/智能家居/code/project/config/datasets/generated_100/scenarios/synthetic_work_study_0002.json"
+    },
+    {
+      "sample_id": "scene-0100",
+      "scenario_name": "synthetic_family_daily_0009",
+      "split": "train",
+      "template_id": "family_daily",
+      "source": "D:/一些资料/智能家居/code/project/config/datasets/generated_100/scenarios/synthetic_family_daily_0009.json"
+    }
+  ]
+}

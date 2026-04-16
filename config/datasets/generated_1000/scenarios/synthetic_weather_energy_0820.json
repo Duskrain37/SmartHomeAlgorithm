@@ -1,0 +1,95 @@
+{
+  "scenario_id": "GS0820",
+  "scenario_name": "Synthetic weather_energy 0820",
+  "description": "Auto-generated scenario #820 based on template weather_energy.",
+  "template_id": "weather_energy",
+  "metadata": {
+    "template_id": "weather_energy",
+    "source": "synthetic_generator_v1",
+    "generation_seed": 2428937
+  },
+  "devices": [
+    {
+      "name": "temperature",
+      "range_min": 18,
+      "range_max": 30,
+      "unit": "°C",
+      "priority": 1.0
+    },
+    {
+      "name": "light",
+      "range_min": 0,
+      "range_max": 100,
+      "unit": "%",
+      "priority": 0.9
+    },
+    {
+      "name": "humidity",
+      "range_min": 30,
+      "range_max": 75,
+      "unit": "%",
+      "priority": 0.85
+    },
+    {
+      "name": "air_quality",
+      "range_min": 0,
+      "range_max": 100,
+      "unit": "%",
+      "priority": 0.7
+    }
+  ],
+  "users": [
+    {
+      "id": "u_0820_1",
+      "role": "adult",
+      "preferences": {
+        "temperature": 22.36482478909594,
+        "light": 59.38817264219262,
+        "humidity": 34.36771058004435,
+        "air_quality": 62.33369820251225
+      },
+      "sensitivity": 1.3833190132066804,
+      "weight": 1.4899896347315338,
+      "active": true
+    },
+    {
+      "id": "u_0820_2",
+      "role": "adult",
+      "preferences": {
+        "temperature": 24.897660225094505,
+        "light": 49.22714708895447,
+        "humidity": 31.167668116448368,
+        "air_quality": 80.56795515302306
+      },
+      "sensitivity": 1.8420433131769136,
+      "weight": 0.9851295683333199,
+      "active": true
+    },
+    {
+      "id": "u_0820_3",
+      "role": "elder",
+      "preferences": {
+        "temperature": 25.8626397743282,
+        "light": 43.88070351865242,
+        "humidity": 40.133067478919884,
+        "air_quality": 73.51459050620997
+      },
+      "sensitivity": 2.1169822549395914,
+      "weight": 1.1825188349005888,
+      "active": true
+    },
+    {
+      "id": "u_0820_4",
+      "role": "teen",
+      "preferences": {
+        "temperature": 27.49105696324912,
+        "light": 65.5626386626732,
+        "humidity": 50.425364913706346,
+        "air_quality": 75.05406144209822
+      },
+      "sensitivity": 1.8439949540516514,
+      "weight": 1.0731185845507363,
+      "active": true
+    }
+  ]
+}

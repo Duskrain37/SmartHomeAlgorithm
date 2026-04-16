@@ -1,0 +1,108 @@
+{
+  "scenario_id": "GS0463",
+  "scenario_name": "Synthetic fitness 0463",
+  "description": "Auto-generated scenario #463 based on template fitness.",
+  "template_id": "fitness",
+  "metadata": {
+    "template_id": "fitness",
+    "source": "synthetic_generator_v1",
+    "generation_seed": 9979321
+  },
+  "devices": [
+    {
+      "name": "temperature",
+      "range_min": 18,
+      "range_max": 30,
+      "unit": "°C",
+      "priority": 1.0
+    },
+    {
+      "name": "light",
+      "range_min": 0,
+      "range_max": 100,
+      "unit": "%",
+      "priority": 0.9
+    },
+    {
+      "name": "volume",
+      "range_min": 0,
+      "range_max": 100,
+      "unit": "%",
+      "priority": 0.8
+    },
+    {
+      "name": "air_quality",
+      "range_min": 0,
+      "range_max": 100,
+      "unit": "%",
+      "priority": 0.7
+    }
+  ],
+  "users": [
+    {
+      "id": "u_0463_1",
+      "role": "adult",
+      "preferences": {
+        "temperature": 22.293700072569433,
+        "light": 74.57558746384777,
+        "volume": 52.155893807934945,
+        "air_quality": 64.01603057229863
+      },
+      "sensitivity": 2.3148096736456623,
+      "weight": 1.1444384397816219,
+      "active": true
+    },
+    {
+      "id": "u_0463_2",
+      "role": "adult",
+      "preferences": {
+        "temperature": 24.70810734820565,
+        "light": 91.45954114667197,
+        "volume": 56.027821756772134,
+        "air_quality": 80.39895924359388
+      },
+      "sensitivity": 2.5350619883619956,
+      "weight": 0.8724785577488667,
+      "active": true
+    },
+    {
+      "id": "u_0463_3",
+      "role": "teen",
+      "preferences": {
+        "temperature": 18.0,
+        "light": 59.349429289628134,
+        "volume": 77.68036777052379,
+        "air_quality": 71.57958730583096
+      },
+      "sensitivity": 2.6606799630545948,
+      "weight": 0.7571835054816145,
+      "active": true
+    },
+    {
+      "id": "u_0463_4",
+      "role": "child",
+      "preferences": {
+        "temperature": 22.550573876916797,
+        "light": 81.94394294008634,
+        "volume": 86.97054625383163,
+        "air_quality": 70.83213694635343
+      },
+      "sensitivity": 1.3300053654463242,
+      "weight": 1.1220869969017702,
+      "active": true
+    },
+    {
+      "id": "u_0463_5",
+      "role": "elder",
+      "preferences": {
+        "temperature": 21.768336769871173,
+        "light": 80.19473794908437,
+        "volume": 77.70692525506328,
+        "air_quality": 100.0
+      },
+      "sensitivity": 2.2483805464386797,
+      "weight": 1.0034415257232396,
+      "active": true
+    }
+  ]
+}

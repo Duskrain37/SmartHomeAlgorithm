@@ -1,0 +1,52 @@
+{
+  "dataset_id": "generated_1000",
+  "count": 1000,
+  "methods": {
+    "constraint_validation": "Schema and value-range checks on all records",
+    "stratification_similarity": "Jensen-Shannon divergence between split/template distribution and global distribution",
+    "duplicate_detection": "SHA-256 canonical payload hash uniqueness",
+    "bootstrap_stability": "95% bootstrap CI for mean active users per scenario"
+  },
+  "integrity": {
+    "invalid_records": 0,
+    "preference_range_violations": 0,
+    "records_without_active_users": 0,
+    "duplicate_count": 0
+  },
+  "split_quality": {
+    "split_counts": {
+      "val": 153,
+      "train": 700,
+      "test": 147
+    },
+    "target_ratios": {
+      "train": 0.7,
+      "val": 0.15,
+      "test": 0.15
+    },
+    "observed_ratios": {
+      "train": 0.7,
+      "val": 0.153,
+      "test": 0.147
+    },
+    "ratio_abs_errors": {
+      "train": 0.0,
+      "val": 0.0030000000000000027,
+      "test": 0.0030000000000000027
+    },
+    "js_divergence_by_split": {
+      "train": 0.0,
+      "val": 0.0,
+      "test": 0.0
+    }
+  },
+  "stability": {
+    "active_user_mean": 3.825,
+    "active_user_ci95": [
+      3.757,
+      3.894
+    ]
+  },
+  "reliability_score": 99.1,
+  "verdict": "PASS"
+}

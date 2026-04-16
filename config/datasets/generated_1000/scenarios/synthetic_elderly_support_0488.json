@@ -1,0 +1,95 @@
+{
+  "scenario_id": "GS0488",
+  "scenario_name": "Synthetic elderly_support 0488",
+  "description": "Auto-generated scenario #488 based on template elderly_support.",
+  "template_id": "elderly_support",
+  "metadata": {
+    "template_id": "elderly_support",
+    "source": "synthetic_generator_v1",
+    "generation_seed": 270902
+  },
+  "devices": [
+    {
+      "name": "temperature",
+      "range_min": 18,
+      "range_max": 30,
+      "unit": "°C",
+      "priority": 1.0
+    },
+    {
+      "name": "light",
+      "range_min": 0,
+      "range_max": 100,
+      "unit": "%",
+      "priority": 0.9
+    },
+    {
+      "name": "volume",
+      "range_min": 0,
+      "range_max": 100,
+      "unit": "%",
+      "priority": 0.8
+    },
+    {
+      "name": "humidity",
+      "range_min": 30,
+      "range_max": 75,
+      "unit": "%",
+      "priority": 0.85
+    }
+  ],
+  "users": [
+    {
+      "id": "u_0488_1",
+      "role": "elder",
+      "preferences": {
+        "temperature": 23.823887424466296,
+        "light": 53.35840421663515,
+        "volume": 0.0,
+        "humidity": 70.5484233465443
+      },
+      "sensitivity": 2.6061674812503317,
+      "weight": 1.0967777677429842,
+      "active": true
+    },
+    {
+      "id": "u_0488_2",
+      "role": "adult",
+      "preferences": {
+        "temperature": 23.86681930929634,
+        "light": 59.92946738987671,
+        "volume": 18.79846949482327,
+        "humidity": 35.61848586972202
+      },
+      "sensitivity": 2.78628754452968,
+      "weight": 1.138320066102902,
+      "active": true
+    },
+    {
+      "id": "u_0488_3",
+      "role": "adult",
+      "preferences": {
+        "temperature": 27.068834198936866,
+        "light": 50.53983587213217,
+        "volume": 1.9907970349788897,
+        "humidity": 46.44494355745991
+      },
+      "sensitivity": 2.401977352052774,
+      "weight": 1.1306693733894424,
+      "active": true
+    },
+    {
+      "id": "u_0488_4",
+      "role": "teen",
+      "preferences": {
+        "temperature": 24.987344795821738,
+        "light": 39.82761626900167,
+        "volume": 6.27693287473776,
+        "humidity": 44.66322235016665
+      },
+      "sensitivity": 2.2075120248760376,
+      "weight": 0.6,
+      "active": true
+    }
+  ]
+}

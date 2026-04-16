@@ -1,0 +1,41 @@
+{
+  "scenario_id": "S09",
+  "scenario_name": "家庭聚会场景",
+  "description": "多人聚会，偏向明亮和较高音量，但需兼顾长辈。",
+  "devices": [
+    {"name": "temperature", "range_min": 18, "range_max": 30, "unit": "°C", "priority": 0.8},
+    {"name": "light", "range_min": 0, "range_max": 100, "unit": "%", "priority": 0.9},
+    {"name": "volume", "range_min": 0, "range_max": 100, "unit": "%", "priority": 1.0},
+    {"name": "humidity", "range_min": 30, "range_max": 70, "unit": "%", "priority": 0.4}
+  ],
+  "users": [
+    {
+      "id": "host",
+      "role": "adult",
+      "preferences": {"temperature": 24, "light": 78, "volume": 68, "humidity": 45},
+      "sensitivity": 1.5,
+      "weight": 1.2
+    },
+    {
+      "id": "friend_a",
+      "role": "young",
+      "preferences": {"temperature": 23, "light": 72, "volume": 75, "humidity": 48},
+      "sensitivity": 1.8,
+      "weight": 1.0
+    },
+    {
+      "id": "friend_b",
+      "role": "young",
+      "preferences": {"temperature": 22, "light": 70, "volume": 80, "humidity": 50},
+      "sensitivity": 2.0,
+      "weight": 0.9
+    },
+    {
+      "id": "grandma",
+      "role": "elder",
+      "preferences": {"temperature": 26, "light": 60, "volume": 35, "humidity": 42},
+      "sensitivity": 2.8,
+      "weight": 1.1
+    }
+  ]
+}

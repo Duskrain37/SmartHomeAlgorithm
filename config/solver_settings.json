@@ -1,0 +1,47 @@
+{
+  "run_control": {
+    "global_seed": 2026,
+    "record_run": true,
+    "record_dir": "outputs/runs",
+    "dataset_mode": "generated100",
+    "dataset_catalog_path": "config/datasets/catalog.json",
+    "dataset_auto_generate_if_missing": true,
+    "generated_dataset_target_count": 100,
+    "generated_dataset_seed": 2026,
+    "dataset_split": "",
+    "scenario_limit": 0
+  },
+  "simple_average": {
+    "enabled": true
+  },
+  "priority": {
+    "enabled": true
+  },
+  "nsga2": {
+    "enabled": false,
+    "pop_size": 20,
+    "max_gen": 50
+  },
+  "nsga2_restarted": {
+    "enabled": false,
+    "pop_size": 20,
+    "max_gen": 50,
+    "restarts": 4,
+    "base_seed": 2026
+  },
+  "nsga2_v2": {
+    "enabled": false,
+    "pop_size": 24,
+    "max_gen": 60,
+    "seed_baselines": true
+  },
+  "nsga2_v3": {
+    "enabled": true,
+    "pop_size": 24,
+    "max_gen": 60,
+    "seed_baselines": true,
+    "early_stop_patience": 8,
+    "early_stop_delta": 0.0001,
+    "adaptive_budget": true
+  }
+}

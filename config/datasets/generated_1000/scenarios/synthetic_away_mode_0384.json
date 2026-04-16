@@ -1,0 +1,95 @@
+{
+  "scenario_id": "GS0384",
+  "scenario_name": "Synthetic away_mode 0384",
+  "description": "Auto-generated scenario #384 based on template away_mode.",
+  "template_id": "away_mode",
+  "metadata": {
+    "template_id": "away_mode",
+    "source": "synthetic_generator_v1",
+    "generation_seed": 1313725
+  },
+  "devices": [
+    {
+      "name": "temperature",
+      "range_min": 18,
+      "range_max": 30,
+      "unit": "°C",
+      "priority": 1.0
+    },
+    {
+      "name": "light",
+      "range_min": 0,
+      "range_max": 100,
+      "unit": "%",
+      "priority": 0.9
+    },
+    {
+      "name": "humidity",
+      "range_min": 30,
+      "range_max": 75,
+      "unit": "%",
+      "priority": 0.85
+    },
+    {
+      "name": "air_quality",
+      "range_min": 0,
+      "range_max": 100,
+      "unit": "%",
+      "priority": 0.7
+    }
+  ],
+  "users": [
+    {
+      "id": "u_0384_1",
+      "role": "adult",
+      "preferences": {
+        "temperature": 25.277963852512837,
+        "light": 28.724698165077854,
+        "humidity": 34.507057164664204,
+        "air_quality": 62.458027883554855
+      },
+      "sensitivity": 1.695531498356217,
+      "weight": 1.389906660246543,
+      "active": true
+    },
+    {
+      "id": "u_0384_2",
+      "role": "adult",
+      "preferences": {
+        "temperature": 25.796231957921623,
+        "light": 29.86681535041916,
+        "humidity": 49.53425283306885,
+        "air_quality": 58.137135939562356
+      },
+      "sensitivity": 1.2101030256670708,
+      "weight": 0.9189605434202437,
+      "active": true
+    },
+    {
+      "id": "u_0384_3",
+      "role": "elder",
+      "preferences": {
+        "temperature": 27.893421012560438,
+        "light": 41.57462038702916,
+        "humidity": 42.57838989259317,
+        "air_quality": 64.20285257854417
+      },
+      "sensitivity": 1.3619241309490187,
+      "weight": 1.2741742955465452,
+      "active": true
+    },
+    {
+      "id": "u_0384_4",
+      "role": "child",
+      "preferences": {
+        "temperature": 25.410401898223938,
+        "light": 32.32876290544115,
+        "humidity": 45.53633437404987,
+        "air_quality": 57.249930983673934
+      },
+      "sensitivity": 2.343313032725104,
+      "weight": 0.9513955109919505,
+      "active": false
+    }
+  ]
+}
