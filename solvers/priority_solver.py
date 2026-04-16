@@ -1,3 +1,9 @@
+"""优先级法求解器。
+
+核心思想：先按用户权重选出最高优先级用户，再尽量满足该用户的设备偏好。
+适用于强调关键用户保障的场景，但可能牺牲整体平均满意度和公平性。
+"""
+
 import numpy as np
 from typing import Dict, Any
 from core.scenario import DynamicScenario

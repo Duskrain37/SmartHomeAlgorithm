@@ -1,3 +1,9 @@
+"""NSGA-II v2 求解器。
+
+核心思想：在 NSGA-II 基础上增加热启动（平均法/优先级法/用户偏好解）与联合评分。
+相较基础版本更偏向均值表现与公平性折中，适合多用户冲突场景。
+"""
+
 from typing import Dict, Any, List
 
 import numpy as np

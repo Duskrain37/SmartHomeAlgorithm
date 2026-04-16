@@ -1,3 +1,9 @@
+"""简单平均法求解器。
+
+核心思想：对每个设备收集所有活跃用户偏好并取平均，作为最终控制值。
+优点是实现简单、速度快；缺点是无法显式处理用户冲突与公平性权衡。
+"""
+
 import numpy as np
 from typing import Dict, Any
 from core.scenario import DynamicScenario

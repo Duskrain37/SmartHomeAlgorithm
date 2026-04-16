@@ -1,3 +1,9 @@
+"""NSGA-II 多目标进化求解器（quantity-first 版本）。
+
+核心思想：通过非支配排序与拥挤度距离维护 Pareto 前沿，在多目标之间做平衡搜索。
+该版本以多用户满意度向量为核心目标，强调覆盖更多用户目标维度。
+"""
+
 import numpy as np
 from typing import Dict, Any, List, Tuple
 from core.scenario import DynamicScenario

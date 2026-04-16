@@ -1,0 +1,12 @@
+{
+  "pop_size": 20,
+  "max_gen": 50,
+  "early_stop_patience": 6,
+  "early_stop_delta": 0.0003,
+  "adaptive_budget": true,
+  "avg_satisfaction": 0.8617941225402049,
+  "worst_guarantee": 0.7468954226090677,
+  "stability": 0.8290736877124082,
+  "mean_solve_time_sec": 0.3894137739996222,
+  "final_score": 0.8098458570591843
+}

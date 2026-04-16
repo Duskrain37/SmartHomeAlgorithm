@@ -8,11 +8,17 @@ import numpy as np
 
 from core.scenario import DynamicScenario
 from solvers.average_solver import SimpleAverageSolver
+from solvers.ao_solver import AOSolver
+from solvers.hho_solver import HHOSolver
 from solvers.nsga2_quality_first_solver import RestartedNSGA2Solver
 from solvers.nsga2_quantity_first_solver import NSGA2Solver
 from solvers.nsga2_v2_solver import NSGA2V2Solver
 from solvers.nsga2_v3_solver import NSGA2V3Solver
 from solvers.priority_solver import PrioritySolver
+from solvers.pso_solver import PSOSolver
+from solvers.simulated_annealing_solver import SimulatedAnnealingSolver
+from solvers.sma_solver import SMASolver
+from solvers.weighted_ga_solver import WeightedGASolver
 from utils.config_loader import ConfigLoader
 
 
@@ -41,6 +47,48 @@ DEFAULT_SOLVER_SETTINGS: Dict[str, Dict[str, Any]] = {
         "early_stop_patience": 8,
         "early_stop_delta": 0.0001,
         "adaptive_budget": True,
+    },
+    "weighted_ga": {
+        "enabled": False,
+        "pop_size": 22,
+        "max_gen": 45,
+        "mutation_rate": 0.12,
+        "random_seed": 2026,
+    },
+    "pso": {
+        "enabled": False,
+        "swarm_size": 24,
+        "max_iter": 45,
+        "w": 0.72,
+        "c1": 1.45,
+        "c2": 1.45,
+        "random_seed": 2026,
+    },
+    "simulated_annealing": {
+        "enabled": False,
+        "max_iter": 900,
+        "t0": 1.0,
+        "alpha": 0.992,
+        "step_ratio": 0.06,
+        "random_seed": 2026,
+    },
+    "hho": {
+        "enabled": False,
+        "hawk_count": 24,
+        "max_iter": 45,
+        "random_seed": 2026,
+    },
+    "sma": {
+        "enabled": False,
+        "agent_count": 24,
+        "max_iter": 45,
+        "random_seed": 2026,
+    },
+    "ao": {
+        "enabled": False,
+        "agent_count": 24,
+        "max_iter": 45,
+        "random_seed": 2026,
     },
 }
 
@@ -229,6 +277,60 @@ class ScenarioRunner:
                 early_stop_patience=int(nsga2_v3_conf.get("early_stop_patience", 8)),
                 early_stop_delta=float(nsga2_v3_conf.get("early_stop_delta", 1e-4)),
                 adaptive_budget=bool(nsga2_v3_conf.get("adaptive_budget", True)),
+            )
+
+        weighted_ga_conf = self.solver_settings["weighted_ga"]
+        if weighted_ga_conf.get("enabled", False):
+            solvers["加权遗传算法"] = WeightedGASolver(
+                pop_size=int(weighted_ga_conf.get("pop_size", 22)),
+                max_gen=int(weighted_ga_conf.get("max_gen", 45)),
+                mutation_rate=float(weighted_ga_conf.get("mutation_rate", 0.12)),
+                random_seed=int(weighted_ga_conf.get("random_seed", self.run_settings["global_seed"])),
+            )
+
+        pso_conf = self.solver_settings["pso"]
+        if pso_conf.get("enabled", False):
+            solvers["粒子群优化"] = PSOSolver(
+                swarm_size=int(pso_conf.get("swarm_size", 24)),
+                max_iter=int(pso_conf.get("max_iter", 45)),
+                w=float(pso_conf.get("w", 0.72)),
+                c1=float(pso_conf.get("c1", 1.45)),
+                c2=float(pso_conf.get("c2", 1.45)),
+                random_seed=int(pso_conf.get("random_seed", self.run_settings["global_seed"])),
+            )
+
+        sa_conf = self.solver_settings["simulated_annealing"]
+        if sa_conf.get("enabled", False):
+            solvers["模拟退火"] = SimulatedAnnealingSolver(
+                max_iter=int(sa_conf.get("max_iter", 900)),
+                t0=float(sa_conf.get("t0", 1.0)),
+                alpha=float(sa_conf.get("alpha", 0.992)),
+                step_ratio=float(sa_conf.get("step_ratio", 0.06)),
+                random_seed=int(sa_conf.get("random_seed", self.run_settings["global_seed"])),
+            )
+
+        hho_conf = self.solver_settings["hho"]
+        if hho_conf.get("enabled", False):
+            solvers["HHO(2019)"] = HHOSolver(
+                hawk_count=int(hho_conf.get("hawk_count", 24)),
+                max_iter=int(hho_conf.get("max_iter", 45)),
+                random_seed=int(hho_conf.get("random_seed", self.run_settings["global_seed"])),
+            )
+
+        sma_conf = self.solver_settings["sma"]
+        if sma_conf.get("enabled", False):
+            solvers["SMA(2020)"] = SMASolver(
+                agent_count=int(sma_conf.get("agent_count", 24)),
+                max_iter=int(sma_conf.get("max_iter", 45)),
+                random_seed=int(sma_conf.get("random_seed", self.run_settings["global_seed"])),
+            )
+
+        ao_conf = self.solver_settings["ao"]
+        if ao_conf.get("enabled", False):
+            solvers["AO(2021)"] = AOSolver(
+                agent_count=int(ao_conf.get("agent_count", 24)),
+                max_iter=int(ao_conf.get("max_iter", 45)),
+                random_seed=int(ao_conf.get("random_seed", self.run_settings["global_seed"])),
             )
 
         if not solvers:

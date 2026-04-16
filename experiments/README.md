@@ -9,6 +9,7 @@
 - `build_dataset_bundle.py`：将原始场景打包为单文件数据集
 - `assess_dataset_quality.py`：科学质量检查与评分
 - `tune_nsga2_v2_hyperparams.py`：NSGA-II v2 超参数搜索
+- `tune_nsga2_v3_grid_hyperparams.py`：NSGA-II v3 网格调参（固定 100 场景）
 
 ## 用法
 直接用 Python 运行脚本以准备或评估数据集。
@@ -26,6 +27,7 @@ Research and data-engineering scripts (not core runtime entry).
 - `build_dataset_bundle.py`: package raw scenarios into single-file dataset bundle
 - `assess_dataset_quality.py`: scientific quality checks and scoring
 - `tune_nsga2_v2_hyperparams.py`: NSGA-II v2 hyperparameter sweep
+- `tune_nsga2_v3_grid_hyperparams.py`: NSGA-II v3 grid search (fixed 100-scenario set)
 
 ## Usage
 Run scripts directly with Python to prepare or evaluate datasets.

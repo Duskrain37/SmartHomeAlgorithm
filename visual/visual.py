@@ -183,8 +183,18 @@ def plot_heatmap(
     
     heat = pivot_table.reindex(index=scenarios, columns=methods).fillna(np.nan)
     mat = heat.to_numpy()
-    
-    im = ax.imshow(mat, aspect="auto", cmap="YlGnBu", vmin=0, vmax=1)
+
+    finite_vals = mat[np.isfinite(mat)]
+    if finite_vals.size == 0:
+        vmin, vmax = 0.0, 1.0
+    else:
+        vmin = float(np.min(finite_vals))
+        vmax = float(np.max(finite_vals))
+        if abs(vmax - vmin) < 1e-12:
+            vmax = vmin + 1e-6
+
+    # 使用黄橙红色系，避免深蓝色导致可读性差
+    im = ax.imshow(mat, aspect="auto", cmap="YlOrRd", vmin=vmin, vmax=vmax)
     
     for i in range(mat.shape[0]):
         for j in range(mat.shape[1]):
@@ -210,6 +220,58 @@ def plot_heatmap(
     else:
         plt.close()
     
+    return fig
+
+
+def plot_method_metric_lines(
+    df: pd.DataFrame,
+    avg_df: pd.DataFrame,
+    methods: List[str],
+    palette: Dict[str, str],
+    save_path: str = None,
+    show: bool = True,
+):
+    """图3：不同算法的平均满意度-稳定性-最差保障折线图。"""
+    rows = []
+    for method in methods:
+        method_avg = avg_df[avg_df["方法"] == method]
+        avg_sat = float(method_avg["平均满意度"].mean())
+        stability = float(1 - method_avg["平均满意度"].std(ddof=0))
+        worst = float(df[df["方法"] == method].groupby("场景")["满意度"].min().mean())
+        rows.append(
+            {
+                "方法": method,
+                "平均满意度": avg_sat,
+                "稳定性": stability,
+                "最差保障": worst,
+            }
+        )
+
+    metric_df = pd.DataFrame(rows).sort_values("平均满意度", ascending=False).reset_index(drop=True)
+    x = np.arange(len(metric_df))
+
+    fig, ax = plt.subplots(figsize=(12, 6), facecolor="#f8fafc")
+    ax.plot(x, metric_df["平均满意度"], marker="o", linewidth=2.4, label="平均满意度", color="#f59e0b")
+    ax.plot(x, metric_df["稳定性"], marker="s", linewidth=2.2, label="稳定性", color="#16a34a")
+    ax.plot(x, metric_df["最差保障"], marker="^", linewidth=2.2, label="最差保障", color="#dc2626")
+
+    ax.set_title("不同算法：平均满意度-稳定性-最差保障", fontsize=14, fontweight="bold")
+    ax.set_xlabel("算法", fontsize=12)
+    ax.set_ylabel("指标值", fontsize=12)
+    ax.set_xticks(x)
+    ax.set_xticklabels(metric_df["方法"].tolist(), rotation=20, ha="right")
+    ax.set_ylim(0, 1.02)
+    ax.grid(True, linestyle="--", alpha=0.25)
+    ax.legend(loc="lower right", frameon=True)
+
+    plt.tight_layout()
+    if save_path:
+        plt.savefig(save_path, dpi=300, bbox_inches="tight")
+    if show:
+        plt.show()
+    else:
+        plt.close()
+
     return fig
 
 
@@ -454,13 +516,17 @@ def visualize_comprehensive_results(
     palette = _method_palette(methods)
 
     sampled_scenarios = scenarios
-    if len(scenarios) > scenario_sample_size:
+    effective_sample_size = scenario_sample_size
+    if len(methods) >= 5:
+        effective_sample_size = 5
+
+    if len(scenarios) > effective_sample_size:
         rng = np.random.default_rng(sample_seed)
         sampled_scenarios = sorted(
-            rng.choice(scenarios, size=scenario_sample_size, replace=False).tolist()
+            rng.choice(scenarios, size=effective_sample_size, replace=False).tolist()
         )
         print(
-            f"场景可视化抽样: 从 {len(scenarios)} 个场景中随机选取 {len(sampled_scenarios)} 个用于前两张图"
+            f"场景可视化抽样: 从 {len(scenarios)} 个场景中随机选取 {len(sampled_scenarios)} 个用于场景相关图表"
         )
 
     sampled_avg_df = avg_df[avg_df["场景"].isin(sampled_scenarios)].copy()
@@ -493,7 +559,7 @@ def visualize_comprehensive_results(
     
     # 单独绘制每个图表
     print("\n正在生成图表...")
-    
+
     # 图1：场景对比柱状图
     print("  - 生成场景对比图...")
     plot_scenario_comparison(
@@ -501,42 +567,23 @@ def visualize_comprehensive_results(
         save_path=f"{save_dir}/scenario_comparison.png" if save_dir else None,
         show=show_plots
     )
-    
-    # 图2：热力图
+
+    # 图2：算法指标折线图
+    print("  - 生成算法指标折线图...")
+    plot_method_metric_lines(
+        df, avg_df, methods, palette,
+        save_path=f"{save_dir}/method_metrics_line.png" if save_dir else None,
+        show=show_plots,
+    )
+
+    # 图3：热力图
     print("  - 生成热力图...")
     plot_heatmap(
         sampled_pivot_table, sampled_scenarios, methods,
         save_path=f"{save_dir}/heatmap.png" if save_dir else None,
         show=show_plots
     )
-    
-    # 图3：箱线图
-    print("  - 生成用户分布箱线图...")
-    plot_user_distribution(
-        df, methods, palette,
-        save_path=f"{save_dir}/user_distribution.png" if save_dir else None,
-        show=show_plots
-    )
-    
-    device_df = _build_device_output_dataframe(all_results)
-    perceived_df = _build_user_perceived_dataframe(all_results)
 
-    # 图4：设备级输出分布图
-    print("  - 生成设备级输出分布图...")
-    plot_device_output_distribution(
-        device_df, methods, palette,
-        save_path=f"{save_dir}/device_output_distribution.png" if save_dir else None,
-        show=show_plots,
-    )
-
-    # 图5：用户感知值分布图
-    print("  - 生成用户感知值分布图...")
-    plot_user_perceived_distribution(
-        perceived_df, methods, palette,
-        save_path=f"{save_dir}/user_perceived_distribution.png" if save_dir else None,
-        show=show_plots,
-    )
-    
     print("\n图表生成完成！")
     
     return df, pivot_table, ranked_methods

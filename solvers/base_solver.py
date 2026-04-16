@@ -1,3 +1,8 @@
+"""求解器抽象基类。
+
+定义统一的求解接口与结果格式，保证不同算法可被同一运行管线调度与评估。
+"""
+
 from abc import ABC, abstractmethod
 from typing import Dict, Any
 import numpy as np

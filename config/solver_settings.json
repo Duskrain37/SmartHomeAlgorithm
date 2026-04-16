@@ -3,19 +3,20 @@
     "global_seed": 2026,
     "record_run": true,
     "record_dir": "outputs/runs",
-    "dataset_mode": "200",
+    "dataset_mode": "100",
     "dataset_catalog_path": "config/datasets/catalog.json",
     "dataset_auto_generate_if_missing": true,
     "generated_dataset_target_count": 100,
     "generated_dataset_seed": 2026,
     "dataset_split": "",
-    "scenario_limit": 0
+    "scenario_limit": 0,
+    "visualization_sample_scenarios": 10
   },
   "simple_average": {
-    "enabled": true
+    "enabled": false
   },
   "priority": {
-    "enabled": true
+    "enabled": false
   },
   "nsga2": {
     "enabled": false,
@@ -37,11 +38,53 @@
   },
   "nsga2_v3": {
     "enabled": true,
-    "pop_size": 24,
-    "max_gen": 60,
+    "pop_size": 20,
+    "max_gen": 50,
     "seed_baselines": true,
-    "early_stop_patience": 8,
-    "early_stop_delta": 0.0001,
+    "early_stop_patience": 6,
+    "early_stop_delta": 0.0003,
     "adaptive_budget": true
+  },
+  "weighted_ga": {
+    "enabled": true,
+    "pop_size": 22,
+    "max_gen": 45,
+    "mutation_rate": 0.12,
+    "random_seed": 2026
+  },
+  "pso": {
+    "enabled": true,
+    "swarm_size": 24,
+    "max_iter": 45,
+    "w": 0.72,
+    "c1": 1.45,
+    "c2": 1.45,
+    "random_seed": 2026
+  },
+  "simulated_annealing": {
+    "enabled": true,
+    "max_iter": 900,
+    "t0": 1.0,
+    "alpha": 0.992,
+    "step_ratio": 0.06,
+    "random_seed": 2026
+  },
+  "hho": {
+    "enabled": true,
+    "hawk_count": 24,
+    "max_iter": 45,
+    "random_seed": 2026
+  },
+  "sma": {
+    "enabled": true,
+    "agent_count": 24,
+    "max_iter": 45,
+    "random_seed": 2026
+  },
+  "ao": {
+    "enabled": true,
+    "agent_count": 24,
+    "max_iter": 45,
+    "random_seed": 2026
   }
 }

@@ -1,3 +1,9 @@
+"""NSGA-II v3 求解器。
+
+核心思想：在 v2 上加入向量化排序、早停机制与自适应预算以提升效率。
+目标是在保持解质量的同时减少无效迭代，提升大规模场景下的运行速度。
+"""
+
 from __future__ import annotations
 
 from typing import Dict, Any, List, Tuple

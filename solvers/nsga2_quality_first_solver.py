@@ -1,3 +1,9 @@
+"""多次重启的 NSGA-II 求解器（quality-first 版本）。
+
+核心思想：对 NSGA-II 进行多次不同随机种子重启，并选择质量更高的解。
+通过重启降低陷入局部最优的风险，通常提升最差用户保障与解稳定性。
+"""
+
 from typing import Dict, Any, Optional
 
 import numpy as np
