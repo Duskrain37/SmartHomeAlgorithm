@@ -1,33 +1,17 @@
-# experiments 目录
+﻿# experiments 目录（v1.4）
 
-## 目的
-研究与数据工程脚本（非核心运行入口）。
+## 作用
+存放数据工程、质量评估与调参脚本（非主入口）。
 
-## 文件
-- `generate_synthetic_dataset.py`：生成合成数据集 + 划分 + 封装 + 质量报告
-- `auto_split_scenarios.py`：确定性划分分配工具
-- `build_dataset_bundle.py`：将原始场景打包为单文件数据集
-- `assess_dataset_quality.py`：科学质量检查与评分
-- `tune_nsga2_v2_hyperparams.py`：NSGA-II v2 超参数搜索
-- `tune_nsga2_v3_grid_hyperparams.py`：NSGA-II v3 网格调参（固定 100 场景）
+## 当前脚本
+- generate_synthetic_dataset.py：合成数据集生成
+- auto_split_scenarios.py：划分辅助
+- build_dataset_bundle.py：数据集打包
+- assess_dataset_quality.py：质量评估
+- tune_nsga2_v2_hyperparams.py：v2 调参
+- tune_nsga2_v3_grid_hyperparams.py：v3 网格调参
+- tune_nsga2_v31_tail_grid.py：v3.1 尾部强化调参
+- tune_pso_nsga2_v3_hybrid_grid.py：PSO+v3 Hybrid 小网格调参
 
 ## 用法
-直接用 Python 运行脚本以准备或评估数据集。
-
----
-
-# experiments Folder
-
-## Purpose
-Research and data-engineering scripts (not core runtime entry).
-
-## Files
-- `generate_synthetic_dataset.py`: generate synthetic dataset + split + bundle + quality report
-- `auto_split_scenarios.py`: deterministic split assignment utility
-- `build_dataset_bundle.py`: package raw scenarios into single-file dataset bundle
-- `assess_dataset_quality.py`: scientific quality checks and scoring
-- `tune_nsga2_v2_hyperparams.py`: NSGA-II v2 hyperparameter sweep
-- `tune_nsga2_v3_grid_hyperparams.py`: NSGA-II v3 grid search (fixed 100-scenario set)
-
-## Usage
-Run scripts directly with Python to prepare or evaluate datasets.
+直接运行对应脚本：python experiments/<script>.py

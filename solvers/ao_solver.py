@@ -1,7 +1,22 @@
 """AO 求解器（Aquila Optimizer, 2021）。
 
-核心思想：模拟鹰类多种捕食策略，在全局探索和局部开发间分阶段切换。
-实现简洁、搜索多样性较好，但在高噪声场景可能出现质量波动。
+原理与计算步骤：
+1) 初始化个体群与当前最优解 best。
+2) 依据进度 progress=t/max_iter 分两阶段：前半探索、后半开发。
+3) 探索阶段使用随机个体与群体均值进行大步更新。
+4) 开发阶段围绕 best 与中心点做局部强化更新。
+5) 每次更新后执行边界裁剪并刷新最优解。
+6) 输出最终 best。
+
+AO 是 2021 年提出的较新元启发式，特点是多策略切换实现探索与开发平衡。
+
+参考文献：
+- Abualigah, L., et al. (2021). Aquila optimizer: A novel meta-heuristic optimization algorithm.
+    https://doi.org/10.1016/j.cie.2021.107250
+- Yousri, D., et al. (2022). Improved Aquila optimizer variants: A review.
+    https://doi.org/10.1016/j.asoc.2022.109335
+- Meraihi, Y., et al. (2021). Swarm optimization survey.
+    https://doi.org/10.1007/s10462-021-10052-y
 """
 
 from __future__ import annotations

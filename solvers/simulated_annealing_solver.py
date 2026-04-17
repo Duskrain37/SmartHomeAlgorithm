@@ -1,7 +1,22 @@
 """模拟退火（Simulated Annealing）求解器。
 
-核心思想：通过温度逐步下降控制“以一定概率接受劣解”，避免早期陷入局部最优。
-单解轨迹法实现简单，对参数（初温/降温率）较敏感。
+原理与计算步骤：
+1) 初始化解 x 与温度 T0，记录当前最优 best。
+2) 生成邻域候选 x'（高斯扰动并边界裁剪）。
+3) 计算分差 Δ = score(x') - score(x)。
+4) 若 Δ>=0 则接受；否则以概率 exp(Δ/T) 接受劣解。
+5) 更新全局最优并按 T <- alpha*T 降温。
+6) 达到迭代上限后输出 best。
+
+SA 的优势是可通过“受控接受劣解”跳出局部最优，适合作为单解轨迹对照方法。
+
+参考文献：
+- Kirkpatrick, S., et al. (1983). Optimization by Simulated Annealing.
+    https://doi.org/10.1126/science.220.4598.671
+- Metropolis, N., et al. (1953). Equation of state calculations by fast computing machines.
+    https://doi.org/10.1063/1.1699114
+- Černý, V. (1985). Thermodynamical approach to the traveling salesman problem.
+    https://doi.org/10.1007/BF01582109
 """
 
 from __future__ import annotations

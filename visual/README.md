@@ -1,29 +1,13 @@
-# visual 目录
+﻿# visual 目录（v1.4）
 
-## 目的
-用于可视化和求解器比较的排名输出。
+## 作用
+运行结果可视化与综合评分展示。
 
-## 文件
-- `visual.py`：图表生成、摘要打印、排名计算
+## 当前文件
+- visual.py：主可视化模块（柱状图/热力图/指标图/排名）
+- visual_from_runs.py：基于 outputs/runs 日志直接重绘图表
 
-## 用法
-由 `main.py` 在场景运行后调用。
-当前行为：
-- 对比场景 + 热力图使用抽样场景（默认 10）
-- 用户满意度分布 + 设备级输出分布 + 用户感知值分布使用完整数据集
-
----
-
-# visual Folder
-
-## Purpose
-Visualization and ranking output for solver comparison.
-
-## Files
-- `visual.py`: chart generation, summary printing, ranking computation
-
-## Usage
-Called by `main.py` after scenario runs.
-Current behavior:
-- scenario comparison + heatmap use sampled scenarios (default 10)
-- user satisfaction distribution + device-output distribution + user-perceived distribution use full dataset
+## v1.4 可视化说明
+- 柱状图与热力图标注统一为三位小数。
+- 排名报告使用“综合得分（质量优先 + 超慢轻惩罚）”。
+- 终端输出包含指标解释（综合分、质量分、平均满意度、稳定性、最差保障、均时、超慢惩罚）。

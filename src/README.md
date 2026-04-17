@@ -1,27 +1,12 @@
-# src 目录
+﻿# src 目录（v1.4）
 
-## 目的
-主要应用源码树（标准化结构）。
+## 作用
+应用层代码与运行编排。
 
-## 文件与子文件夹
-- `app.py`：应用入口实现，由根目录的 `main.py` shim 调用
-- `pipeline/`：编排管道模块
+## 当前内容
+- app.py：主应用流程入口
+- pipeline/：运行编排模块
+- __init__.py
 
-## 用法
-- 优先通过 `src/` 下的模块进行导入。
-- 根目录的兼容 shim 会继续保留。
-
----
-
-# src Folder
-
-## Purpose
-Primary application source tree (standardized structure).
-
-## Files and Subfolders
-- `app.py`: application entry implementation used by root `main.py` shim
-- `pipeline/`: orchestration pipeline modules
-
-## Usage
-- Preferred code imports should target modules under `src/`.
-- Root-level shims are kept for backward compatibility.
+## 说明
+建议从 src 模块导入，根目录 main.py 与 runner.py 保留兼容入口职责。

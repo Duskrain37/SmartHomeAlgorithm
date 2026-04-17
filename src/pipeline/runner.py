@@ -14,8 +14,11 @@ from solvers.nsga2_quality_first_solver import RestartedNSGA2Solver
 from solvers.nsga2_quantity_first_solver import NSGA2Solver
 from solvers.nsga2_v2_solver import NSGA2V2Solver
 from solvers.nsga2_v3_solver import NSGA2V3Solver
+from solvers.nsga2_v31_solver import NSGA2V31Solver
+from solvers.nsga2_v32_hybrid_solver import NSGA2V32HybridSolver
 from solvers.priority_solver import PrioritySolver
 from solvers.pso_solver import PSOSolver
+from solvers.pso_nsga2_v3_hybrid_solver import PSONSGA2V3HybridSolver
 from solvers.simulated_annealing_solver import SimulatedAnnealingSolver
 from solvers.sma_solver import SMASolver
 from solvers.weighted_ga_solver import WeightedGASolver
@@ -48,6 +51,44 @@ DEFAULT_SOLVER_SETTINGS: Dict[str, Dict[str, Any]] = {
         "early_stop_delta": 0.0001,
         "adaptive_budget": True,
     },
+    "nsga2_v31": {
+        "enabled": False,
+        "pop_size": 24,
+        "max_gen": 60,
+        "seed_baselines": True,
+        "early_stop_patience": 8,
+        "early_stop_delta": 0.0001,
+        "adaptive_budget": True,
+        "cvar_alpha": 0.2,
+        "stage1_min_floor": 0.35,
+        "stage1_cvar_floor": 0.45,
+        "weight_mean": 0.25,
+        "weight_wmean": 0.10,
+        "weight_min": 0.20,
+        "weight_q20": 0.20,
+        "weight_cvar": 0.25,
+    },
+    "nsga2_v32_hybrid": {
+        "enabled": False,
+        "pop_size": 20,
+        "max_gen": 50,
+        "seed_baselines": True,
+        "early_stop_patience": 6,
+        "early_stop_delta": 0.0003,
+        "adaptive_budget": True,
+        "cvar_alpha": 0.2,
+        "stage1_min_floor": 0.3,
+        "stage1_cvar_floor": 0.4,
+        "weight_mean": 0.28,
+        "weight_wmean": 0.12,
+        "weight_min": 0.19,
+        "weight_q20": 0.18,
+        "weight_cvar": 0.23,
+        "risk_min_trigger": 0.72,
+        "risk_cvar_trigger": 0.78,
+        "risk_q20_trigger": 0.76,
+        "avg_drop_tolerance": 0.015,
+    },
     "weighted_ga": {
         "enabled": False,
         "pop_size": 22,
@@ -62,6 +103,22 @@ DEFAULT_SOLVER_SETTINGS: Dict[str, Dict[str, Any]] = {
         "w": 0.72,
         "c1": 1.45,
         "c2": 1.45,
+        "random_seed": 2026,
+    },
+    "pso_nsga2_v3_hybrid": {
+        "enabled": False,
+        "pso_swarm_size": 24,
+        "pso_max_iter": 16,
+        "pso_w": 0.72,
+        "pso_c1": 1.45,
+        "pso_c2": 1.45,
+        "elite_count": 8,
+        "nsga_pop_size": 20,
+        "nsga_max_gen": 50,
+        "seed_baselines": True,
+        "early_stop_patience": 6,
+        "early_stop_delta": 0.0003,
+        "adaptive_budget": True,
         "random_seed": 2026,
     },
     "simulated_annealing": {
@@ -279,6 +336,48 @@ class ScenarioRunner:
                 adaptive_budget=bool(nsga2_v3_conf.get("adaptive_budget", True)),
             )
 
+        nsga2_v31_conf = self.solver_settings["nsga2_v31"]
+        if nsga2_v31_conf.get("enabled", False):
+            solvers["NSGA-II v3.1"] = NSGA2V31Solver(
+                pop_size=int(nsga2_v31_conf.get("pop_size", 24)),
+                max_gen=int(nsga2_v31_conf.get("max_gen", 60)),
+                seed_baselines=bool(nsga2_v31_conf.get("seed_baselines", True)),
+                early_stop_patience=int(nsga2_v31_conf.get("early_stop_patience", 8)),
+                early_stop_delta=float(nsga2_v31_conf.get("early_stop_delta", 1e-4)),
+                adaptive_budget=bool(nsga2_v31_conf.get("adaptive_budget", True)),
+                cvar_alpha=float(nsga2_v31_conf.get("cvar_alpha", 0.2)),
+                stage1_min_floor=float(nsga2_v31_conf.get("stage1_min_floor", 0.35)),
+                stage1_cvar_floor=float(nsga2_v31_conf.get("stage1_cvar_floor", 0.45)),
+                weight_mean=float(nsga2_v31_conf.get("weight_mean", 0.25)),
+                weight_wmean=float(nsga2_v31_conf.get("weight_wmean", 0.10)),
+                weight_min=float(nsga2_v31_conf.get("weight_min", 0.20)),
+                weight_q20=float(nsga2_v31_conf.get("weight_q20", 0.20)),
+                weight_cvar=float(nsga2_v31_conf.get("weight_cvar", 0.25)),
+            )
+
+        nsga2_v32_conf = self.solver_settings["nsga2_v32_hybrid"]
+        if nsga2_v32_conf.get("enabled", False):
+            solvers["NSGA-II v3.2 Hybrid"] = NSGA2V32HybridSolver(
+                pop_size=int(nsga2_v32_conf.get("pop_size", 20)),
+                max_gen=int(nsga2_v32_conf.get("max_gen", 50)),
+                seed_baselines=bool(nsga2_v32_conf.get("seed_baselines", True)),
+                early_stop_patience=int(nsga2_v32_conf.get("early_stop_patience", 6)),
+                early_stop_delta=float(nsga2_v32_conf.get("early_stop_delta", 3e-4)),
+                adaptive_budget=bool(nsga2_v32_conf.get("adaptive_budget", True)),
+                cvar_alpha=float(nsga2_v32_conf.get("cvar_alpha", 0.2)),
+                stage1_min_floor=float(nsga2_v32_conf.get("stage1_min_floor", 0.3)),
+                stage1_cvar_floor=float(nsga2_v32_conf.get("stage1_cvar_floor", 0.4)),
+                weight_mean=float(nsga2_v32_conf.get("weight_mean", 0.28)),
+                weight_wmean=float(nsga2_v32_conf.get("weight_wmean", 0.12)),
+                weight_min=float(nsga2_v32_conf.get("weight_min", 0.19)),
+                weight_q20=float(nsga2_v32_conf.get("weight_q20", 0.18)),
+                weight_cvar=float(nsga2_v32_conf.get("weight_cvar", 0.23)),
+                risk_min_trigger=float(nsga2_v32_conf.get("risk_min_trigger", 0.72)),
+                risk_cvar_trigger=float(nsga2_v32_conf.get("risk_cvar_trigger", 0.78)),
+                risk_q20_trigger=float(nsga2_v32_conf.get("risk_q20_trigger", 0.76)),
+                avg_drop_tolerance=float(nsga2_v32_conf.get("avg_drop_tolerance", 0.015)),
+            )
+
         weighted_ga_conf = self.solver_settings["weighted_ga"]
         if weighted_ga_conf.get("enabled", False):
             solvers["加权遗传算法"] = WeightedGASolver(
@@ -297,6 +396,26 @@ class ScenarioRunner:
                 c1=float(pso_conf.get("c1", 1.45)),
                 c2=float(pso_conf.get("c2", 1.45)),
                 random_seed=int(pso_conf.get("random_seed", self.run_settings["global_seed"])),
+            )
+
+        pso_nsga_v3_conf = self.solver_settings["pso_nsga2_v3_hybrid"]
+        if pso_nsga_v3_conf.get("enabled", False):
+            solvers["PSO+NSGA-II v3 Hybrid"] = PSONSGA2V3HybridSolver(
+                pso_swarm_size=int(pso_nsga_v3_conf.get("pso_swarm_size", 24)),
+                pso_max_iter=int(pso_nsga_v3_conf.get("pso_max_iter", 16)),
+                pso_w=float(pso_nsga_v3_conf.get("pso_w", 0.72)),
+                pso_c1=float(pso_nsga_v3_conf.get("pso_c1", 1.45)),
+                pso_c2=float(pso_nsga_v3_conf.get("pso_c2", 1.45)),
+                elite_count=int(pso_nsga_v3_conf.get("elite_count", 8)),
+                nsga_pop_size=int(pso_nsga_v3_conf.get("nsga_pop_size", 20)),
+                nsga_max_gen=int(pso_nsga_v3_conf.get("nsga_max_gen", 50)),
+                seed_baselines=bool(pso_nsga_v3_conf.get("seed_baselines", True)),
+                early_stop_patience=int(pso_nsga_v3_conf.get("early_stop_patience", 6)),
+                early_stop_delta=float(pso_nsga_v3_conf.get("early_stop_delta", 3e-4)),
+                adaptive_budget=bool(pso_nsga_v3_conf.get("adaptive_budget", True)),
+                random_seed=int(
+                    pso_nsga_v3_conf.get("random_seed", self.run_settings["global_seed"])
+                ),
             )
 
         sa_conf = self.solver_settings["simulated_annealing"]

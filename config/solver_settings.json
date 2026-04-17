@@ -13,10 +13,10 @@
     "visualization_sample_scenarios": 10
   },
   "simple_average": {
-    "enabled": false
+    "enabled": true
   },
   "priority": {
-    "enabled": false
+    "enabled": true
   },
   "nsga2": {
     "enabled": false,
@@ -46,7 +46,7 @@
     "adaptive_budget": true
   },
   "weighted_ga": {
-    "enabled": true,
+    "enabled": false,
     "pop_size": 22,
     "max_gen": 45,
     "mutation_rate": 0.12,
@@ -61,8 +61,24 @@
     "c2": 1.45,
     "random_seed": 2026
   },
-  "simulated_annealing": {
+  "pso_nsga2_v3_hybrid": {
     "enabled": true,
+    "pso_swarm_size": 30,
+    "pso_max_iter": 24,
+    "pso_w": 0.72,
+    "pso_c1": 1.45,
+    "pso_c2": 1.45,
+    "elite_count": 8,
+    "nsga_pop_size": 20,
+    "nsga_max_gen": 70,
+    "seed_baselines": true,
+    "early_stop_patience": 6,
+    "early_stop_delta": 0.0003,
+    "adaptive_budget": true,
+    "random_seed": 2026
+  },
+  "simulated_annealing": {
+    "enabled": false,
     "max_iter": 900,
     "t0": 1.0,
     "alpha": 0.992,
@@ -76,7 +92,7 @@
     "random_seed": 2026
   },
   "sma": {
-    "enabled": true,
+    "enabled": false,
     "agent_count": 24,
     "max_iter": 45,
     "random_seed": 2026
@@ -86,5 +102,43 @@
     "agent_count": 24,
     "max_iter": 45,
     "random_seed": 2026
+  },
+  "nsga2_v31": {
+    "enabled": true,
+    "pop_size": 20,
+    "max_gen": 50,
+    "seed_baselines": true,
+    "early_stop_patience": 6,
+    "early_stop_delta": 0.0003,
+    "adaptive_budget": true,
+    "cvar_alpha": 0.2,
+    "stage1_min_floor": 0.3,
+    "stage1_cvar_floor": 0.4,
+    "weight_mean": 0.28,
+    "weight_wmean": 0.12,
+    "weight_min": 0.19,
+    "weight_q20": 0.18,
+    "weight_cvar": 0.23
+  },
+  "nsga2_v32_hybrid": {
+    "enabled": true,
+    "pop_size": 20,
+    "max_gen": 50,
+    "seed_baselines": true,
+    "early_stop_patience": 6,
+    "early_stop_delta": 0.0003,
+    "adaptive_budget": true,
+    "cvar_alpha": 0.2,
+    "stage1_min_floor": 0.3,
+    "stage1_cvar_floor": 0.4,
+    "weight_mean": 0.28,
+    "weight_wmean": 0.12,
+    "weight_min": 0.19,
+    "weight_q20": 0.18,
+    "weight_cvar": 0.23,
+    "risk_min_trigger": 0.72,
+    "risk_cvar_trigger": 0.78,
+    "risk_q20_trigger": 0.76,
+    "avg_drop_tolerance": 0.015
   }
 }

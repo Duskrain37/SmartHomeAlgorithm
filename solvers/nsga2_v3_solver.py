@@ -1,7 +1,21 @@
-"""NSGA-II v3 求解器。
+"""NSGA-II v3 求解器（效率增强版）。
 
-核心思想：在 v2 上加入向量化排序、早停机制与自适应预算以提升效率。
-目标是在保持解质量的同时减少无效迭代，提升大规模场景下的运行速度。
+原理与计算步骤：
+1) 自适应预算：根据复杂度 complexity=用户数*设备数动态缩放 pop_size 与 max_gen。
+2) 向量化排序：用矩阵比较实现 non-dominated sort，减少 Python 双重循环。
+3) 常规进化：执行选择、交叉、变异与环境选择，保持 Pareto 多样性。
+4) 早停监控：每代监测第一前沿最好分，若连续 patience 代提升 < delta 则停止。
+5) 终局择解：在第一前沿按联合评分挑选最终输出，并记录 v3 元信息。
+
+核心目标是“在不明显损失质量的前提下缩短平均求解时间”。
+
+参考文献：
+- Deb, K., et al. (2002). NSGA-II.
+    https://doi.org/10.1109/4235.996017
+- Jensen, M. T. (2003). Reducing the run-time complexity of multiobjective EAs.
+    https://doi.org/10.1109/TEVC.2003.817234
+- Prechelt, L. (1998). Early stopping — but when?
+    https://link.springer.com/chapter/10.1007/3-540-49430-8_3
 """
 
 from __future__ import annotations

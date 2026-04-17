@@ -1,6 +1,7 @@
 from typing import List, Dict, Any, Tuple
 
 import matplotlib.pyplot as plt
+from matplotlib.ticker import FormatStrFormatter
 import numpy as np
 import pandas as pd
 
@@ -144,7 +145,7 @@ def plot_scenario_comparison(
                 ax.text(
                     bar.get_x() + bar.get_width() / 2,
                     height + 0.01,
-                    f"{height:.2f}",
+                    f"{height:.3f}",
                     ha="center",
                     va="bottom",
                     fontsize=8,
@@ -156,6 +157,7 @@ def plot_scenario_comparison(
     ax.set_xticks(x)
     ax.set_xticklabels(scenarios, rotation=20, ha="right")
     ax.set_ylim(0, 1.0)
+    ax.yaxis.set_major_formatter(FormatStrFormatter("%.3f"))
     ax.grid(axis="y", linestyle="--", alpha=0.25)
     ax.legend(loc="lower right", fontsize=10, frameon=True)
     
@@ -200,7 +202,7 @@ def plot_heatmap(
         for j in range(mat.shape[1]):
             val = mat[i, j]
             if not np.isnan(val):
-                ax.text(j, i, f"{val:.2f}", ha="center", va="center", fontsize=10, color="#0f172a")
+                ax.text(j, i, f"{val:.3f}", ha="center", va="center", fontsize=10, color="#0f172a")
     
     ax.set_title("满意度热力图（场景 × 方法）", fontsize=14, fontweight="bold")
     ax.set_xticks(np.arange(len(methods)))
@@ -224,43 +226,47 @@ def plot_heatmap(
 
 
 def plot_method_metric_lines(
-    df: pd.DataFrame,
-    avg_df: pd.DataFrame,
-    methods: List[str],
+    score_df: pd.DataFrame,
     palette: Dict[str, str],
     save_path: str = None,
     show: bool = True,
 ):
-    """图3：不同算法的平均满意度-稳定性-最差保障折线图。"""
-    rows = []
-    for method in methods:
-        method_avg = avg_df[avg_df["方法"] == method]
-        avg_sat = float(method_avg["平均满意度"].mean())
-        stability = float(1 - method_avg["平均满意度"].std(ddof=0))
-        worst = float(df[df["方法"] == method].groupby("场景")["满意度"].min().mean())
-        rows.append(
-            {
-                "方法": method,
-                "平均满意度": avg_sat,
-                "稳定性": stability,
-                "最差保障": worst,
-            }
-        )
+    """图3：综合得分-质量得分-平均满意度-稳定性-最差保障折线图。"""
+    if score_df.empty:
+        return None
 
-    metric_df = pd.DataFrame(rows).sort_values("平均满意度", ascending=False).reset_index(drop=True)
+    metric_df = score_df.sort_values("综合得分", ascending=False).reset_index(drop=True)
     x = np.arange(len(metric_df))
 
     fig, ax = plt.subplots(figsize=(12, 6), facecolor="#f8fafc")
-    ax.plot(x, metric_df["平均满意度"], marker="o", linewidth=2.4, label="平均满意度", color="#f59e0b")
-    ax.plot(x, metric_df["稳定性"], marker="s", linewidth=2.2, label="稳定性", color="#16a34a")
-    ax.plot(x, metric_df["最差保障"], marker="^", linewidth=2.2, label="最差保障", color="#dc2626")
+    ax.plot(
+        x,
+        metric_df["综合得分"],
+        marker="o",
+        markersize=7,
+        linewidth=3.4,
+        label="综合得分(质量优先)",
+        color="#111827",
+        zorder=5,
+    )
+    ax.plot(x, metric_df["质量得分"], marker="D", linewidth=2.2, label="质量得分", color="#f59e0b")
+    ax.plot(x, metric_df["平均满意度"], marker="s", linewidth=2.0, label="平均满意度", color="#2563eb")
+    ax.plot(x, metric_df["稳定性"], marker="^", linewidth=2.0, label="稳定性", color="#16a34a")
+    ax.plot(x, metric_df["最差保障"], marker="v", linewidth=2.0, label="最差保障", color="#dc2626")
 
-    ax.set_title("不同算法：平均满意度-稳定性-最差保障", fontsize=14, fontweight="bold")
+    ax.set_title("不同算法：综合得分与质量核心指标对比", fontsize=14, fontweight="bold")
     ax.set_xlabel("算法", fontsize=12)
     ax.set_ylabel("指标值", fontsize=12)
     ax.set_xticks(x)
     ax.set_xticklabels(metric_df["方法"].tolist(), rotation=20, ha="right")
-    ax.set_ylim(0, 1.02)
+    y_values = metric_df[["综合得分", "质量得分", "平均满意度", "稳定性", "最差保障"]].to_numpy()
+    y_min = float(np.min(y_values))
+    y_max = float(np.max(y_values))
+    if y_max <= y_min:
+        y_max = y_min + 1e-6
+    else:
+        y_max = min(1.02, y_max + 0.01)
+    ax.set_ylim(y_min, y_max)
     ax.grid(True, linestyle="--", alpha=0.25)
     ax.legend(loc="lower right", frameon=True)
 
@@ -429,12 +435,12 @@ def plot_user_perceived_distribution(
     return fig
 
 
-def _rank_methods(
+def _build_method_score_frame(
     df: pd.DataFrame,
     avg_df: pd.DataFrame,
     all_results: List[Dict[str, Any]],
-) -> List[Tuple[str, Tuple[float, float, float, float, float, float]]]:
-    method_scores = {}
+) -> pd.DataFrame:
+    rows = []
 
     time_stats: Dict[str, List[float]] = {}
     for item in all_results:
@@ -451,17 +457,20 @@ def _rank_methods(
         for method, values in time_stats.items()
     }
 
+    # 质量优先口径：只在明显过慢时施加轻惩罚，正常速度不计权重
     if mean_times:
-        t_min = min(mean_times.values())
-        t_max = max(mean_times.values())
+        baseline_time = float(np.median(list(mean_times.values())))
     else:
-        t_min, t_max = 0.0, 1.0
+        baseline_time = 0.1
 
-    def _normalize_speed(t: float) -> float:
-        # time 越小速度越高，映射到 [0,1]
-        if t_max <= t_min:
-            return 1.0
-        return float((t_max - t) / (t_max - t_min))
+    slow_threshold = max(0.001, 2.0 * baseline_time)
+
+    def _slow_penalty(t: float) -> float:
+        if t <= slow_threshold:
+            return 0.0
+        ratio = t / slow_threshold
+        # 惩罚上限较小，避免速度喧宾夺主
+        return float(min(0.08, 0.04 * (ratio - 1.0)))
 
     for method in avg_df["方法"].unique():
         method_data = avg_df[avg_df["方法"] == method]
@@ -470,17 +479,46 @@ def _rank_methods(
         user_min_avg = float(df[df["方法"] == method].groupby("场景")["满意度"].min().mean())
         quality_score = avg_sat * 0.5 + stability * 0.25 + user_min_avg * 0.25
         mean_time = float(mean_times.get(method, 0.0))
-        speed_score = _normalize_speed(mean_time)
-        speed_quality_score = 0.7 * quality_score + 0.3 * speed_score
-        method_scores[method] = (
-            speed_quality_score,
-            quality_score,
-            avg_sat,
-            stability,
-            user_min_avg,
-            mean_time,
+        penalty = _slow_penalty(mean_time)
+        final_score = quality_score - penalty
+        rows.append(
+            {
+                "方法": method,
+                "综合得分": final_score,
+                "质量得分": quality_score,
+                "平均满意度": avg_sat,
+                "稳定性": stability,
+                "最差保障": user_min_avg,
+                "均时(s)": mean_time,
+                "超慢惩罚": penalty,
+            }
         )
-    return sorted(method_scores.items(), key=lambda x: x[1][0], reverse=True)
+    return pd.DataFrame(rows).sort_values("综合得分", ascending=False).reset_index(drop=True)
+
+
+def _rank_methods(
+    df: pd.DataFrame,
+    avg_df: pd.DataFrame,
+    all_results: List[Dict[str, Any]],
+) -> List[Tuple[str, Tuple[float, float, float, float, float, float, float]]]:
+    score_df = _build_method_score_frame(df, avg_df, all_results)
+    ranked = []
+    for _, row in score_df.iterrows():
+        ranked.append(
+            (
+                row["方法"],
+                (
+                    float(row["综合得分"]),
+                    float(row["质量得分"]),
+                    float(row["平均满意度"]),
+                    float(row["稳定性"]),
+                    float(row["最差保障"]),
+                    float(row["均时(s)"]),
+                    float(row["超慢惩罚"]),
+                ),
+            )
+        )
+    return ranked
 
 
 def visualize_comprehensive_results(
@@ -540,21 +578,32 @@ def visualize_comprehensive_results(
     # 打印数据概览
     _print_summary(df, avg_df)
     
-    # 打印排名信息
+    # 打印排名信息（综合得分采用质量优先口径）
+    score_df = _build_method_score_frame(df, avg_df, all_results)
     ranked_methods = _rank_methods(df, avg_df, all_results)
     print("\n" + "=" * 88)
     print("算法综合排名")
     print("=" * 88)
     print(
-        f"{'排名':<6} {'方法':<24} {'速质综合分':<12} {'质量得分':<10} "
-        f"{'平均满意度':<12} {'稳定性':<10} {'最差保障':<10} {'均时(s)':<10}"
+        f"{'排名':<6} {'方法':<24} {'综合得分':<12} {'质量得分':<10} "
+        f"{'平均满意度':<12} {'稳定性':<10} {'最差保障':<10} {'均时(s)':<10} {'超慢惩罚':<10}"
     )
     print("-" * 88)
-    for i, (method, (sq_score, q_score, avg_sat, stability, worst, mean_time)) in enumerate(ranked_methods, 1):
+    for i, (method, (qf_score, q_score, avg_sat, stability, worst, mean_time, penalty)) in enumerate(ranked_methods, 1):
         print(
-            f"{i:<6} {method:<24} {sq_score:<12.3f} {q_score:<10.3f} "
-            f"{avg_sat:<12.3f} {stability:<10.3f} {worst:<10.3f} {mean_time:<10.3f}"
+            f"{i:<6} {method:<24} {qf_score:<12.3f} {q_score:<10.3f} "
+            f"{avg_sat:<12.3f} {stability:<10.3f} {worst:<10.3f} {mean_time:<10.3f} {penalty:<10.3f}"
         )
+    print("-" * 88)
+    print("指标说明:")
+    print("1) 综合得分: 以质量得分为主，仅对明显慢于基线的算法施加轻微惩罚。")
+    print("   公式: 综合得分 = 质量得分 - 超慢惩罚")
+    print("2) 质量得分: 0.50*平均满意度 + 0.25*稳定性 + 0.25*最差保障")
+    print("3) 平均满意度: 各场景平均满意度的跨场景均值，衡量整体体验。")
+    print("4) 稳定性: 1 - std(场景平均满意度)，越高表示跨场景波动越小。")
+    print("5) 最差保障: 各场景最差用户满意度的平均值，衡量尾部用户保障。")
+    print("6) 均时(s): 每个算法在场景上的平均求解耗时（秒）。")
+    print("7) 超慢惩罚: 仅当均时超过阈值(2*中位耗时)时生效，且惩罚上限较小。")
     print("=" * 88)
     
     # 单独绘制每个图表
@@ -571,7 +620,7 @@ def visualize_comprehensive_results(
     # 图2：算法指标折线图
     print("  - 生成算法指标折线图...")
     plot_method_metric_lines(
-        df, avg_df, methods, palette,
+        score_df, palette,
         save_path=f"{save_dir}/method_metrics_line.png" if save_dir else None,
         show=show_plots,
     )

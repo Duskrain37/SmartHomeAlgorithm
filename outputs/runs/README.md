@@ -1,19 +1,8 @@
-# outputs/runs 目录
+﻿# outputs/runs（v1.4）
 
-## 目的
-存放 `ScenarioRunner` 导出的运行记录 JSON。
+## 作用
+保存 ScenarioRunner 输出的每次运行 JSON。
 
 ## 说明
-- 该目录下的 JSON 由运行时自动生成。
-- 可定期清理历史文件，只保留需要对比的记录。
-
----
-
-# outputs/runs Folder
-
-## Purpose
-Store run-record JSON files exported by `ScenarioRunner`.
-
-## Notes
-- JSON files in this folder are generated automatically at runtime.
-- You can periodically clean old files and keep only needed checkpoints.
+- 文件由运行自动生成。
+- 建议定期归档或清理旧 run，保留关键里程碑记录。

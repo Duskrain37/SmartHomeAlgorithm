@@ -1,7 +1,21 @@
-"""简单平均法求解器。
+"""简单平均法求解器（Simple Averaging Baseline）。
 
-核心思想：对每个设备收集所有活跃用户偏好并取平均，作为最终控制值。
-优点是实现简单、速度快；缺点是无法显式处理用户冲突与公平性权衡。
+原理与计算步骤：
+1) 对每个设备 d 收集所有活跃用户的偏好值 p_{u,d}。
+2) 计算设备控制值 x_d = mean_u(p_{u,d})。
+3) 将 x_d 裁剪到设备物理范围 [l_d, h_d]（防止越界）。
+4) 若该设备没有任何偏好输入，则回退为中点 (l_d + h_d)/2。
+5) 用场景评价函数得到每位用户满意度并汇总均值/最差值。
+
+该方法是低成本基线，主要用于对照复杂优化算法在公平性与冲突处理上的提升幅度。
+
+参考文献：
+- Clemen, R. T. (1989). Combining forecasts: A review and annotated bibliography.
+    https://doi.org/10.1016/0169-2070(89)90012-5
+- Genest, C., & Zidek, J. V. (1986). Combining probability distributions: A critique and bibliography.
+    https://doi.org/10.1214/ss/1177013818
+- Karsu, O., & Morton, A. (2015). Inequity averse optimization in operational research.
+    https://doi.org/10.1016/j.ejor.2015.03.001
 """
 
 import numpy as np

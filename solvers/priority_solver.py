@@ -1,7 +1,21 @@
-"""优先级法求解器。
+"""优先级法求解器（Priority-first Heuristic）。
 
-核心思想：先按用户权重选出最高优先级用户，再尽量满足该用户的设备偏好。
-适用于强调关键用户保障的场景，但可能牺牲整体平均满意度和公平性。
+原理与计算步骤：
+1) 从活跃用户集合中读取权重 w_u，选择权重最高用户 u* = argmax_u w_u。
+2) 对每个设备 d，优先采用 u* 的偏好值 p_{u*,d} 作为控制值 x_d。
+3) 若 p_{u*,d} 缺失，则回退到设备中点 (l_d + h_d)/2。
+4) 对 x_d 做边界裁剪 x_d <- clip(x_d, l_d, h_d)。
+5) 评估全体用户满意度，形成“关键用户优先”下的系统结果。
+
+该方法常用于服务等级差异明显的策略场景，可解释性强但公平性风险较高。
+
+参考文献：
+- Saaty, T. L. (1980). The Analytic Hierarchy Process.
+    https://doi.org/10.1007/978-1-4613-2801-1
+- Yager, R. R. (1988). On ordered weighted averaging aggregation operators.
+    https://doi.org/10.1109/21.87068
+- Karsu, O., & Morton, A. (2015). Inequity averse optimization in operational research.
+    https://doi.org/10.1016/j.ejor.2015.03.001
 """
 
 import numpy as np

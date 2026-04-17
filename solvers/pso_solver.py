@@ -1,7 +1,23 @@
 """粒子群优化（PSO）求解器。
 
-核心思想：粒子在个体历史最优与群体最优引导下更新速度与位置进行搜索。
-连续变量问题中收敛较快，但在复杂约束和多峰场景可能早熟收敛。
+原理与计算步骤：
+1) 初始化粒子位置 x_i 与速度 v_i，并记录个体最优 pbest_i。
+2) 在全体 pbest 中选全局最优 gbest。
+3) 每轮按公式更新：
+     v <- w*v + c1*r1*(pbest-x) + c2*r2*(gbest-x)
+     x <- x + v，并裁剪到设备边界。
+4) 若新位置分数更好，则更新 pbest；若优于全局则更新 gbest。
+5) 迭代 max_iter 后输出 gbest 对应解。
+
+PSO 在连续控制问题中速度较快，适合作为与 NSGA 系列对比的强基线。
+
+参考文献：
+- Kennedy, J., & Eberhart, R. (1995). Particle swarm optimization.
+    https://doi.org/10.1109/ICNN.1995.488968
+- Shi, Y., & Eberhart, R. (1998). A modified particle swarm optimizer.
+    https://doi.org/10.1109/ICEC.1998.699146
+- Clerc, M., & Kennedy, J. (2002). The particle swarm explosion, stability, and convergence.
+    https://doi.org/10.1109/4235.985692
 """
 
 from __future__ import annotations

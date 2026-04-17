@@ -1,7 +1,22 @@
 """多次重启的 NSGA-II 求解器（quality-first 版本）。
 
-核心思想：对 NSGA-II 进行多次不同随机种子重启，并选择质量更高的解。
-通过重启降低陷入局部最优的风险，通常提升最差用户保障与解稳定性。
+原理与计算步骤：
+1) 设定重启次数 R 与种群/代数预算。
+2) 对 r=1..R：使用不同随机种子运行一次完整 NSGA-II。
+3) 每次运行结束后，计算单次结果质量分：
+     score = 0.5 * avg_satisfaction + 0.5 * min_satisfaction。
+4) 从 R 次结果中选择 score 最大者作为最终输出。
+5) 若异常导致无有效结果，则回退到一次标准 NSGA-II 解。
+
+该方法属于 multi-start 框架，核心是用多次随机初始化提升全局搜索鲁棒性。
+
+参考文献：
+- Martí, R., et al. (2018). Multi-start methods.
+    https://doi.org/10.1007/978-1-4939-6530-4_11
+- Luby, M., et al. (1993). Optimal speedup of Las Vegas algorithms.
+    https://doi.org/10.1016/0022-0000(93)90029-9
+- Deb, K., et al. (2002). NSGA-II.
+    https://doi.org/10.1109/4235.996017
 """
 
 from typing import Dict, Any, Optional

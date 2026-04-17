@@ -1,0 +1,24 @@
+{
+  "scenario_count": 100,
+  "pso": {
+    "method": "粒子群优化",
+    "avg_satisfaction": 0.8493924111662242,
+    "worst_guarantee": 0.7255058324170275,
+    "stability": 0.8583134163863164,
+    "mean_solve_time_sec": 0.5426185790001182,
+    "quality_score": 0.820651017783948,
+    "penalty": 0.0,
+    "final_score": 0.820651017783948
+  },
+  "hybrid": {
+    "method": "PSO+NSGA-II v3 Hybrid",
+    "avg_satisfaction": 0.8555332715123564,
+    "worst_guarantee": 0.707716867671775,
+    "stability": 0.8649842229290604,
+    "mean_solve_time_sec": 0.5098394979999648,
+    "quality_score": 0.820941908406387,
+    "penalty": 0.0,
+    "final_score": 0.820941908406387
+  },
+  "gap_vs_pso": 0.00029089062243903285
+}

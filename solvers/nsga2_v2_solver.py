@@ -1,7 +1,22 @@
-"""NSGA-II v2 求解器。
+"""NSGA-II v2 求解器（热启动 + 联合目标评分）。
 
-核心思想：在 NSGA-II 基础上增加热启动（平均法/优先级法/用户偏好解）与联合评分。
-相较基础版本更偏向均值表现与公平性折中，适合多用户冲突场景。
+原理与计算步骤：
+1) 热启动初始化：将平均法解、优先级法解、用户偏好解以及扰动解注入初始种群。
+2) 目标扩展：除用户维度目标外，额外加入均值、加权均值、最差值与几何均值目标。
+3) 按 NSGA-II 执行排序/选择/交叉/变异迭代。
+4) 在第一前沿中计算最终选择分：
+     select_score = 0.7*mean + 0.1*wmean + 0.1*min + 0.1*geo_mean。
+5) 选择 select_score 最大解作为部署结果，同时输出缓存统计。
+
+该版本相当于在经典 NSGA-II 上加入启发式先验与业务偏好重加权。
+
+参考文献：
+- Deb, K., et al. (2002). NSGA-II.
+    https://doi.org/10.1109/4235.996017
+- Krasnogor, N., & Smith, J. (2005). A tutorial for competent memetic algorithms.
+    https://doi.org/10.1007/3-540-32394-7_3
+- Coello Coello, C. A. (2006). Evolutionary multi-objective optimization: A historical view.
+    https://doi.org/10.1109/MCI.2006.1597059
 """
 
 from typing import Dict, Any, List

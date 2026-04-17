@@ -1,25 +1,10 @@
-# src/pipeline 目录
+﻿# src/pipeline 目录（v1.4）
 
-## 目的
-场景执行的管道与编排层。
+## 作用
+封装场景运行编排、算法执行与记录导出。
 
-## 文件
-- `runner.py`：`ScenarioRunner` 实现与运行记录逻辑
+## 当前文件
+- runner.py：ScenarioRunner 主实现
 
-## 用法
-从以下位置导入 runner：
-- `from src.pipeline.runner import ScenarioRunner`
-
----
-
-# src/pipeline Folder
-
-## Purpose
-Pipeline and orchestration layer for scenario execution.
-
-## Files
-- `runner.py`: `ScenarioRunner` implementation and run recording logic
-
-## Usage
-Import runner from:
-- `from src.pipeline.runner import ScenarioRunner`
+## 导入示例
+from src.pipeline.runner import ScenarioRunner

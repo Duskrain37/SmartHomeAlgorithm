@@ -1,7 +1,23 @@
 """加权和遗传算法（Weighted-sum GA）。
 
-核心思想：将多目标满意度压缩为单一加权评分，再用遗传算法优化该评分。
-实现成本低、对比性强，但对权重敏感，难完整覆盖 Pareto 前沿。
+原理与计算步骤：
+1) 初始化种群 P，个体为设备控制向量 x。
+2) 用加权标量目标打分：
+     score(x)=0.55*mean_sat + 0.30*min_sat + 0.15*geo_mean_sat。
+3) 概率选择父代（按适应度归一化）。
+4) 连续交叉（线性混合）产生子代，再用高斯扰动做变异。
+5) 精英保留：保留当前最优个体进入下一代，迭代到 max_gen。
+6) 输出最高 score 的个体。
+
+该方法易实现、速度快，但受权重设定影响较大，难覆盖完整多目标前沿。
+
+参考文献：
+- Holland, J. H. (1975). Adaptation in Natural and Artificial Systems.
+    https://press.umich.edu/Books/A/Adaptation-in-Natural-and-Artificial-Systems2
+- Goldberg, D. E. (1989). Genetic Algorithms in Search, Optimization and Machine Learning.
+    https://doi.org/10.5555/534133
+- Miettinen, K. (1999). Nonlinear Multiobjective Optimization (weighted-sum scalarization).
+    https://doi.org/10.1007/978-1-4615-5563-6
 """
 
 from __future__ import annotations

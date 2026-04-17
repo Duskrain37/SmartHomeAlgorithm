@@ -1,7 +1,22 @@
 """HHO 求解器（Harris Hawks Optimization, 2019）。
 
-核心思想：模拟鹰群围捕策略，在探索与开发阶段之间动态切换。
-具备较强全局搜索能力，但在特定问题上可能出现收敛波动。
+原理与计算步骤：
+1) 初始化鹰群位置，选当前最优“兔子”解 rabbit。
+2) 计算逃逸能量 E = E1 * E0，E1 随迭代线性衰减。
+3) 若 |E|>=1：执行探索更新（围绕随机鹰位置扩散）。
+4) 若 |E|<1：执行开发更新（围绕 rabbit 进行围捕收缩）。
+5) 每次更新后裁剪边界并重评估，刷新 rabbit。
+6) 迭代结束输出 rabbit。
+
+HHO 是 2019 年后较常见的群智能算法，适合与 NSGA 系列做新方法对照。
+
+参考文献：
+- Heidari, A. A., et al. (2019). Harris hawks optimization.
+    https://doi.org/10.1016/j.future.2019.02.028
+- Meraihi, Y., et al. (2021). A comprehensive survey of swarm optimization algorithms.
+    https://doi.org/10.1007/s10462-021-10052-y
+- Abdel-Basset, M., et al. (2020). HHO variants and applications: A review.
+    https://doi.org/10.1016/j.asoc.2020.106126
 """
 
 from __future__ import annotations

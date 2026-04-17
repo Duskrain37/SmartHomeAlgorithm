@@ -1,7 +1,22 @@
 """SMA 求解器（Slime Mould Algorithm, 2020）。
 
-核心思想：利用适应度驱动的权重更新模拟黏菌觅食行为，实现自适应搜索。
-在非线性问题中有较好探索能力，但参数与随机性会影响稳定性。
+原理与计算步骤：
+1) 初始化黏菌个体位置并按适应度排序。
+2) 依据“最佳/最差适应度差”构造自适应权重 w_i。
+3) 计算接近概率 p_i=tanh(|fit_i-fit_best|)，平衡探索/开发。
+4) 以 p_i 决定是向最优解邻域靠拢还是执行收缩漂移更新。
+5) 更新后裁剪边界并重新评估，循环至 max_iter。
+6) 输出全局最佳个体。
+
+SMA 属于 2020 年提出的新型群智能策略，具有较强自适应搜索特征。
+
+参考文献：
+- Li, S., et al. (2020). Slime mould algorithm.
+    https://doi.org/10.1016/j.future.2020.03.055
+- Meraihi, Y., et al. (2021). Swarm intelligence survey.
+    https://doi.org/10.1007/s10462-021-10052-y
+- Abdollahzadeh, B., et al. (2022). Recent nature-inspired optimizers review.
+    https://doi.org/10.1016/j.knosys.2022.108779
 """
 
 from __future__ import annotations

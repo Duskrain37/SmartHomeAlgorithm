@@ -1,7 +1,22 @@
 """NSGA-II 多目标进化求解器（quantity-first 版本）。
 
-核心思想：通过非支配排序与拥挤度距离维护 Pareto 前沿，在多目标之间做平衡搜索。
-该版本以多用户满意度向量为核心目标，强调覆盖更多用户目标维度。
+原理与计算步骤：
+1) 初始化种群：在设备边界 [l_d, h_d] 内随机采样候选解向量 x。
+2) 目标构建：对每个解计算用户满意度向量 s(x)，并转成最小化目标 f(x)=-s(x)。
+3) 非支配排序：按 Pareto 支配关系分层（front 0,1,2...）。
+4) 拥挤距离：在同层内计算 crowding distance，鼓励解分布多样性。
+5) 锦标赛选择：按“更低 rank + 更高 crowding”选父代。
+6) 交叉变异：使用 SBX 交叉与多项式变异产生子代。
+7) 环境选择：父代+子代合并，再按 rank/crowding 截断到固定种群规模。
+8) 终止并择解：从第一前沿中按均值与最差满意度加权选最终部署解。
+
+参考文献：
+- Deb, K., et al. (2002). A fast and elitist multiobjective genetic algorithm: NSGA-II.
+    https://doi.org/10.1109/4235.996017
+- Deb, K., & Agrawal, R. B. (1995). Simulated Binary Crossover for continuous search space.
+    https://doi.org/10.1016/B978-0-08-042984-1.50031-1
+- Deb, K., & Goyal, M. (1996). A combined genetic adaptive search for engineering design.
+    https://doi.org/10.1016/S0045-7825(96)01007-1
 """
 
 import numpy as np

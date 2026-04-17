@@ -1,6 +1,20 @@
-"""求解器抽象基类。
+"""求解器抽象基类（统一接口层）。
 
-定义统一的求解接口与结果格式，保证不同算法可被同一运行管线调度与评估。
+职责与处理步骤：
+1) 规定统一的 solve(scenario) 抽象接口，保证算法可插拔。
+2) 提供统一结果封装：solution/satisfactions/avg/min/user_count。
+3) 由子类负责“如何搜索最优解”，基类负责“如何标准化输出”。
+4) 使 runner 与可视化模块无需关心算法实现细节即可统一评估。
+
+该文件不实现具体优化算法，而是实现算法框架的工程契约层。
+
+参考文献：
+- Gamma, E., et al. (1994). Design Patterns (Strategy/Template Method).
+    https://doi.org/10.5555/186897
+- Martin, R. C. (2000). Design Principles and Design Patterns.
+    https://web.archive.org/web/20231010165136/http://www.objectmentor.com/resources/articles/Principles_and_Patterns.pdf
+- Fowler, M. (2002). Patterns of Enterprise Application Architecture.
+    https://martinfowler.com/books/eaa.html
 """
 
 from abc import ABC, abstractmethod

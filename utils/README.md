@@ -1,25 +1,11 @@
-# utils 目录
+﻿# utils 目录（v1.4）
 
-## 目的
-用于配置和数据集访问的基础设施辅助函数。
+## 作用
+配置与数据访问基础设施。
 
-## 文件
-- `config_loader.py`：目录/索引/场景加载
-- `dataset_api.py`：按划分的数据集迭代抽象
+## 当前文件
+- config_loader.py：配置、索引、场景/数据集加载
+- dataset_api.py：按 split 迭代数据集接口
 
-## 用法
-在 runner/experiments 中使用这些辅助函数，而不是直接读取 JSON 文件。
-
----
-
-# utils Folder
-
-## Purpose
-Infrastructure helpers for config and dataset access.
-
-## Files
-- `config_loader.py`: catalog/index/scenario loading
-- `dataset_api.py`: dataset iteration abstraction by split
-
-## Usage
-Use these helpers in runner/experiments instead of directly reading JSON files.
+## 说明
+runner 与 experiments 应优先复用本目录工具，避免重复读取逻辑。

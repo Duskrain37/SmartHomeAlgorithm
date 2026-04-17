@@ -1,0 +1,28 @@
+{
+  "scenario_count_full": 100,
+  "scenario_count_tune": 30,
+  "best_v31": {
+    "cvar_alpha": 0.2,
+    "stage1_min_floor": 0.3,
+    "stage1_cvar_floor": 0.4,
+    "weight_mean": 0.28,
+    "weight_wmean": 0.12,
+    "weight_min": 0.19,
+    "weight_q20": 0.18,
+    "weight_cvar": 0.23,
+    "metrics_full": {
+      "avg_satisfaction": 0.8386218122304525,
+      "worst_guarantee": 0.7219891667686206,
+      "stability": 0.8472512676053933,
+      "mean_solve_time_sec": 0.6283880800002044,
+      "final_score": 0.8116210147087297
+    }
+  },
+  "baseline_v3_full": {
+    "avg_satisfaction": 0.8492000188870538,
+    "worst_guarantee": 0.6921929604961266,
+    "stability": 0.862066945843389,
+    "mean_solve_time_sec": 0.44398662300005526,
+    "final_score": 0.8131649860284058
+  }
+}

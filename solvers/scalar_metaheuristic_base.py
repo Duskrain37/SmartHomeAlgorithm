@@ -1,6 +1,22 @@
 """单目标元启发式求解公共基类。
 
-封装边界裁剪、缓存评估与统一评分逻辑，供 GA/PSO/SA/HHO/SMA/AO 复用。
+职责与计算步骤：
+1) 提供边界数组与 clip 操作，保证候选解始终可行。
+2) 提供候选解缓存评估，避免重复调用场景代价函数。
+3) 统一标量评分：
+     score = 0.55*mean_sat + 0.30*min_sat + 0.15*geo_mean_sat。
+4) 提供空场景回退结果与通用结果构造，减少各算法重复代码。
+5) 子类仅需实现“生成候选并迭代更新”的搜索策略。
+
+该基类对应“算法骨架 + 可复用算子”的工程化实现方式。
+
+参考文献：
+- Talbi, E.-G. (2009). Metaheuristics: From Design to Implementation.
+    https://doi.org/10.1002/9780470496910
+- Luke, S. (2013). Essentials of Metaheuristics.
+    https://cs.gmu.edu/~sean/book/metaheuristics/
+- Pitzer, E., & Affenzeller, M. (2012). A comprehensive survey on fitness landscape analysis.
+    https://doi.org/10.1007/s10462-012-9347-2
 """
 
 from __future__ import annotations
