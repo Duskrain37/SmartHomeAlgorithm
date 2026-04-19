@@ -3,10 +3,10 @@
     "global_seed": 2026,
     "record_run": true,
     "record_dir": "outputs/runs",
-    "dataset_mode": "100",
+    "dataset_mode": "1000",
     "dataset_catalog_path": "config/datasets/catalog.json",
     "dataset_auto_generate_if_missing": true,
-    "generated_dataset_target_count": 100,
+    "generated_dataset_target_count": 1000,
     "generated_dataset_seed": 2026,
     "dataset_split": "",
     "scenario_limit": 0,
@@ -69,6 +69,12 @@
     "pso_c1": 1.45,
     "pso_c2": 1.45,
     "elite_count": 8,
+    "inject_ratio_min": 0.21,
+    "inject_ratio_max": 0.38,
+    "elite_neighbor_count": 2,
+    "neighbor_noise_scale": 0.033,
+    "diversity_min_dist": 0.075,
+    "nsga_gen_bonus_max_ratio": 0.25,
     "nsga_pop_size": 20,
     "nsga_max_gen": 70,
     "seed_baselines": true,
@@ -92,7 +98,7 @@
     "random_seed": 2026
   },
   "sma": {
-    "enabled": false,
+    "enabled": true,
     "agent_count": 24,
     "max_iter": 45,
     "random_seed": 2026
@@ -104,7 +110,7 @@
     "random_seed": 2026
   },
   "nsga2_v31": {
-    "enabled": true,
+    "enabled": false,
     "pop_size": 20,
     "max_gen": 50,
     "seed_baselines": true,
@@ -121,7 +127,7 @@
     "weight_cvar": 0.23
   },
   "nsga2_v32_hybrid": {
-    "enabled": true,
+    "enabled": false,
     "pop_size": 20,
     "max_gen": 50,
     "seed_baselines": true,

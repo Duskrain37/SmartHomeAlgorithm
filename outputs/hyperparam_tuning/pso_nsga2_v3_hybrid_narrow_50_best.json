@@ -1,0 +1,15 @@
+{
+  "inject_ratio_min": 0.24,
+  "inject_ratio_max": 0.4,
+  "neighbor_noise_scale": 0.025,
+  "nsga_gen_bonus_max_ratio": 0.45,
+  "pso_final_score": 0.8392085351016887,
+  "hybrid_final_score": 0.8406676155153214,
+  "gap_vs_pso": 0.0014590804136327407,
+  "hybrid_avg_satisfaction": 0.8762851670234401,
+  "hybrid_worst_guarantee": 0.7301762149429918,
+  "hybrid_stability": 0.8799239130714139,
+  "hybrid_mean_solve_time_sec": 0.5284621260005224,
+  "hybrid_quality_score": 0.8406676155153214,
+  "hybrid_penalty": 0.0
+}

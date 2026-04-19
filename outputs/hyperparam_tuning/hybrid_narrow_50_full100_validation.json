@@ -1,0 +1,35 @@
+{
+  "scenario_count": 100,
+  "seed": 2026,
+  "hybrid_params_used": {
+    "inject_ratio_min": 0.21,
+    "inject_ratio_max": 0.38,
+    "neighbor_noise_scale": 0.033,
+    "nsga_gen_bonus_max_ratio": 0.25
+  },
+  "pso": {
+    "avg_satisfaction": 0.8493924111662242,
+    "worst_guarantee": 0.7255058324170275,
+    "stability": 0.8583134163863164,
+    "mean_solve_time_sec": 0.5405106819998764,
+    "quality_score": 0.820651017783948,
+    "penalty": 0.0,
+    "final_score": 0.820651017783948
+  },
+  "hybrid": {
+    "avg_satisfaction": 0.8557536006503199,
+    "worst_guarantee": 0.7086472192279618,
+    "stability": 0.8650077931699545,
+    "mean_solve_time_sec": 0.5411267329998373,
+    "quality_score": 0.8212905534246391,
+    "penalty": 0.0,
+    "final_score": 0.8212905534246391
+  },
+  "gap_vs_pso": 0.0006395356406910802,
+  "scenario_win_loss_tie_by_avg_sat": {
+    "win": 68,
+    "loss": 32,
+    "tie": 0,
+    "win_rate": 0.68
+  }
+}

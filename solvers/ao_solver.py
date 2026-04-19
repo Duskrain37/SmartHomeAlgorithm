@@ -8,7 +8,7 @@
 5) 每次更新后执行边界裁剪并刷新最优解。
 6) 输出最终 best。
 
-AO 是 2021 年提出的较新元启发式，特点是多策略切换实现探索与开发平衡。
+AO 是 2021 年提出的较新元启发式，特点是多策略切换，能实现探索与开发平衡。
 
 参考文献：
 - Abualigah, L., et al. (2021). Aquila optimizer: A novel meta-heuristic optimization algorithm.

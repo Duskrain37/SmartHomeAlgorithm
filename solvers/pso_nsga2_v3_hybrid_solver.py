@@ -40,6 +40,12 @@ class PSONSGA2V3HybridSolver(BaseSolver):
         early_stop_delta: float = 3e-4,
         adaptive_budget: bool = True,
         random_seed: int = 2026,
+        inject_ratio_min: float = 0.20,
+        inject_ratio_max: float = 0.35,
+        elite_neighbor_count: int = 2,
+        neighbor_noise_scale: float = 0.025,
+        diversity_min_dist: float = 0.075,
+        nsga_gen_bonus_max_ratio: float = 0.35,
     ):
         super().__init__("PSO+NSGA-II v3 Hybrid")
 
@@ -50,6 +56,12 @@ class PSONSGA2V3HybridSolver(BaseSolver):
         self.pso_c2 = float(pso_c2)
         self.elite_count = int(max(2, elite_count))
         self.random_seed = int(random_seed)
+        self.inject_ratio_min = float(np.clip(inject_ratio_min, 0.05, 0.6))
+        self.inject_ratio_max = float(np.clip(inject_ratio_max, self.inject_ratio_min, 0.8))
+        self.elite_neighbor_count = int(max(0, elite_neighbor_count))
+        self.neighbor_noise_scale = float(max(1e-4, neighbor_noise_scale))
+        self.diversity_min_dist = float(max(0.0, diversity_min_dist))
+        self.nsga_gen_bonus_max_ratio = float(np.clip(nsga_gen_bonus_max_ratio, 0.0, 1.0))
 
         self.nsga = NSGA2V3Solver(
             pop_size=int(nsga_pop_size),
@@ -91,7 +103,7 @@ class PSONSGA2V3HybridSolver(BaseSolver):
         lows: np.ndarray,
         highs: np.ndarray,
         rng: np.random.Generator,
-    ) -> Tuple[np.ndarray, float]:
+    ) -> Tuple[np.ndarray, float, Dict[str, float]]:
         dim = len(lows)
         x = np.array([rng.uniform(lows, highs) for _ in range(self.pso_swarm_size)])
         span = highs - lows
@@ -119,27 +131,95 @@ class PSONSGA2V3HybridSolver(BaseSolver):
                     gbest = x[i].copy()
 
         order = np.argsort(pbest_scores)[::-1]
+        topk = pbest_scores[order[: max(3, min(len(order), self.elite_count * 2))]]
+        score_std = float(np.std(topk, ddof=0)) if len(topk) > 0 else 0.0
+        score_gap = float(topk[0] - topk[-1]) if len(topk) > 1 else 0.0
+
         seeds = []
-        seen = set()
+        norm_span = np.clip(span, 1e-8, None)
+
+        def _is_diverse(candidate: np.ndarray) -> bool:
+            if not seeds:
+                return True
+            for existing in seeds:
+                dist = float(np.linalg.norm((candidate - existing) / norm_span) / np.sqrt(dim))
+                if dist < self.diversity_min_dist:
+                    return False
+            return True
+
         for idx in order:
             candidate = pbest[int(idx)]
-            key = tuple(np.round(candidate, 6))
-            if key in seen:
+            if not _is_diverse(candidate):
                 continue
-            seen.add(key)
-            seeds.append(candidate)
+            seeds.append(candidate.copy())
             if len(seeds) >= self.elite_count:
                 break
 
         if not seeds:
-            seeds = [gbest]
+            seeds = [gbest.copy()]
 
-        return np.array(seeds), float(gbest_score)
+        expanded = []
+        for seed in seeds:
+            expanded.append(seed.copy())
+            for _ in range(self.elite_neighbor_count):
+                noise = rng.normal(0.0, self.neighbor_noise_scale, size=dim) * span
+                neighbor = np.clip(seed + noise, lows, highs)
+                expanded.append(neighbor)
+
+        final_seeds = []
+        for candidate in expanded:
+            if len(final_seeds) == 0:
+                final_seeds.append(candidate.copy())
+                continue
+            is_far = True
+            for existing in final_seeds:
+                dist = float(np.linalg.norm((candidate - existing) / norm_span) / np.sqrt(dim))
+                if dist < max(0.03, self.diversity_min_dist * 0.6):
+                    is_far = False
+                    break
+            if is_far:
+                final_seeds.append(candidate.copy())
+
+        if not final_seeds:
+            final_seeds = [gbest.copy()]
+
+        phase_meta = {
+            "score_std": score_std,
+            "score_gap": score_gap,
+            "seed_count_before_expand": float(len(seeds)),
+            "seed_count_after_expand": float(len(final_seeds)),
+        }
+        return np.array(final_seeds), float(gbest_score), phase_meta
+
+    def _dynamic_hybrid_policy(self, pso_phase_meta: Dict[str, float]) -> Tuple[float, int]:
+        score_std = float(pso_phase_meta.get("score_std", 0.0))
+        score_gap = float(pso_phase_meta.get("score_gap", 0.0))
+
+        # 平台期：PSO 精英分差很小，降低注入比并提高 NSGA 预算，让后段有更多进化空间。
+        if score_std < 0.0035 and score_gap < 0.010:
+            inject_ratio = self.inject_ratio_min
+            bonus_ratio = self.nsga_gen_bonus_max_ratio
+        elif score_std < 0.0075 and score_gap < 0.020:
+            inject_ratio = 0.5 * (self.inject_ratio_min + self.inject_ratio_max)
+            bonus_ratio = 0.6 * self.nsga_gen_bonus_max_ratio
+        else:
+            inject_ratio = self.inject_ratio_max
+            bonus_ratio = 0.2 * self.nsga_gen_bonus_max_ratio
+
+        bonus_gen = int(round(self.nsga.max_gen * bonus_ratio))
+        return float(inject_ratio), int(max(0, bonus_gen))
 
     def _inject_seeds(
-        self, population: np.ndarray, seeds: np.ndarray, lows: np.ndarray, highs: np.ndarray
+        self,
+        population: np.ndarray,
+        seeds: np.ndarray,
+        lows: np.ndarray,
+        highs: np.ndarray,
+        inject_ratio: float,
     ) -> int:
-        count = min(len(population), len(seeds))
+        target = int(round(len(population) * inject_ratio))
+        target = max(2, min(len(population), target))
+        count = min(target, len(seeds))
         for i in range(count):
             population[i] = np.clip(seeds[i], lows, highs)
         return int(count)
@@ -152,17 +232,19 @@ class PSONSGA2V3HybridSolver(BaseSolver):
         rng = np.random.default_rng(self.random_seed)
         lows, highs = self._bounds_arrays(scenario)
 
-        pso_seeds, pso_best_score = self._run_pso_phase(scenario, lows, highs, rng)
+        pso_seeds, pso_best_score, pso_phase_meta = self._run_pso_phase(scenario, lows, highs, rng)
+        inject_ratio, bonus_gen = self._dynamic_hybrid_policy(pso_phase_meta)
+        effective_max_gen = int(self.nsga.max_gen + bonus_gen)
 
         population = self.nsga.initialize_population(scenario)
-        injected = self._inject_seeds(population, pso_seeds, lows, highs)
+        injected = self._inject_seeds(population, pso_seeds, lows, highs, inject_ratio=inject_ratio)
 
         best_score = -np.inf
         stagnant = 0
         effective_gen = 0
         early_stopped = False
 
-        for gen in range(self.nsga.max_gen):
+        for gen in range(effective_max_gen):
             effective_gen = gen + 1
             objectives = self.nsga.evaluate_population(population, scenario)
             fronts = self.nsga.fast_non_dominated_sort(objectives)
@@ -223,11 +305,17 @@ class PSONSGA2V3HybridSolver(BaseSolver):
                 "max_iter": int(self.pso_max_iter),
                 "elite_count": int(self.elite_count),
                 "best_score": float(pso_best_score),
+                "score_std": float(pso_phase_meta.get("score_std", 0.0)),
+                "score_gap": float(pso_phase_meta.get("score_gap", 0.0)),
+                "seed_count_before_expand": int(pso_phase_meta.get("seed_count_before_expand", 0.0)),
+                "seed_count_after_expand": int(pso_phase_meta.get("seed_count_after_expand", 0.0)),
+                "inject_ratio": float(inject_ratio),
                 "injected_seed_count": int(injected),
             },
             "nsga_phase": {
                 "pop_size": int(self.nsga.pop_size),
                 "max_gen": int(self.nsga.max_gen),
+                "effective_max_gen": int(effective_max_gen),
                 "executed_generations": int(effective_gen),
                 "early_stopped": bool(early_stopped),
                 "early_stop_patience": int(self.nsga.early_stop_patience),

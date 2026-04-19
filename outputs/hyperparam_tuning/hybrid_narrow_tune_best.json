@@ -1,0 +1,19 @@
+{
+  "inject_ratio_min": 0.2,
+  "inject_ratio_max": 0.32,
+  "neighbor_noise_scale": 0.03,
+  "nsga_gen_bonus_max_ratio": 0.4,
+  "full_gap_vs_pso": 0.0023063977375037403,
+  "full_hybrid_final": 0.8159863679016333,
+  "full_pso_final": 0.8136799701641295,
+  "full_hybrid_quality": 0.8159863679016333,
+  "full_hybrid_penalty": 0.0,
+  "full_hybrid_avg": 0.854291930682613,
+  "full_hybrid_worst": 0.6909038686453879,
+  "full_hybrid_stability": 0.8644577415959195,
+  "full_hybrid_time": 0.5203485839999848,
+  "full_pso_avg": 0.8476448347352601,
+  "full_pso_worst": 0.6989776589791725,
+  "full_pso_stability": 0.8604525522068254,
+  "full_pso_time": 0.5038262769998982
+}

@@ -1,6 +1,7 @@
 from typing import List, Dict, Any, Tuple
 
 import matplotlib.pyplot as plt
+from matplotlib.colors import LinearSegmentedColormap
 from matplotlib.ticker import FormatStrFormatter
 import numpy as np
 import pandas as pd
@@ -145,7 +146,7 @@ def plot_scenario_comparison(
                 ax.text(
                     bar.get_x() + bar.get_width() / 2,
                     height + 0.01,
-                    f"{height:.3f}",
+                    f"{height:.2f}",
                     ha="center",
                     va="bottom",
                     fontsize=8,
@@ -157,7 +158,7 @@ def plot_scenario_comparison(
     ax.set_xticks(x)
     ax.set_xticklabels(scenarios, rotation=20, ha="right")
     ax.set_ylim(0, 1.0)
-    ax.yaxis.set_major_formatter(FormatStrFormatter("%.3f"))
+    ax.yaxis.set_major_formatter(FormatStrFormatter("%.2f"))
     ax.grid(axis="y", linestyle="--", alpha=0.25)
     ax.legend(loc="lower right", fontsize=10, frameon=True)
     
@@ -195,8 +196,12 @@ def plot_heatmap(
         if abs(vmax - vmin) < 1e-12:
             vmax = vmin + 1e-6
 
-    # 使用黄橙红色系，避免深蓝色导致可读性差
-    im = ax.imshow(mat, aspect="auto", cmap="YlOrRd", vmin=vmin, vmax=vmax)
+    # 使用柔和黄橙红色系，避免最大值颜色过深
+    soft_cmap = LinearSegmentedColormap.from_list(
+        "YlOrRdSoft",
+        ["#fff7cf", "#f6d36f", "#f4a340", "#ef6a3a", "#e53935"],
+    )
+    im = ax.imshow(mat, aspect="auto", cmap=soft_cmap, vmin=vmin, vmax=vmax)
     
     for i in range(mat.shape[0]):
         for j in range(mat.shape[1]):
@@ -231,7 +236,7 @@ def plot_method_metric_lines(
     save_path: str = None,
     show: bool = True,
 ):
-    """图3：综合得分-质量得分-平均满意度-稳定性-最差保障折线图。"""
+    """图3：综合得分-平均满意度-稳定性-最差保障折线图。"""
     if score_df.empty:
         return None
 
@@ -249,17 +254,16 @@ def plot_method_metric_lines(
         color="#111827",
         zorder=5,
     )
-    ax.plot(x, metric_df["质量得分"], marker="D", linewidth=2.2, label="质量得分", color="#f59e0b")
     ax.plot(x, metric_df["平均满意度"], marker="s", linewidth=2.0, label="平均满意度", color="#2563eb")
     ax.plot(x, metric_df["稳定性"], marker="^", linewidth=2.0, label="稳定性", color="#16a34a")
     ax.plot(x, metric_df["最差保障"], marker="v", linewidth=2.0, label="最差保障", color="#dc2626")
 
-    ax.set_title("不同算法：综合得分与质量核心指标对比", fontsize=14, fontweight="bold")
+    ax.set_title("不同算法：综合得分与核心指标对比", fontsize=14, fontweight="bold")
     ax.set_xlabel("算法", fontsize=12)
     ax.set_ylabel("指标值", fontsize=12)
     ax.set_xticks(x)
     ax.set_xticklabels(metric_df["方法"].tolist(), rotation=20, ha="right")
-    y_values = metric_df[["综合得分", "质量得分", "平均满意度", "稳定性", "最差保障"]].to_numpy()
+    y_values = metric_df[["综合得分", "平均满意度", "稳定性", "最差保障"]].to_numpy()
     y_min = float(np.min(y_values))
     y_max = float(np.max(y_values))
     if y_max <= y_min:
@@ -267,8 +271,10 @@ def plot_method_metric_lines(
     else:
         y_max = min(1.02, y_max + 0.01)
     ax.set_ylim(y_min, y_max)
+    ax.tick_params(axis="x", labelsize=9)
+    ax.tick_params(axis="y", labelsize=9)
     ax.grid(True, linestyle="--", alpha=0.25)
-    ax.legend(loc="lower right", frameon=True)
+    ax.legend(loc="lower right", frameon=True, fontsize=10)
 
     plt.tight_layout()
     if save_path:
@@ -279,6 +285,136 @@ def plot_method_metric_lines(
         plt.close()
 
     return fig
+
+
+def plot_table_figure(
+    table_df: pd.DataFrame,
+    title: str,
+    save_path: str = None,
+    show: bool = True,
+):
+    """通用表格图输出。"""
+    if table_df.empty:
+        return None
+
+    row_count = len(table_df)
+    fig_height = max(3.2, 0.55 * row_count + 1.6)
+    fig, ax = plt.subplots(figsize=(max(8, len(table_df.columns) * 1.7), fig_height), facecolor="#f8fafc")
+    ax.axis("off")
+
+    display_df = table_df.copy()
+    for col in display_df.columns:
+        if pd.api.types.is_numeric_dtype(display_df[col]):
+            display_df[col] = display_df[col].map(lambda x: f"{x:.4f}")
+
+    table = ax.table(
+        cellText=display_df.values,
+        colLabels=display_df.columns,
+        cellLoc="center",
+        loc="center",
+    )
+    table.auto_set_font_size(False)
+    table.set_fontsize(10)
+    table.scale(1, 1.25)
+
+    for (r, c), cell in table.get_celld().items():
+        if r == 0:
+            cell.set_facecolor("#e2e8f0")
+            cell.set_text_props(weight="bold", color="#0f172a")
+        else:
+            cell.set_facecolor("#ffffff" if r % 2 == 1 else "#f8fafc")
+
+    ax.set_title(title, fontsize=14, fontweight="bold", pad=12)
+    plt.tight_layout()
+
+    if save_path:
+        plt.savefig(save_path, dpi=300, bbox_inches="tight")
+    if show:
+        plt.show()
+    else:
+        plt.close()
+
+    return fig
+
+
+def plot_scenario_comparison_table(
+    avg_df: pd.DataFrame,
+    save_path: str = None,
+    show: bool = True,
+):
+    """柱状图对应内容表格：场景 × 方法平均满意度。"""
+    table_df = avg_df.pivot_table(
+        values="平均满意度",
+        index="场景",
+        columns="方法",
+        aggfunc="mean",
+    ).reset_index()
+
+    method_cols = [c for c in table_df.columns if c != "场景"]
+    method_map = {
+        "NSGA-II v3": "v3",
+        "NSGA-II v3.1": "v3.1",
+        "NSGA-II v3.2 Hybrid": "v3.2H",
+        "PSO+NSGA-II v3 Hybrid": "PSO+v3H",
+        "粒子群优化": "PSO",
+        "加权遗传算法": "WGA",
+        "模拟退火": "SA",
+        "优先级法": "PRIO",
+        "简单取平均": "AVG",
+        "HHO(2019)": "HHO",
+        "AO(2021)": "AO",
+        "SMA(2020)": "SMA",
+    }
+    for i, col in enumerate(method_cols, 1):
+        method_map.setdefault(col, f"M{i:02d}")
+
+    table_df = table_df.rename(columns=method_map)
+    table_df["场景"] = [f"S{i:02d}" for i in range(1, len(table_df) + 1)]
+    table_df = table_df.rename(columns={"场景": "场景简称"})
+
+    return plot_table_figure(
+        table_df,
+        title="柱状图对应数据表（场景简称 × 方法简称）",
+        save_path=save_path,
+        show=show,
+    )
+
+
+def plot_method_metric_table(
+    score_df: pd.DataFrame,
+    save_path: str = None,
+    show: bool = True,
+):
+    """折线图对应内容表格：方法 × 核心指标。"""
+    if score_df.empty:
+        return None
+    table_df = score_df.sort_values("综合得分", ascending=False).reset_index(drop=True)[
+        ["方法", "综合得分", "平均满意度", "稳定性", "最差保障"]
+    ]
+
+    method_map = {
+        "NSGA-II v3": "v3",
+        "NSGA-II v3.1": "v3.1",
+        "NSGA-II v3.2 Hybrid": "v3.2H",
+        "PSO+NSGA-II v3 Hybrid": "PSO+v3H",
+        "粒子群优化": "PSO",
+        "加权遗传算法": "WGA",
+        "模拟退火": "SA",
+        "优先级法": "PRIO",
+        "简单取平均": "AVG",
+        "HHO(2019)": "HHO",
+        "AO(2021)": "AO",
+        "SMA(2020)": "SMA",
+    }
+    table_df["方法"] = table_df["方法"].map(lambda x: method_map.get(x, x))
+    table_df = table_df.rename(columns={"方法": "方法简称"})
+
+    return plot_table_figure(
+        table_df,
+        title="折线图对应数据表（方法简称 × 核心指标）",
+        save_path=save_path,
+        show=show,
+    )
 
 
 def plot_user_distribution(
@@ -585,25 +721,23 @@ def visualize_comprehensive_results(
     print("算法综合排名")
     print("=" * 88)
     print(
-        f"{'排名':<6} {'方法':<24} {'综合得分':<12} {'质量得分':<10} "
+        f"{'排名':<6} {'方法':<24} {'综合得分':<12} "
         f"{'平均满意度':<12} {'稳定性':<10} {'最差保障':<10} {'均时(s)':<10} {'超慢惩罚':<10}"
     )
     print("-" * 88)
-    for i, (method, (qf_score, q_score, avg_sat, stability, worst, mean_time, penalty)) in enumerate(ranked_methods, 1):
+    for i, (method, (qf_score, _q_score, avg_sat, stability, worst, mean_time, penalty)) in enumerate(ranked_methods, 1):
         print(
-            f"{i:<6} {method:<24} {qf_score:<12.3f} {q_score:<10.3f} "
+            f"{i:<6} {method:<24} {qf_score:<12.3f} "
             f"{avg_sat:<12.3f} {stability:<10.3f} {worst:<10.3f} {mean_time:<10.3f} {penalty:<10.3f}"
         )
     print("-" * 88)
     print("指标说明:")
-    print("1) 综合得分: 以质量得分为主，仅对明显慢于基线的算法施加轻微惩罚。")
-    print("   公式: 综合得分 = 质量得分 - 超慢惩罚")
-    print("2) 质量得分: 0.50*平均满意度 + 0.25*稳定性 + 0.25*最差保障")
-    print("3) 平均满意度: 各场景平均满意度的跨场景均值，衡量整体体验。")
-    print("4) 稳定性: 1 - std(场景平均满意度)，越高表示跨场景波动越小。")
-    print("5) 最差保障: 各场景最差用户满意度的平均值，衡量尾部用户保障。")
-    print("6) 均时(s): 每个算法在场景上的平均求解耗时（秒）。")
-    print("7) 超慢惩罚: 仅当均时超过阈值(2*中位耗时)时生效，且惩罚上限较小。")
+    print("1) 综合得分: 0.50*平均满意度 + 0.25*稳定性 + 0.25*最差保障 - 超慢惩罚")
+    print("2) 平均满意度: 各场景平均满意度的跨场景均值，衡量整体体验。")
+    print("3) 稳定性: 1 - std(场景平均满意度)，越高表示跨场景波动越小。")
+    print("4) 最差保障: 各场景最差用户满意度的平均值，衡量尾部用户保障。")
+    print("5) 均时(s): 每个算法在场景上的平均求解耗时（秒）。")
+    print("6) 超慢惩罚: 仅当均时超过阈值(2*中位耗时)时生效，且惩罚上限较小。")
     print("=" * 88)
     
     # 单独绘制每个图表
@@ -617,11 +751,25 @@ def visualize_comprehensive_results(
         show=show_plots
     )
 
+    print("  - 生成柱状图数据表...")
+    plot_scenario_comparison_table(
+        sampled_avg_df,
+        save_path=f"{save_dir}/scenario_comparison_table.png" if save_dir else None,
+        show=show_plots,
+    )
+
     # 图2：算法指标折线图
     print("  - 生成算法指标折线图...")
     plot_method_metric_lines(
         score_df, palette,
         save_path=f"{save_dir}/method_metrics_line.png" if save_dir else None,
+        show=show_plots,
+    )
+
+    print("  - 生成折线图数据表...")
+    plot_method_metric_table(
+        score_df,
+        save_path=f"{save_dir}/method_metrics_table.png" if save_dir else None,
         show=show_plots,
     )
 

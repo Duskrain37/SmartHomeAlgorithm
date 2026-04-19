@@ -25,7 +25,9 @@ _method_palette = visual_module._method_palette
 _build_method_score_frame = visual_module._build_method_score_frame
 plot_heatmap = visual_module.plot_heatmap
 plot_method_metric_lines = visual_module.plot_method_metric_lines
+plot_method_metric_table = visual_module.plot_method_metric_table
 plot_scenario_comparison = visual_module.plot_scenario_comparison
+plot_scenario_comparison_table = visual_module.plot_scenario_comparison_table
 setup_chinese_font = visual_module.setup_chinese_font
 
 
@@ -153,11 +155,25 @@ def visualize_from_run_record(
         show=show_plots,
     )
 
+    # 图1-表：柱状图对应数据表
+    plot_scenario_comparison_table(
+        sampled_avg_df,
+        save_path=str(save_dir / "scenario_comparison_table.png") if save_dir else None,
+        show=show_plots,
+    )
+
     # 图2：算法指标折线图（与 visual.py 保持同口径）
     plot_method_metric_lines(
         score_df,
         palette,
         save_path=str(save_dir / "method_metrics_line.png") if save_dir else None,
+        show=show_plots,
+    )
+
+    # 图2-表：折线图对应数据表
+    plot_method_metric_table(
+        score_df,
+        save_path=str(save_dir / "method_metrics_table.png") if save_dir else None,
         show=show_plots,
     )
 
