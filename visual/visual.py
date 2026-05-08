@@ -1,16 +1,197 @@
 from typing import List, Dict, Any, Tuple
+from pathlib import Path
 
 import matplotlib.pyplot as plt
-from matplotlib.colors import LinearSegmentedColormap
+from matplotlib.colors import LinearSegmentedColormap, to_hex
 from matplotlib.ticker import FormatStrFormatter
+from matplotlib.transforms import Bbox
 import numpy as np
 import pandas as pd
+
+
+def apply_academic_style():
+    """统一设置学术风格绘图样式（质朴、科学、柔和、准确）。"""
+    plt.rcParams.update(
+        {
+            "figure.facecolor": "white",
+            "axes.facecolor": "white",
+            "savefig.facecolor": "white",
+            "axes.edgecolor": "#444444",
+            "axes.linewidth": 0.8,
+            "axes.grid": True,
+            "grid.color": "#b0b0b0",
+            "grid.linestyle": "--",
+            "grid.linewidth": 0.6,
+            "grid.alpha": 0.35,
+            "axes.titlepad": 10,
+            "axes.titlesize": 12,
+            "axes.labelsize": 11,
+            "xtick.labelsize": 10,
+            "ytick.labelsize": 10,
+            "legend.fontsize": 10,
+            "lines.linewidth": 1.8,
+            "lines.markersize": 5.0,
+        }
+    )
 
 
 def setup_chinese_font():
     """设置中文字体"""
     plt.rcParams["font.sans-serif"] = ["Microsoft YaHei", "SimHei", "Arial Unicode MS"]
     plt.rcParams["axes.unicode_minus"] = False
+    apply_academic_style()
+
+
+def _save_figure(fig: plt.Figure, save_path: str, dpi: int = 600) -> None:
+    """保存图：默认 PNG 600dpi，并同步导出 PDF/SVG 便于论文排版。"""
+    if not save_path:
+        return
+
+    path = Path(save_path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+
+    fig.savefig(str(path), dpi=int(dpi), bbox_inches="tight")
+    if path.suffix.lower() == ".png":
+        fig.savefig(str(path.with_suffix(".pdf")), bbox_inches="tight")
+        fig.savefig(str(path.with_suffix(".svg")), bbox_inches="tight")
+
+
+def _place_legend_lower_right(fig: plt.Figure, ax: plt.Axes) -> None:
+    """图例放到图内右下角，并尽量避免遮挡曲线/数值。"""
+
+    handles, labels = ax.get_legend_handles_labels()
+    if not handles:
+        return
+
+    def _intersection_area(b1: Bbox, b2: Bbox) -> float:
+        x0 = max(float(b1.x0), float(b2.x0))
+        y0 = max(float(b1.y0), float(b2.y0))
+        x1 = min(float(b1.x1), float(b2.x1))
+        y1 = min(float(b1.y1), float(b2.y1))
+        if x1 <= x0 or y1 <= y0:
+            return 0.0
+        return (x1 - x0) * (y1 - y0)
+
+    def _has_overlap(legend_bbox_disp: Bbox) -> float:
+        """返回与主要图元的“重叠评分”。0 表示未检测到重叠。"""
+
+        score = 0.0
+        renderer = fig.canvas.get_renderer()
+
+        # 1) 条形图/箱线图等 patch 级别检测（bbox 相交）
+        for patch in ax.patches:
+            if not patch.get_visible():
+                continue
+            try:
+                pb = patch.get_window_extent(renderer=renderer)
+            except Exception:
+                continue
+            if legend_bbox_disp.overlaps(pb):
+                score += _intersection_area(legend_bbox_disp, pb)
+
+        # 2) 文本标注（数值等）
+        for txt in ax.texts:
+            if not txt.get_visible():
+                continue
+            try:
+                tb = txt.get_window_extent(renderer=renderer)
+            except Exception:
+                continue
+            if legend_bbox_disp.overlaps(tb):
+                score += _intersection_area(legend_bbox_disp, tb)
+
+        # 3) 折线等 line 级别检测（点落入 legend bbox）
+        for line in ax.lines:
+            if not line.get_visible():
+                continue
+            try:
+                xdata, ydata = line.get_data(orig=False)
+            except Exception:
+                continue
+            if xdata is None or ydata is None:
+                continue
+            x_arr = np.asarray(xdata, dtype=float)
+            y_arr = np.asarray(ydata, dtype=float)
+            if x_arr.size == 0:
+                continue
+            mask = np.isfinite(x_arr) & np.isfinite(y_arr)
+            x_arr = x_arr[mask]
+            y_arr = y_arr[mask]
+            if x_arr.size == 0:
+                continue
+
+            # 既采样顶点，也采样线段中点，避免 legend 覆盖“线段但不覆盖点”的漏检
+            pts = np.column_stack([x_arr, y_arr])
+            if pts.shape[0] >= 2:
+                mids = (pts[:-1] + pts[1:]) / 2.0
+                pts = np.vstack([pts, mids])
+
+            step = max(1, int(pts.shape[0] / 250))
+            pts = pts[::step]
+            pts_disp = ax.transData.transform(pts)
+            inside = (
+                (pts_disp[:, 0] >= legend_bbox_disp.x0)
+                & (pts_disp[:, 0] <= legend_bbox_disp.x1)
+                & (pts_disp[:, 1] >= legend_bbox_disp.y0)
+                & (pts_disp[:, 1] <= legend_bbox_disp.y1)
+            )
+            if bool(np.any(inside)):
+                # 点落入 legend 认为强重叠，给一个较大惩罚
+                score += float(np.sum(inside)) * 1e6
+
+        return float(score)
+
+    # 初始：图内右下角（稍微往里收一点，避免贴边导致溢出到图外）
+    legend = ax.legend(
+        loc="lower right",
+        bbox_to_anchor=(0.985, 0.015),
+        bbox_transform=ax.transAxes,
+        frameon=True,
+        framealpha=0.95,
+        edgecolor="#444444",
+        borderaxespad=0.6,
+    )
+    legend.set_draggable(False)
+
+    # 需要 renderer 才能拿到 bbox
+    try:
+        fig.canvas.draw()
+    except Exception:
+        return
+
+    # 在右下角附近做小范围“上移/左移”避让（保证仍在右下区域且在图内）
+    renderer = fig.canvas.get_renderer()
+    best_anchor = (0.985, 0.015)
+    best_score = float("inf")
+
+    # 优先上移，其次左移（更符合“右下角”直觉）
+    shifts = np.linspace(0.0, 0.22, 12)
+    for dy in shifts:
+        for dx in shifts:
+            anchor = (0.985 - float(dx), 0.015 + float(dy))
+            legend.set_bbox_to_anchor(anchor, transform=ax.transAxes)
+            fig.canvas.draw()
+            lb = legend.get_window_extent(renderer=renderer)
+
+            # 确保 legend bbox 在坐标轴内部（否则判很差）
+            axb = ax.get_window_extent(renderer=renderer)
+            if lb.x0 < axb.x0 or lb.x1 > axb.x1 or lb.y0 < axb.y0 or lb.y1 > axb.y1:
+                score = float("inf")
+            else:
+                score = _has_overlap(lb)
+
+            if score < best_score:
+                best_score = score
+                best_anchor = anchor
+
+            # 找到完全不重叠的就停（最靠右下角的会最先命中）
+            if best_score == 0.0:
+                break
+        if best_score == 0.0:
+            break
+
+    legend.set_bbox_to_anchor(best_anchor, transform=ax.transAxes)
+    # 不再为外置图例预留布局空间
 
 
 def _build_dataframe(all_results: List[Dict[str, Any]]) -> pd.DataFrame:
@@ -87,8 +268,24 @@ def _build_user_perceived_dataframe(all_results: List[Dict[str, Any]]) -> pd.Dat
 
 
 def _method_palette(methods: List[str]) -> Dict[str, str]:
-    colors = ["#2563eb", "#f59e0b", "#10b981", "#ef4444", "#8b5cf6", "#0ea5e9"]
-    return {method: colors[i % len(colors)] for i, method in enumerate(methods)}
+    """为每个算法分配唯一且稳定的颜色（避免循环复用导致重复）。"""
+
+    method_list = list(methods)
+    n = len(method_list)
+    if n == 0:
+        return {}
+
+    # 优先使用对比度较好的离散色板
+    tab20 = plt.get_cmap("tab20")
+    base = list(getattr(tab20, "colors", []))
+    if len(base) >= n:
+        colors = base[:n]
+    else:
+        # 方法数超过 20 时，改用连续色板均匀采样保证唯一
+        turbo = plt.get_cmap("turbo")
+        colors = [turbo(i) for i in np.linspace(0.05, 0.95, n)]
+
+    return {method: to_hex(colors[i]) for i, method in enumerate(method_list)}
 
 
 def _print_summary(df: pd.DataFrame, avg_df: pd.DataFrame):
@@ -119,7 +316,7 @@ def plot_scenario_comparison(
     methods = avg_df["方法"].unique().tolist()
     scenarios = avg_df["场景"].unique().tolist()
     
-    fig, ax = plt.subplots(figsize=(12, 6), facecolor="#f8fafc")
+    fig, ax = plt.subplots(figsize=(12, 6))
     
     x = np.arange(len(scenarios))
     width = 0.8 / max(1, len(methods))
@@ -137,39 +334,25 @@ def plot_scenario_comparison(
             width=width,
             label=method,
             color=palette[method],
-            alpha=0.9,
+            alpha=0.95,
         )
-        
-        for bar in bars:
-            height = bar.get_height()
-            if not np.isnan(height):
-                ax.text(
-                    bar.get_x() + bar.get_width() / 2,
-                    height + 0.01,
-                    f"{height:.2f}",
-                    ha="center",
-                    va="bottom",
-                    fontsize=8,
-                )
     
-    ax.set_title("各方法在不同场景的平均满意度", fontsize=14, fontweight="bold")
-    ax.set_xlabel("场景", fontsize=12)
-    ax.set_ylabel("平均满意度", fontsize=12)
+    ax.set_title("各方法在不同场景的平均满意度")
+    ax.set_xlabel("场景")
+    ax.set_ylabel("平均满意度")
     ax.set_xticks(x)
     ax.set_xticklabels(scenarios, rotation=20, ha="right")
     ax.set_ylim(0, 1.0)
     ax.yaxis.set_major_formatter(FormatStrFormatter("%.2f"))
-    ax.grid(axis="y", linestyle="--", alpha=0.25)
-    ax.legend(loc="lower right", fontsize=10, frameon=True)
-    
-    plt.tight_layout()
+    ax.grid(axis="y")
+    _place_legend_lower_right(fig, ax)
     
     if save_path:
-        plt.savefig(save_path, dpi=300, bbox_inches="tight")
+        _save_figure(fig, save_path)
     if show:
         plt.show()
     else:
-        plt.close()
+        plt.close(fig)
     
     return fig
 
@@ -182,7 +365,7 @@ def plot_heatmap(
     show: bool = True
 ):
     """图2：满意度热力图（场景 × 方法）"""
-    fig, ax = plt.subplots(figsize=(10, max(6, len(scenarios) * 0.4)), facecolor="#f8fafc")
+    fig, ax = plt.subplots(figsize=(10, max(6, len(scenarios) * 0.4)))
     
     heat = pivot_table.reindex(index=scenarios, columns=methods).fillna(np.nan)
     mat = heat.to_numpy()
@@ -201,6 +384,7 @@ def plot_heatmap(
         "YlOrRdSoft",
         ["#fff7cf", "#f6d36f", "#f4a340", "#ef6a3a", "#e53935"],
     )
+    ax.grid(False)
     im = ax.imshow(mat, aspect="auto", cmap=soft_cmap, vmin=vmin, vmax=vmax)
     
     for i in range(mat.shape[0]):
@@ -209,23 +393,23 @@ def plot_heatmap(
             if not np.isnan(val):
                 ax.text(j, i, f"{val:.3f}", ha="center", va="center", fontsize=10, color="#0f172a")
     
-    ax.set_title("满意度热力图（场景 × 方法）", fontsize=14, fontweight="bold")
+    ax.set_title("满意度热力图（场景 × 方法）")
     ax.set_xticks(np.arange(len(methods)))
     ax.set_xticklabels(methods, rotation=20, ha="right")
     ax.set_yticks(np.arange(len(scenarios)))
     ax.set_yticklabels(scenarios)
     
     cbar = fig.colorbar(im, ax=ax, fraction=0.046, pad=0.04)
-    cbar.set_label("平均满意度", fontsize=10)
+    cbar.set_label("平均满意度")
     
     plt.tight_layout()
     
     if save_path:
-        plt.savefig(save_path, dpi=300, bbox_inches="tight")
+        _save_figure(fig, save_path)
     if show:
         plt.show()
     else:
-        plt.close()
+        plt.close(fig)
     
     return fig
 
@@ -243,14 +427,14 @@ def plot_method_metric_lines(
     metric_df = score_df.sort_values("综合得分", ascending=False).reset_index(drop=True)
     x = np.arange(len(metric_df))
 
-    fig, ax = plt.subplots(figsize=(12, 6), facecolor="#f8fafc")
+    fig, ax = plt.subplots(figsize=(12, 6))
     ax.plot(
         x,
         metric_df["综合得分"],
         marker="o",
-        markersize=7,
-        linewidth=3.4,
-        label="综合得分(质量优先)",
+        markersize=5,
+        linewidth=2.2,
+        label="综合得分",
         color="#111827",
         zorder=5,
     )
@@ -258,9 +442,9 @@ def plot_method_metric_lines(
     ax.plot(x, metric_df["稳定性"], marker="^", linewidth=2.0, label="稳定性", color="#16a34a")
     ax.plot(x, metric_df["最差保障"], marker="v", linewidth=2.0, label="最差保障", color="#dc2626")
 
-    ax.set_title("不同算法：综合得分与核心指标对比", fontsize=14, fontweight="bold")
-    ax.set_xlabel("算法", fontsize=12)
-    ax.set_ylabel("指标值", fontsize=12)
+    ax.set_title("不同算法：综合得分与核心指标对比")
+    ax.set_xlabel("算法")
+    ax.set_ylabel("指标值")
     ax.set_xticks(x)
     ax.set_xticklabels(metric_df["方法"].tolist(), rotation=20, ha="right")
     y_values = metric_df[["综合得分", "平均满意度", "稳定性", "最差保障"]].to_numpy()
@@ -273,16 +457,14 @@ def plot_method_metric_lines(
     ax.set_ylim(y_min, y_max)
     ax.tick_params(axis="x", labelsize=9)
     ax.tick_params(axis="y", labelsize=9)
-    ax.grid(True, linestyle="--", alpha=0.25)
-    ax.legend(loc="lower right", frameon=True, fontsize=10)
-
-    plt.tight_layout()
+    ax.grid(True)
+    _place_legend_lower_right(fig, ax)
     if save_path:
-        plt.savefig(save_path, dpi=300, bbox_inches="tight")
+        _save_figure(fig, save_path)
     if show:
         plt.show()
     else:
-        plt.close()
+        plt.close(fig)
 
     return fig
 
@@ -299,7 +481,7 @@ def plot_table_figure(
 
     row_count = len(table_df)
     fig_height = max(3.2, 0.55 * row_count + 1.6)
-    fig, ax = plt.subplots(figsize=(max(8, len(table_df.columns) * 1.7), fig_height), facecolor="#f8fafc")
+    fig, ax = plt.subplots(figsize=(max(8, len(table_df.columns) * 1.7), fig_height))
     ax.axis("off")
 
     display_df = table_df.copy()
@@ -319,20 +501,22 @@ def plot_table_figure(
 
     for (r, c), cell in table.get_celld().items():
         if r == 0:
-            cell.set_facecolor("#e2e8f0")
-            cell.set_text_props(weight="bold", color="#0f172a")
+            cell.set_facecolor("#f0f0f0")
+            cell.set_text_props(weight="bold", color="#111111")
         else:
-            cell.set_facecolor("#ffffff" if r % 2 == 1 else "#f8fafc")
+            cell.set_facecolor("#ffffff")
+        cell.set_edgecolor("#c7c7c7")
+        cell.set_linewidth(0.6)
 
-    ax.set_title(title, fontsize=14, fontweight="bold", pad=12)
+    ax.set_title(title, pad=12)
     plt.tight_layout()
 
     if save_path:
-        plt.savefig(save_path, dpi=300, bbox_inches="tight")
+        _save_figure(fig, save_path)
     if show:
         plt.show()
     else:
-        plt.close()
+        plt.close(fig)
 
     return fig
 
@@ -352,14 +536,25 @@ def plot_scenario_comparison_table(
 
     method_cols = [c for c in table_df.columns if c != "场景"]
     method_map = {
+        "NSGA-II": "NSGA-II",
+        "nsga2-quantityFirst": "NSGA-II",
+        "PSO": "PSO",
+        "粒子群优化": "PSO",
+        # 新交付名（论文用）
+        "AVG": "AVG",
+        "PRI": "PRI",
+        "P-N-H": "P-N-H",
+        "HHO": "HHO",
+        "SMA": "SMA",
+        "AO": "AO",
         "NSGA-II v3": "v3",
         "NSGA-II v3.1": "v3.1",
         "NSGA-II v3.2 Hybrid": "v3.2H",
-        "PSO+NSGA-II v3 Hybrid": "PSO+v3H",
+        "PSO+NSGA-II v3 Hybrid": "P-N-H",
         "粒子群优化": "PSO",
         "加权遗传算法": "WGA",
         "模拟退火": "SA",
-        "优先级法": "PRIO",
+        "优先级法": "PRI",
         "简单取平均": "AVG",
         "HHO(2019)": "HHO",
         "AO(2021)": "AO",
@@ -393,14 +588,25 @@ def plot_method_metric_table(
     ]
 
     method_map = {
+        "NSGA-II": "NSGA-II",
+        "nsga2-quantityFirst": "NSGA-II",
+        "PSO": "PSO",
+        "粒子群优化": "PSO",
+        # 新交付名（论文用）
+        "AVG": "AVG",
+        "PRI": "PRI",
+        "P-N-H": "P-N-H",
+        "HHO": "HHO",
+        "SMA": "SMA",
+        "AO": "AO",
         "NSGA-II v3": "v3",
         "NSGA-II v3.1": "v3.1",
         "NSGA-II v3.2 Hybrid": "v3.2H",
-        "PSO+NSGA-II v3 Hybrid": "PSO+v3H",
+        "PSO+NSGA-II v3 Hybrid": "P-N-H",
         "粒子群优化": "PSO",
         "加权遗传算法": "WGA",
         "模拟退火": "SA",
-        "优先级法": "PRIO",
+        "优先级法": "PRI",
         "简单取平均": "AVG",
         "HHO(2019)": "HHO",
         "AO(2021)": "AO",
@@ -425,7 +631,7 @@ def plot_user_distribution(
     show: bool = True
 ):
     """图3：用户满意度分布（箱线图）"""
-    fig, ax = plt.subplots(figsize=(10, 6), facecolor="#f8fafc")
+    fig, ax = plt.subplots(figsize=(10, 6))
     
     box_data = [df[df["方法"] == method]["满意度"].values for method in methods]
     
@@ -439,22 +645,22 @@ def plot_user_distribution(
     
     for patch, method in zip(box["boxes"], methods):
         patch.set_facecolor(palette[method])
-        patch.set_alpha(0.55)
+        patch.set_alpha(0.50)
     
-    ax.set_title("用户满意度分布（箱线图）", fontsize=14, fontweight="bold")
-    ax.set_ylabel("满意度", fontsize=12)
+    ax.set_title("用户满意度分布（箱线图）")
+    ax.set_ylabel("满意度")
     ax.set_ylim(0, 1.0)
-    ax.grid(axis="y", linestyle="--", alpha=0.25)
+    ax.grid(axis="y")
     ax.tick_params(axis="x", rotation=15)
     
     plt.tight_layout()
     
     if save_path:
-        plt.savefig(save_path, dpi=300, bbox_inches="tight")
+        _save_figure(fig, save_path)
     if show:
         plt.show()
     else:
-        plt.close()
+        plt.close(fig)
     
     return fig
 
@@ -474,7 +680,7 @@ def plot_device_output_distribution(
     n = len(metrics)
     cols = 2
     rows = int(np.ceil(n / cols))
-    fig, axes = plt.subplots(rows, cols, figsize=(12, max(6, rows * 4)), facecolor="#f8fafc")
+    fig, axes = plt.subplots(rows, cols, figsize=(12, max(6, rows * 4)))
     axes = np.array(axes).reshape(-1)
 
     for idx, metric in enumerate(metrics):
@@ -490,10 +696,10 @@ def plot_device_output_distribution(
         )
         for patch, method in zip(box["boxes"], methods):
             patch.set_facecolor(palette[method])
-            patch.set_alpha(0.55)
-        ax.set_title(f"设备输出分布 - {metric}", fontsize=12, fontweight="bold")
-        ax.set_ylabel("设备输出值", fontsize=10)
-        ax.grid(axis="y", linestyle="--", alpha=0.25)
+            patch.set_alpha(0.50)
+        ax.set_title(f"设备输出分布 - {metric}")
+        ax.set_ylabel("设备输出值")
+        ax.grid(axis="y")
         ax.tick_params(axis="x", rotation=15)
 
     for idx in range(n, len(axes)):
@@ -501,15 +707,15 @@ def plot_device_output_distribution(
     
     plt.tight_layout()
     
-    plt.suptitle("设备级输出分布图", fontsize=14, fontweight="bold", y=0.995)
+    plt.suptitle("设备级输出分布图", y=0.995)
     plt.tight_layout()
 
     if save_path:
-        plt.savefig(save_path, dpi=300, bbox_inches="tight")
+        _save_figure(fig, save_path)
     if show:
         plt.show()
     else:
-        plt.close()
+        plt.close(fig)
     
     return fig
 
@@ -533,7 +739,7 @@ def plot_user_perceived_distribution(
     n = len(metrics)
     cols = 2
     rows = int(np.ceil(n / cols))
-    fig, axes = plt.subplots(rows, cols, figsize=(12, max(6, rows * 4)), facecolor="#f8fafc")
+    fig, axes = plt.subplots(rows, cols, figsize=(12, max(6, rows * 4)))
     axes = np.array(axes).reshape(-1)
 
     for idx, metric in enumerate(metrics):
@@ -549,24 +755,24 @@ def plot_user_perceived_distribution(
         )
         for patch, method in zip(box["boxes"], methods):
             patch.set_facecolor(palette[method])
-            patch.set_alpha(0.55)
-        ax.set_title(f"用户感知值分布 - {metric}", fontsize=12, fontweight="bold")
-        ax.set_ylabel("用户感知值", fontsize=10)
-        ax.grid(axis="y", linestyle="--", alpha=0.25)
+            patch.set_alpha(0.50)
+        ax.set_title(f"用户感知值分布 - {metric}")
+        ax.set_ylabel("用户感知值")
+        ax.grid(axis="y")
         ax.tick_params(axis="x", rotation=15)
 
     for idx in range(n, len(axes)):
         axes[idx].axis("off")
 
-    plt.suptitle("用户感知值分布图", fontsize=14, fontweight="bold", y=0.995)
+    plt.suptitle("用户感知值分布图", y=0.995)
     plt.tight_layout()
 
     if save_path:
-        plt.savefig(save_path, dpi=300, bbox_inches="tight")
+        _save_figure(fig, save_path)
     if show:
         plt.show()
     else:
-        plt.close()
+        plt.close(fig)
 
     return fig
 
@@ -663,6 +869,7 @@ def visualize_comprehensive_results(
     save_dir: str = None,
     scenario_sample_size: int = 10,
     sample_seed: int = 2026,
+    make_plots: bool = True,
 ):
     """
     可视化综合比较结果
@@ -740,6 +947,9 @@ def visualize_comprehensive_results(
     print("6) 超慢惩罚: 仅当均时超过阈值(2*中位耗时)时生效，且惩罚上限较小。")
     print("=" * 88)
     
+    if not make_plots:
+        return df, pivot_table, ranked_methods
+
     # 单独绘制每个图表
     print("\n正在生成图表...")
 

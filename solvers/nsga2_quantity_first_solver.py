@@ -29,7 +29,7 @@ class NSGA2Solver(BaseSolver):
     """NSGA-II多目标优化求解器"""
     
     def __init__(self, pop_size: int = 50, max_gen: int = 100):
-        super().__init__("nsga2-quantityFirst")
+        super().__init__("NSGA-II")
         self.pop_size = pop_size
         self.max_gen = max_gen
         self._cache_round_digits = 8

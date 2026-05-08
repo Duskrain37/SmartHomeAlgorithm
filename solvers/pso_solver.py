@@ -34,7 +34,7 @@ class PSOSolver(ScalarMetaheuristicSolver):
     """粒子群优化（PSO）基线。"""
 
     def __init__(self, swarm_size: int = 24, max_iter: int = 45, w: float = 0.72, c1: float = 1.45, c2: float = 1.45, random_seed: int = 2026):
-        super().__init__("粒子群优化", random_seed=random_seed)
+        super().__init__("PSO", random_seed=random_seed)
         self.swarm_size = int(swarm_size)
         self.max_iter = int(max_iter)
         self.w = float(w)

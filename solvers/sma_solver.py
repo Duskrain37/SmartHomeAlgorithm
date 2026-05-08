@@ -33,7 +33,7 @@ class SMASolver(ScalarMetaheuristicSolver):
     """Slime Mould Algorithm (Li et al., 2020)."""
 
     def __init__(self, agent_count: int = 24, max_iter: int = 45, random_seed: int = 2026):
-        super().__init__("SMA(2020)", random_seed=random_seed)
+        super().__init__("SMA", random_seed=random_seed)
         self.agent_count = int(agent_count)
         self.max_iter = int(max_iter)
 

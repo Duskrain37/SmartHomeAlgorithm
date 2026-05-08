@@ -3,7 +3,7 @@
     "global_seed": 2026,
     "record_run": true,
     "record_dir": "outputs/runs",
-    "dataset_mode": "1000",
+    "dataset_mode": "20",
     "dataset_catalog_path": "config/datasets/catalog.json",
     "dataset_auto_generate_if_missing": true,
     "generated_dataset_target_count": 1000,
@@ -19,7 +19,7 @@
     "enabled": true
   },
   "nsga2": {
-    "enabled": false,
+    "enabled": true,
     "pop_size": 20,
     "max_gen": 50
   },
@@ -37,7 +37,7 @@
     "seed_baselines": true
   },
   "nsga2_v3": {
-    "enabled": true,
+    "enabled": false,
     "pop_size": 20,
     "max_gen": 50,
     "seed_baselines": true,

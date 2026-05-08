@@ -33,7 +33,7 @@ class HHOSolver(ScalarMetaheuristicSolver):
     """Harris Hawks Optimization (Heidari et al., 2019)."""
 
     def __init__(self, hawk_count: int = 24, max_iter: int = 45, random_seed: int = 2026):
-        super().__init__("HHO(2019)", random_seed=random_seed)
+        super().__init__("HHO", random_seed=random_seed)
         self.hawk_count = int(hawk_count)
         self.max_iter = int(max_iter)
 

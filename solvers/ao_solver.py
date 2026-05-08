@@ -33,7 +33,7 @@ class AOSolver(ScalarMetaheuristicSolver):
     """Aquila Optimizer (Abualigah et al., 2021)."""
 
     def __init__(self, agent_count: int = 24, max_iter: int = 45, random_seed: int = 2026):
-        super().__init__("AO(2021)", random_seed=random_seed)
+        super().__init__("AO", random_seed=random_seed)
         self.agent_count = int(agent_count)
         self.max_iter = int(max_iter)
 

@@ -11,7 +11,10 @@
 - tune_nsga2_v2_hyperparams.py：v2 调参
 - tune_nsga2_v3_grid_hyperparams.py：v3 网格调参
 - tune_nsga2_v31_tail_grid.py：v3.1 尾部强化调参
-- tune_pso_nsga2_v3_hybrid_grid.py：PSO+v3 Hybrid 小网格调参
+- tune_pso_nsga2_v3_hybrid_grid.py：PSO+v3 Hybrid 网格调参
+- tune_hybrid_narrow_50.py：混合策略窄范围调参（第一轮）
+- tune_hybrid_narrow_50_round2.py：混合策略窄范围调参（第二轮）
+- validate_hybrid_full100.py：混合策略全量验证
 
 ## 用法
 直接运行对应脚本：python experiments/<script>.py

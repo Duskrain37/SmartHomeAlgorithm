@@ -27,7 +27,7 @@ class PrioritySolver(BaseSolver):
     """优先级法求解器（优先满足权重最高的用户）"""
     
     def __init__(self):
-        super().__init__("优先级法")
+        super().__init__("PRI")
     
     def solve(self, scenario: DynamicScenario) -> Dict[str, Any]:
         devices = scenario.get_devices()

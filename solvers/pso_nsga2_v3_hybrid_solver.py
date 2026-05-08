@@ -1,4 +1,4 @@
-﻿"""PSO + NSGA-II v3 混合求解器。
+﻿"""PSO-NSGA-II 混合求解器（交付名：P-N-H）。
 
 原理与计算步骤：
 1) 先用 PSO 快速搜索，获得若干高质量候选（Top-K）。
@@ -23,7 +23,7 @@ from solvers.nsga2_v3_solver import NSGA2V3Solver
 
 
 class PSONSGA2V3HybridSolver(BaseSolver):
-    """PSO + NSGA-II v3 混合求解器。"""
+    """PSO-NSGA-II 混合求解器（P-N-H）。"""
 
     def __init__(
         self,
@@ -47,7 +47,7 @@ class PSONSGA2V3HybridSolver(BaseSolver):
         diversity_min_dist: float = 0.075,
         nsga_gen_bonus_max_ratio: float = 0.35,
     ):
-        super().__init__("PSO+NSGA-II v3 Hybrid")
+        super().__init__("P-N-H")
 
         self.pso_swarm_size = int(pso_swarm_size)
         self.pso_max_iter = int(pso_max_iter)

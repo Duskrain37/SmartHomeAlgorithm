@@ -1,0 +1,475 @@
+{
+  "timestamp": "2026-04-28T12:03:15",
+  "seed": 2026,
+  "split": null,
+  "dataset": {
+    "dataset_id": "existing_18",
+    "config_dir": "config\\scenarios",
+    "dataset_index_path": "config\\scenario_index.json",
+    "bundle_path": null,
+    "catalog_path": "config\\datasets\\catalog.json"
+  },
+  "scenario_names": [
+    "family_living",
+    "rainy_day"
+  ],
+  "scenario_split_map": {
+    "family_living": "custom",
+    "rainy_day": "custom"
+  },
+  "solver_names": [
+    "AVG",
+    "PRI",
+    "NSGA-II",
+    "PSO",
+    "P-N-H",
+    "HHO",
+    "SMA",
+    "AO"
+  ],
+  "solver_settings": {
+    "simple_average": {
+      "enabled": true
+    },
+    "priority": {
+      "enabled": true
+    },
+    "pso_nsga2_v3_hybrid": {
+      "enabled": true,
+      "pso_swarm_size": 30,
+      "pso_max_iter": 24,
+      "pso_w": 0.72,
+      "pso_c1": 1.45,
+      "pso_c2": 1.45,
+      "elite_count": 8,
+      "inject_ratio_min": 0.21,
+      "inject_ratio_max": 0.38,
+      "elite_neighbor_count": 2,
+      "neighbor_noise_scale": 0.033,
+      "diversity_min_dist": 0.075,
+      "nsga_gen_bonus_max_ratio": 0.25,
+      "nsga_pop_size": 20,
+      "nsga_max_gen": 70,
+      "seed_baselines": true,
+      "early_stop_patience": 6,
+      "early_stop_delta": 0.0003,
+      "adaptive_budget": true,
+      "random_seed": 2026
+    },
+    "hho": {
+      "enabled": true,
+      "hawk_count": 24,
+      "max_iter": 45,
+      "random_seed": 2026
+    },
+    "sma": {
+      "enabled": true,
+      "agent_count": 24,
+      "max_iter": 45,
+      "random_seed": 2026
+    },
+    "ao": {
+      "enabled": true,
+      "agent_count": 24,
+      "max_iter": 45,
+      "random_seed": 2026
+    },
+    "nsga2": {
+      "enabled": true,
+      "pop_size": 20,
+      "max_gen": 50
+    },
+    "nsga2_restarted": {
+      "enabled": false,
+      "pop_size": 20,
+      "max_gen": 50,
+      "restarts": 4,
+      "base_seed": 2026
+    },
+    "nsga2_v2": {
+      "enabled": false,
+      "pop_size": 24,
+      "max_gen": 60,
+      "seed_baselines": true
+    },
+    "nsga2_v3": {
+      "enabled": false,
+      "pop_size": 20,
+      "max_gen": 50,
+      "seed_baselines": true,
+      "early_stop_patience": 6,
+      "early_stop_delta": 0.0003,
+      "adaptive_budget": true
+    },
+    "nsga2_v31": {
+      "enabled": false,
+      "pop_size": 20,
+      "max_gen": 50,
+      "seed_baselines": true,
+      "early_stop_patience": 6,
+      "early_stop_delta": 0.0003,
+      "adaptive_budget": true,
+      "cvar_alpha": 0.2,
+      "stage1_min_floor": 0.3,
+      "stage1_cvar_floor": 0.4,
+      "weight_mean": 0.28,
+      "weight_wmean": 0.12,
+      "weight_min": 0.19,
+      "weight_q20": 0.18,
+      "weight_cvar": 0.23
+    },
+    "nsga2_v32_hybrid": {
+      "enabled": false,
+      "pop_size": 20,
+      "max_gen": 50,
+      "seed_baselines": true,
+      "early_stop_patience": 6,
+      "early_stop_delta": 0.0003,
+      "adaptive_budget": true,
+      "cvar_alpha": 0.2,
+      "stage1_min_floor": 0.3,
+      "stage1_cvar_floor": 0.4,
+      "weight_mean": 0.28,
+      "weight_wmean": 0.12,
+      "weight_min": 0.19,
+      "weight_q20": 0.18,
+      "weight_cvar": 0.23,
+      "risk_min_trigger": 0.72,
+      "risk_cvar_trigger": 0.78,
+      "risk_q20_trigger": 0.76,
+      "avg_drop_tolerance": 0.015
+    },
+    "weighted_ga": {
+      "enabled": false,
+      "pop_size": 22,
+      "max_gen": 45,
+      "mutation_rate": 0.12,
+      "random_seed": 2026
+    },
+    "pso": {
+      "enabled": true,
+      "swarm_size": 24,
+      "max_iter": 45,
+      "w": 0.72,
+      "c1": 1.45,
+      "c2": 1.45,
+      "random_seed": 2026
+    },
+    "simulated_annealing": {
+      "enabled": false,
+      "max_iter": 900,
+      "t0": 1.0,
+      "alpha": 0.992,
+      "step_ratio": 0.06,
+      "random_seed": 2026
+    }
+  },
+  "run_settings": {
+    "global_seed": 2026,
+    "record_run": true,
+    "record_dir": "outputs/runs",
+    "dataset_mode": "10",
+    "dataset_catalog_path": "config/datasets/catalog.json",
+    "dataset_auto_generate_if_missing": true,
+    "generated_dataset_target_count": 10,
+    "generated_dataset_seed": 2026,
+    "visualization_sample_scenarios": 10,
+    "dataset_split": "",
+    "scenario_limit": 0
+  },
+  "result_count": 16,
+  "result_summary": [
+    {
+      "scenario": "家庭客厅场景",
+      "method": "AVG",
+      "avg_satisfaction": 0.8184805855118144,
+      "min_satisfaction": 0.6804840602595789,
+      "user_count": 3,
+      "solve_time_sec": 0.0008459999999104184,
+      "cache_stats": null,
+      "split": "custom"
+    },
+    {
+      "scenario": "家庭客厅场景",
+      "method": "PRI",
+      "avg_satisfaction": 0.6462585678563562,
+      "min_satisfaction": 0.03060716843655486,
+      "user_count": 3,
+      "solve_time_sec": 0.0004933000000164611,
+      "cache_stats": null,
+      "split": "custom"
+    },
+    {
+      "scenario": "家庭客厅场景",
+      "method": "NSGA-II",
+      "avg_satisfaction": 0.7940635347481514,
+      "min_satisfaction": 0.686329549750974,
+      "user_count": 3,
+      "solve_time_sec": 1.1020274000002246,
+      "cache_stats": {
+        "cache_calls": 3040,
+        "cache_hits": 2046,
+        "cache_misses": 994,
+        "unique_evaluations": 994,
+        "cache_hit_rate": 0.6730263157894737,
+        "estimated_saved_evaluations": 2046,
+        "estimated_saved_ratio": 0.6730263157894737
+      },
+      "split": "custom"
+    },
+    {
+      "scenario": "家庭客厅场景",
+      "method": "PSO",
+      "avg_satisfaction": 0.8953176267727815,
+      "min_satisfaction": 0.8721704173362195,
+      "user_count": 3,
+      "solve_time_sec": 0.4500399999997171,
+      "cache_stats": null,
+      "split": "custom"
+    },
+    {
+      "scenario": "家庭客厅场景",
+      "method": "P-N-H",
+      "avg_satisfaction": 0.901153732310262,
+      "min_satisfaction": 0.8442763897120552,
+      "user_count": 3,
+      "solve_time_sec": 0.4301814000000377,
+      "cache_stats": {
+        "cache_calls": 1490,
+        "cache_hits": 585,
+        "cache_misses": 905,
+        "unique_evaluations": 905,
+        "cache_hit_rate": 0.3926174496644295,
+        "estimated_saved_evaluations": 585,
+        "estimated_saved_ratio": 0.3926174496644295
+      },
+      "split": "custom"
+    },
+    {
+      "scenario": "家庭客厅场景",
+      "method": "HHO",
+      "avg_satisfaction": 0.7584453023813338,
+      "min_satisfaction": 0.6504928384403088,
+      "user_count": 3,
+      "solve_time_sec": 0.4137174999996205,
+      "cache_stats": null,
+      "split": "custom"
+    },
+    {
+      "scenario": "家庭客厅场景",
+      "method": "SMA",
+      "avg_satisfaction": 0.8946987103449416,
+      "min_satisfaction": 0.872765427426706,
+      "user_count": 3,
+      "solve_time_sec": 0.42082140000002255,
+      "cache_stats": null,
+      "split": "custom"
+    },
+    {
+      "scenario": "家庭客厅场景",
+      "method": "AO",
+      "avg_satisfaction": 0.6286012160108031,
+      "min_satisfaction": 0.04941018411064899,
+      "user_count": 3,
+      "solve_time_sec": 0.43639449999955104,
+      "cache_stats": null,
+      "split": "custom"
+    },
+    {
+      "scenario": "雨天宅家场景",
+      "method": "AVG",
+      "avg_satisfaction": 0.9863229563674194,
+      "min_satisfaction": 0.9862350510713066,
+      "user_count": 3,
+      "solve_time_sec": 0.0006192999999257154,
+      "cache_stats": null,
+      "split": "custom"
+    },
+    {
+      "scenario": "雨天宅家场景",
+      "method": "PRI",
+      "avg_satisfaction": 0.9868461739329931,
+      "min_satisfaction": 0.984117748404997,
+      "user_count": 3,
+      "solve_time_sec": 0.0005493999997270294,
+      "cache_stats": null,
+      "split": "custom"
+    },
+    {
+      "scenario": "雨天宅家场景",
+      "method": "NSGA-II",
+      "avg_satisfaction": 0.9360475373474927,
+      "min_satisfaction": 0.894643899910226,
+      "user_count": 3,
+      "solve_time_sec": 1.1008888000005754,
+      "cache_stats": {
+        "cache_calls": 3040,
+        "cache_hits": 2059,
+        "cache_misses": 981,
+        "unique_evaluations": 981,
+        "cache_hit_rate": 0.6773026315789473,
+        "estimated_saved_evaluations": 2059,
+        "estimated_saved_ratio": 0.6773026315789473
+      },
+      "split": "custom"
+    },
+    {
+      "scenario": "雨天宅家场景",
+      "method": "PSO",
+      "avg_satisfaction": 0.9908903377982542,
+      "min_satisfaction": 0.9906618460660963,
+      "user_count": 3,
+      "solve_time_sec": 0.4510587000004307,
+      "cache_stats": null,
+      "split": "custom"
+    },
+    {
+      "scenario": "雨天宅家场景",
+      "method": "P-N-H",
+      "avg_satisfaction": 0.9908941599834077,
+      "min_satisfaction": 0.9906249675880128,
+      "user_count": 3,
+      "solve_time_sec": 0.43318619999990915,
+      "cache_stats": {
+        "cache_calls": 1465,
+        "cache_hits": 564,
+        "cache_misses": 901,
+        "unique_evaluations": 901,
+        "cache_hit_rate": 0.3849829351535836,
+        "estimated_saved_evaluations": 564,
+        "estimated_saved_ratio": 0.3849829351535836
+      },
+      "split": "custom"
+    },
+    {
+      "scenario": "雨天宅家场景",
+      "method": "HHO",
+      "avg_satisfaction": 0.9451763189019357,
+      "min_satisfaction": 0.9448045230591074,
+      "user_count": 3,
+      "solve_time_sec": 0.4109714999995049,
+      "cache_stats": null,
+      "split": "custom"
+    },
+    {
+      "scenario": "雨天宅家场景",
+      "method": "SMA",
+      "avg_satisfaction": 0.9814222709109988,
+      "min_satisfaction": 0.970204962480038,
+      "user_count": 3,
+      "solve_time_sec": 0.40760729999965406,
+      "cache_stats": null,
+      "split": "custom"
+    },
+    {
+      "scenario": "雨天宅家场景",
+      "method": "AO",
+      "avg_satisfaction": 0.7514813199026419,
+      "min_satisfaction": 0.7221802989592458,
+      "user_count": 3,
+      "solve_time_sec": 0.45499950000066747,
+      "cache_stats": null,
+      "split": "custom"
+    }
+  ],
+  "cache_overview_by_method": {
+    "NSGA-II": {
+      "runs": 2,
+      "cache_calls": 6080,
+      "cache_hits": 4105,
+      "cache_misses": 1975,
+      "estimated_saved_evaluations": 4105,
+      "solve_time_sec_total": 2.2029162000008,
+      "cache_hit_rate": 0.6751644736842105,
+      "estimated_saved_ratio": 0.6751644736842105,
+      "avg_solve_time_sec": 1.1014581000004
+    },
+    "P-N-H": {
+      "runs": 2,
+      "cache_calls": 2955,
+      "cache_hits": 1149,
+      "cache_misses": 1806,
+      "estimated_saved_evaluations": 1149,
+      "solve_time_sec_total": 0.8633675999999468,
+      "cache_hit_rate": 0.38883248730964465,
+      "estimated_saved_ratio": 0.38883248730964465,
+      "avg_solve_time_sec": 0.4316837999999734
+    }
+  },
+  "split_metrics": {
+    "custom": {
+      "AVG": {
+        "runs": 2,
+        "avg_satisfaction_sum": 1.8048035418792336,
+        "min_satisfaction_sum": 1.6667191113308855,
+        "solve_time_sec_sum": 0.0014652999998361338,
+        "avg_satisfaction_mean": 0.9024017709396168,
+        "min_satisfaction_mean": 0.8333595556654427,
+        "solve_time_sec_mean": 0.0007326499999180669
+      },
+      "PRI": {
+        "runs": 2,
+        "avg_satisfaction_sum": 1.6331047417893494,
+        "min_satisfaction_sum": 1.0147249168415517,
+        "solve_time_sec_sum": 0.0010426999997434905,
+        "avg_satisfaction_mean": 0.8165523708946747,
+        "min_satisfaction_mean": 0.5073624584207759,
+        "solve_time_sec_mean": 0.0005213499998717452
+      },
+      "NSGA-II": {
+        "runs": 2,
+        "avg_satisfaction_sum": 1.730111072095644,
+        "min_satisfaction_sum": 1.5809734496612,
+        "solve_time_sec_sum": 2.2029162000008,
+        "avg_satisfaction_mean": 0.865055536047822,
+        "min_satisfaction_mean": 0.7904867248306,
+        "solve_time_sec_mean": 1.1014581000004
+      },
+      "PSO": {
+        "runs": 2,
+        "avg_satisfaction_sum": 1.8862079645710357,
+        "min_satisfaction_sum": 1.8628322634023158,
+        "solve_time_sec_sum": 0.9010987000001478,
+        "avg_satisfaction_mean": 0.9431039822855178,
+        "min_satisfaction_mean": 0.9314161317011579,
+        "solve_time_sec_mean": 0.4505493500000739
+      },
+      "P-N-H": {
+        "runs": 2,
+        "avg_satisfaction_sum": 1.8920478922936697,
+        "min_satisfaction_sum": 1.834901357300068,
+        "solve_time_sec_sum": 0.8633675999999468,
+        "avg_satisfaction_mean": 0.9460239461468348,
+        "min_satisfaction_mean": 0.917450678650034,
+        "solve_time_sec_mean": 0.4316837999999734
+      },
+      "HHO": {
+        "runs": 2,
+        "avg_satisfaction_sum": 1.7036216212832693,
+        "min_satisfaction_sum": 1.5952973614994161,
+        "solve_time_sec_sum": 0.8246889999991254,
+        "avg_satisfaction_mean": 0.8518108106416347,
+        "min_satisfaction_mean": 0.7976486807497081,
+        "solve_time_sec_mean": 0.4123444999995627
+      },
+      "SMA": {
+        "runs": 2,
+        "avg_satisfaction_sum": 1.8761209812559403,
+        "min_satisfaction_sum": 1.842970389906744,
+        "solve_time_sec_sum": 0.8284286999996766,
+        "avg_satisfaction_mean": 0.9380604906279701,
+        "min_satisfaction_mean": 0.921485194953372,
+        "solve_time_sec_mean": 0.4142143499998383
+      },
+      "AO": {
+        "runs": 2,
+        "avg_satisfaction_sum": 1.380082535913445,
+        "min_satisfaction_sum": 0.7715904830698949,
+        "solve_time_sec_sum": 0.8913940000002185,
+        "avg_satisfaction_mean": 0.6900412679567225,
+        "min_satisfaction_mean": 0.38579524153494743,
+        "solve_time_sec_mean": 0.44569700000010926
+      }
+    }
+  }
+}

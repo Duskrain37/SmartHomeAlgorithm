@@ -27,7 +27,7 @@ class SimpleAverageSolver(BaseSolver):
     """简单平均法求解器"""
     
     def __init__(self):
-        super().__init__("简单取平均")
+        super().__init__("AVG")
     
     def solve(self, scenario: DynamicScenario) -> Dict[str, Any]:
         devices = scenario.get_devices()

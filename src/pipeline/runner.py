@@ -26,24 +26,67 @@ from utils.config_loader import ConfigLoader
 
 
 DEFAULT_SOLVER_SETTINGS: Dict[str, Dict[str, Any]] = {
+    # 交付阶段默认仅启用论文对比所需的 6 种算法
     "simple_average": {"enabled": True},
     "priority": {"enabled": True},
+    "pso_nsga2_v3_hybrid": {
+        "enabled": True,
+        "pso_swarm_size": 24,
+        "pso_max_iter": 16,
+        "pso_w": 0.72,
+        "pso_c1": 1.45,
+        "pso_c2": 1.45,
+        "elite_count": 8,
+        "inject_ratio_min": 0.20,
+        "inject_ratio_max": 0.35,
+        "elite_neighbor_count": 2,
+        "neighbor_noise_scale": 0.025,
+        "diversity_min_dist": 0.075,
+        "nsga_gen_bonus_max_ratio": 0.35,
+        "nsga_pop_size": 20,
+        "nsga_max_gen": 50,
+        "seed_baselines": True,
+        "early_stop_patience": 6,
+        "early_stop_delta": 0.0003,
+        "adaptive_budget": True,
+        "random_seed": 2026,
+    },
+    "hho": {
+        "enabled": True,
+        "hawk_count": 24,
+        "max_iter": 45,
+        "random_seed": 2026,
+    },
+    "sma": {
+        "enabled": True,
+        "agent_count": 24,
+        "max_iter": 45,
+        "random_seed": 2026,
+    },
+    "ao": {
+        "enabled": True,
+        "agent_count": 24,
+        "max_iter": 45,
+        "random_seed": 2026,
+    },
+
+    # 其余算法默认关闭（如需对照可在 config/solver_settings.json 中开启）
     "nsga2": {"enabled": True, "pop_size": 20, "max_gen": 50},
     "nsga2_restarted": {
-        "enabled": True,
+        "enabled": False,
         "pop_size": 20,
         "max_gen": 50,
         "restarts": 4,
         "base_seed": 2026,
     },
     "nsga2_v2": {
-        "enabled": True,
+        "enabled": False,
         "pop_size": 24,
         "max_gen": 60,
         "seed_baselines": True,
     },
     "nsga2_v3": {
-        "enabled": True,
+        "enabled": False,
         "pop_size": 24,
         "max_gen": 60,
         "seed_baselines": True,
@@ -97,34 +140,12 @@ DEFAULT_SOLVER_SETTINGS: Dict[str, Dict[str, Any]] = {
         "random_seed": 2026,
     },
     "pso": {
-        "enabled": False,
+        "enabled": True,
         "swarm_size": 24,
         "max_iter": 45,
         "w": 0.72,
         "c1": 1.45,
         "c2": 1.45,
-        "random_seed": 2026,
-    },
-    "pso_nsga2_v3_hybrid": {
-        "enabled": False,
-        "pso_swarm_size": 24,
-        "pso_max_iter": 16,
-        "pso_w": 0.72,
-        "pso_c1": 1.45,
-        "pso_c2": 1.45,
-        "elite_count": 8,
-        "inject_ratio_min": 0.20,
-        "inject_ratio_max": 0.35,
-        "elite_neighbor_count": 2,
-        "neighbor_noise_scale": 0.025,
-        "diversity_min_dist": 0.075,
-        "nsga_gen_bonus_max_ratio": 0.35,
-        "nsga_pop_size": 20,
-        "nsga_max_gen": 50,
-        "seed_baselines": True,
-        "early_stop_patience": 6,
-        "early_stop_delta": 0.0003,
-        "adaptive_budget": True,
         "random_seed": 2026,
     },
     "simulated_annealing": {
@@ -133,24 +154,6 @@ DEFAULT_SOLVER_SETTINGS: Dict[str, Dict[str, Any]] = {
         "t0": 1.0,
         "alpha": 0.992,
         "step_ratio": 0.06,
-        "random_seed": 2026,
-    },
-    "hho": {
-        "enabled": False,
-        "hawk_count": 24,
-        "max_iter": 45,
-        "random_seed": 2026,
-    },
-    "sma": {
-        "enabled": False,
-        "agent_count": 24,
-        "max_iter": 45,
-        "random_seed": 2026,
-    },
-    "ao": {
-        "enabled": False,
-        "agent_count": 24,
-        "max_iter": 45,
         "random_seed": 2026,
     },
 }
@@ -301,14 +304,14 @@ class ScenarioRunner:
         solvers: Dict[str, Any] = {}
 
         if self.solver_settings["simple_average"].get("enabled", True):
-            solvers["简单取平均"] = SimpleAverageSolver()
+            solvers["AVG"] = SimpleAverageSolver()
 
         if self.solver_settings["priority"].get("enabled", True):
-            solvers["优先级法"] = PrioritySolver()
+            solvers["PRI"] = PrioritySolver()
 
         nsga_conf = self.solver_settings["nsga2"]
         if nsga_conf.get("enabled", True):
-            solvers["nsga2-quantityFirst"] = NSGA2Solver(
+            solvers["NSGA-II"] = NSGA2Solver(
                 pop_size=int(nsga_conf.get("pop_size", 20)),
                 max_gen=int(nsga_conf.get("max_gen", 50)),
             )
@@ -395,7 +398,7 @@ class ScenarioRunner:
 
         pso_conf = self.solver_settings["pso"]
         if pso_conf.get("enabled", False):
-            solvers["粒子群优化"] = PSOSolver(
+            solvers["PSO"] = PSOSolver(
                 swarm_size=int(pso_conf.get("swarm_size", 24)),
                 max_iter=int(pso_conf.get("max_iter", 45)),
                 w=float(pso_conf.get("w", 0.72)),
@@ -406,7 +409,7 @@ class ScenarioRunner:
 
         pso_nsga_v3_conf = self.solver_settings["pso_nsga2_v3_hybrid"]
         if pso_nsga_v3_conf.get("enabled", False):
-            solvers["PSO+NSGA-II v3 Hybrid"] = PSONSGA2V3HybridSolver(
+            solvers["P-N-H"] = PSONSGA2V3HybridSolver(
                 pso_swarm_size=int(pso_nsga_v3_conf.get("pso_swarm_size", 24)),
                 pso_max_iter=int(pso_nsga_v3_conf.get("pso_max_iter", 16)),
                 pso_w=float(pso_nsga_v3_conf.get("pso_w", 0.72)),
@@ -444,7 +447,7 @@ class ScenarioRunner:
 
         hho_conf = self.solver_settings["hho"]
         if hho_conf.get("enabled", False):
-            solvers["HHO(2019)"] = HHOSolver(
+            solvers["HHO"] = HHOSolver(
                 hawk_count=int(hho_conf.get("hawk_count", 24)),
                 max_iter=int(hho_conf.get("max_iter", 45)),
                 random_seed=int(hho_conf.get("random_seed", self.run_settings["global_seed"])),
@@ -452,7 +455,7 @@ class ScenarioRunner:
 
         sma_conf = self.solver_settings["sma"]
         if sma_conf.get("enabled", False):
-            solvers["SMA(2020)"] = SMASolver(
+            solvers["SMA"] = SMASolver(
                 agent_count=int(sma_conf.get("agent_count", 24)),
                 max_iter=int(sma_conf.get("max_iter", 45)),
                 random_seed=int(sma_conf.get("random_seed", self.run_settings["global_seed"])),
@@ -460,7 +463,7 @@ class ScenarioRunner:
 
         ao_conf = self.solver_settings["ao"]
         if ao_conf.get("enabled", False):
-            solvers["AO(2021)"] = AOSolver(
+            solvers["AO"] = AOSolver(
                 agent_count=int(ao_conf.get("agent_count", 24)),
                 max_iter=int(ao_conf.get("max_iter", 45)),
                 random_seed=int(ao_conf.get("random_seed", self.run_settings["global_seed"])),
